@@ -57,7 +57,13 @@ Mọi phiên làm việc trong workspace này (bao gồm phiên chính, phiên f
 - **Part 1:** Bảng so sánh tổng hợp duy nhất gồm 6 tiêu chí (*Code reuse, Coupling, Flexibility, Extensibility, Maintainability, Testing*), mỗi ô có giải thích ngắn (không chỉ ghi "tốt hơn"/"kém hơn").
 - **Part 2:** Tối thiểu 3 ví dụ thuộc **3 lĩnh vực khác nhau**, trong đó có **ít nhất 1 kịch bản tự nghĩ** ngoài danh sách gợi ý; ví dụ có code phải in ra **Họ tên + MSSV** và báo cáo dùng **console output thật**.
 - **Part 3:** Thảo luận ít nhất 3 vấn đề của Inheritance; refactor ít nhất 1 thiết kế kèm bằng chứng lỗi, mã nguồn, sơ đồ lớp phù hợp và nêu rõ **ít nhất 1 điểm trở nên phức tạp/dài dòng hơn** sau khi dùng Composition.
-- **Hồ sơ nộp:** Báo cáo PDF (12–25 trang), tiêu đề khớp cấu trúc đề bài, tối thiểu **6 nguồn tham khảo** (≥ 2 nguồn uy tín, trích dẫn trong văn bản dạng `[3]`), có mục **AI Use Statement** ở cuối; mã nguồn kèm `README` hướng dẫn build/run, **mỗi file mã nguồn có comment Họ tên + MSSV ở đầu file**, khuyến khích lịch sử commit Git qua nhiều ngày.
+- **Hồ sơ nộp:** Báo cáo PDF (12–25 trang, khuyến nghị giữ tổng số trang cả file PDF gồm bìa, mục lục và phụ lục/Glossary nằm gọn trong mốc 25 trang), tiêu đề khớp cấu trúc đề bài, tối thiểu **6 nguồn tham khảo** (≥ 2 nguồn uy tín, trích dẫn trong văn bản dạng `[3]`), có mục **AI Use Statement** ở cuối; mã nguồn kèm `README` hướng dẫn build/run, **mỗi file mã nguồn có comment Họ tên + MSSV ở đầu file**, khuyến khích lịch sử commit Git qua nhiều ngày.
+- **Ngôn ngữ & quy ước thuật ngữ báo cáo:**
+  - Báo cáo viết bằng **tiếng Việt** (được giảng viên cho phép chọn tiếng Việt hoặc tiếng Anh).
+  - **Giữ nguyên thuật ngữ kỹ thuật/khoa học bằng tiếng Anh** trong mạch văn (ví dụ: *Inheritance, Composition, Encapsulation, Tight coupling, Delegation, Strategy, Decorator...*), không mở ngoặc dịch tiếng Việt lặp lại và không dùng ký hiệu `[x]` trỏ xuống phụ lục (tránh nhầm với trích dẫn tài liệu tham khảo).
+  - **Mở rộng từ viết tắt 1 lần ở lần xuất hiện đầu tiên** (ví dụ: *Object-Oriented Programming (OOP)*, *Liskov Substitution Principle (LSP)*, *Open/Closed Principle (OCP)*, *Dependency Inversion Principle (DIP)*), sau đó dùng viết tắt nhất quán.
+  - **Nhất quán thuật ngữ toàn bài** (không trộn lẫn lúc dịch tiếng Việt, lúc giữ tiếng Anh cho cùng một khái niệm) và đặt bảng **Glossary / Danh mục thuật ngữ & từ viết tắt** gọn (~0.5–1 trang) sau Mục lục hoặc ở Phụ lục cuối bài.
+  - **Linh hoạt theo từ loại để câu văn tự nhiên:** Giữ thuật ngữ tiếng Anh ở vai trò danh từ/cụm danh từ (ví dụ: *thông qua `public inheritance`*, *cơ chế `Inheritance`*), kết hợp động từ tiếng Việt tự nhiên (*kế thừa từ*, hoặc *kế thừa công khai* nếu ghép trực tiếp thuật ngữ tiếng Anh làm gãy ngữ pháp câu); thống nhất dùng từ *"kế thừa"*, không dùng *"thừa kế"*.
 
 ---
 
@@ -77,3 +83,29 @@ Mọi phiên làm việc trong workspace này (bao gồm phiên chính, phiên f
 
 - **Chế độ theo yêu cầu (On-Demand):** AI **không** tự ý đặt câu hỏi kiểm tra trong các phiên làm việc bình thường.
 - Chỉ khi sinh viên yêu cầu rõ (ví dụ: *"đặt câu hỏi vấn đáp phần này"*, *"mô phỏng oral check"*), AI mới đóng vai giảng viên đặt câu hỏi bảo vệ thiết kế và đề xuất tình huống chỉnh sửa nhỏ trực tiếp trên mã nguồn.
+
+---
+
+## 6. Quy chuẩn Trình bày Tài liệu, Biên tập & Thông tin Đồ án
+
+### 6.1. Thông tin Hành chính Cố định (Báo cáo & Mã nguồn)
+- **Trường / Khoa:** Trường Đại học Khoa học Tự nhiên, ĐHQG - TP.HCM — Khoa Công nghệ Thông tin.
+- **Học phần:** Phương pháp Lập trình hướng đối tượng (`CSC1003`).
+- **Lớp:** `25CTT5`.
+- **Giảng viên hướng dẫn:** Trần Duy Thảo.
+- **Sinh viên thực hiện (đồ án cá nhân):** Trần Lê Hưng — **MSSV:** `25120332`.
+- **Ngôn ngữ mã nguồn minh họa:** C++ (mọi tệp mã nguồn trong `src/` phải có comment Họ tên + MSSV ở đầu tệp, và chương trình minh họa phải in Họ tên + MSSV ra console).
+
+### 6.2. Tài liệu Mẫu & Luồng Biên tập
+- **Chuẩn hình thức Markdown (`notes/`, `report/`):** Đối chiếu theo `notes/01_introduction_and_inheritance.md` và `tk Latex/project_report_tk.md`.
+- **Chuẩn hình thức LaTeX / PDF:** Đối chiếu theo thư mục `tk Latex/` (`tk Latex/main.tex`, logo `tk Latex/assets/logo.png` — giữ hệ khung trang bìa, mục lục, bảng `booktabs`, khối mã `listings`/`codefloat` và bảng màu `NavyPrimary`/`AccentBlue`).
+- **Luồng chuyển tài liệu:** Notion (*Phase 1 - Research & Notes*) → `notes/*.md` → `report/report_draft_v*.md` → LaTeX/PDF. Khi chuyển nội dung sang `notes/` hoặc `report/`, AI **chỉ tổ chức và chuẩn hóa hình thức** từ đúng nội dung sinh viên đã viết, tuyệt đối không tự viết thêm phân tích hay nội dung mới (đặc biệt giữ nguyên trống mục **Part 5**).
+
+### 6.3. Quy ước Định dạng Markdown
+- **Phân tách & phân cấp:** Ngăn cách các phần chính (`##`) bằng `---`; tiêu đề `Part 1` – `Part 5` và các mục con khớp đúng đánh số của `Composition_over_inheritance_assignment.md`.
+- **Định danh & từ khóa kỹ thuật:** Bọc trong dấu `backticks` (`Rectangle`, `Square`, `public inheritance`, `override`, `mutable`, `abstract class`, `concrete class`).
+- **Bảng, Hình & Đoạn mã:**
+  - Tiêu đề bảng đặt **phía trên** bảng: `**Bảng X.** Mô tả ngắn [[n]](#ref-n).`
+  - Chú thích hình và đoạn mã đặt **phía dưới**, in nghiêng: `*Hình X. Mô tả...*`, `*Đoạn mã X: Mô tả...*`.
+- **Trích dẫn nội văn & Tài liệu tham khảo:** Gắn liên kết nội bộ dạng `[[1]](#ref-1)` trỏ tới mục `## Tài liệu Tham khảo` dùng neo `<a id="ref-1"></a>**[1]**` (ghi đủ Author, Title, Year, URL hoặc ISBN).
+- **Đánh dấu phần chờ hoàn thiện:** Dùng comment HTML `<!-- TODO: ... -->` cho các mục còn thiếu, tuyệt đối không bịa sẵn nội dung thay thế.
