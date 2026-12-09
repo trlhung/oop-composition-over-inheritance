@@ -27,13 +27,12 @@
 
 ## Mục lục
 
-- [Tóm tắt](#tom-tat)
 - [Giới thiệu (Introduction)](#gioi-thieu)
 - [Part 1 – Fundamental Concepts](#part-1)
   - [1.1. Inheritance](#part-1-1)
-  - [1.2. Composition](#part-1-2) *(chưa biên soạn)*
-  - [1.3. Composition vs. Inheritance](#part-1-3) *(chưa biên soạn)*
-  - [1.4. Composition over Inheritance](#part-1-4) *(chưa biên soạn)*
+  - [1.2. Composition](#part-1-2)
+  - [1.3. Composition vs. Inheritance](#part-1-3)
+  - [1.4. Composition over Inheritance](#part-1-4)
 - [Part 2 – Practical Examples](#part-2) *(chưa biên soạn)*
 - [Part 3 – Design Problems and Refactoring](#part-3) *(chưa biên soạn)*
 - [Part 4 – Critical Thinking and Trade-offs](#part-4) *(chưa biên soạn)*
@@ -41,13 +40,6 @@
 - [Tài liệu Tham khảo](#tai-lieu-tham-khao)
 - [Phụ lục – Danh mục Thuật ngữ & Từ viết tắt (Glossary)](#glossary) *(chưa biên soạn)*
 - [AI Use Statement](#ai-use-statement)
-
----
-
-<a id="tom-tat"></a>
-## Tóm tắt
-
-<!-- TODO: Viết tóm tắt ngắn (1 đoạn) sau khi hoàn thiện toàn bộ nội dung Part 1 – Part 5 và mã nguồn minh họa. -->
 
 ---
 
@@ -135,17 +127,134 @@ Như vậy, về bản chất, **`IS-A` relationship** trong OOP là **hợp đ�
 <a id="part-1-2"></a>
 ### 1.2. Composition
 
-<!-- TODO: Chuyển ghi chú Part 1.2 (Định nghĩa Composition, khác biệt với Inheritance, quan hệ HAS-A, cách hỗ trợ code reuse & Delegation). -->
+#### 1.2.1. Định nghĩa
+
+`Object composition` (gọi tắt là `Composition`) là một cơ chế thay thế cho `class inheritance` nhằm tái sử dụng mã nguồn. Với cơ chế này, một chức năng mới phức tạp hơn được tạo thành bằng cách kết hợp nhiều đối tượng khác nhau [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
+
+Đối với `Composition`, các đối tượng được sử dụng làm thành phần cấu tạo bắt buộc phải có *well-defined interfaces* — tức *interface* của từng đối tượng phải được định nghĩa một cách chi tiết, chặt chẽ — và chúng chỉ tương tác với nhau thông qua các *interfaces* đó [[1]](#ref-1). Cách tái sử dụng mã nguồn này được gọi là *black-box reuse* (đối lập với *white-box reuse* của `Inheritance`), bởi không có bất kỳ chi tiết nội tại nào của các đối tượng thành phần (*component objects*) bị lộ ra hay có thể bị truy cập trực tiếp bởi đối tượng chứa, qua đó bảo toàn `Encapsulation` [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
+
+#### 1.2.2. Sự khác biệt so với `Inheritance`
+
+So với `Inheritance`, `Composition` khác biệt trên ba phương diện cơ chế cốt lõi sau [[1]](#ref-1):
+
+1. **Cơ chế tái sử dụng:** *white-box reuse* của `class inheritance` phụ thuộc vào chi tiết cài đặt bên trong của *parent class*, trong khi *black-box reuse* của `Composition` chỉ phụ thuộc vào bản thân *interface* — hai cách tiếp cận này đối lập nhau [[1]](#ref-1).
+2. **Thời điểm ràng buộc (*Binding time*):** `Inheritance` được cố định tĩnh tại *compile-time*, trong khi `Composition` có thể thay đổi thành phần một cách linh hoạt xuyên suốt *run-time* (định nghĩa động), miễn là đối tượng mới tuân thủ cùng *interface* [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
+   - *Minh họa định nghĩa động tại run-time:* Giả sử một đối tượng `Hero` có hai phương thức tấn công là `Sword` và `Bow`. Nếu chương trình thiết kế hai phương thức này bằng `Inheritance`, hệ thống sẽ hình thành hai nhánh cây kế thừa độc lập là `Hero` → `SwordHero` và `Hero` → `BowHero`. Khi chương trình đang chạy mà người chơi muốn chuyển đổi phương thức tấn công, chương trình buộc phải thực hiện thao tác chuyển đổi gượng gạo: tạo đối tượng thuộc lớp phương thức tấn công mới, sao chép trạng thái hiện tại, rồi xóa bỏ đối tượng cũ. Ngược lại, với `object composition`, `Hero` chứa một thành phần `Attack` thông qua một *interface* chung; miễn là cả `Sword` và `Bow` cùng hiện thực (*implement*) *interface* này, việc thay đổi phương thức tấn công của `Hero` trong lúc chạy chỉ đơn giản là thay thế đối tượng `Attack`, giữ nguyên thể hiện `Hero` hiện có.
+3. **Tác động lên kiến trúc hệ thống:** Khác với `Inheritance` dễ dẫn đến cây phân cấp lớp sâu và phình to, `Composition` giữ cho các lớp nhỏ gọn, tập trung vào một nhiệm vụ (*focused on one task*) và được đóng gói tốt (*encapsulated*), từ đó dễ quản lý hơn. Đổi lại, số lượng đối tượng tại *run-time* tăng lên và hành vi của hệ thống phụ thuộc nhiều vào sự tương tác giữa các đối tượng thay vì được định nghĩa tĩnh trong từng lớp [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
+
+#### 1.2.3. Quan hệ `HAS-A` (*HAS-A Relationship*)
+
+Theo Scott Meyers (*Effective C++*, Chapter 6, Item 38), xét về mối quan hệ giữa các kiểu dữ liệu, `Composition` hình thành khi đối tượng thuộc kiểu này chứa đối tượng thuộc kiểu khác (Đoạn mã 2) [[2]](#ref-2).
+
+```cpp
+class Address { /* ... */ };
+class PhoneNumber { /* ... */ };
+
+class Person {
+public:
+    /* ... */
+private:
+    std::string name;
+    Address address;
+    PhoneNumber voiceNumber;
+    PhoneNumber faxNumber;
+};
+```
+
+*Đoạn mã 2: Minh họa quan hệ `HAS-A` thông qua việc lớp `Person` chứa các đối tượng thành phần thuộc kiểu khác [[2]](#ref-2).*
+
+Trong ví dụ trên, đối tượng `Person` được tạo thành từ `std::string`, một đối tượng `Address` và hai đối tượng `PhoneNumber`. Ta có thể phát biểu rằng *"một `Person` có (`has-a`) `name`, `address`, `voiceNumber` và `faxNumber`"* — đây chính là quan hệ `HAS-A` giữa các đối tượng trong cơ chế `Composition` [[2]](#ref-2).
+
+*Lưu ý:* Nếu `IS-A` là ngữ nghĩa thiết kế của `public inheritance`, thì `Composition` mang hai ngữ nghĩa khác nhau: `has-a` (như đã trình bày ở trên) và `is-implemented-in-terms-of` (được diễn giải chi tiết ở mục 1.2.4) [[2]](#ref-2).
+
+#### 1.2.4. Cách `Composition` hỗ trợ tái sử dụng mã nguồn
+
+`Composition` hỗ trợ tái sử dụng mã nguồn thông qua hai cơ chế chính:
+
+1. **`Delegation` — tái sử dụng hành vi linh hoạt tại *run-time*:**
+   `Composition` sở hữu cơ chế `Delegation`, đóng vai trò tương tự việc *subclass* chuyển giao *requests* cho *parent class* trong `Inheritance` [[1]](#ref-1). Với `Delegation`, có hai đối tượng tham gia xử lý một *request*: *receiver* (đối tượng nhận) tiếp nhận *request* và ủy quyền phần xử lý cho đối tượng thành phần đóng vai trò *delegate* (đối tượng đại diện), thay vì tự cài đặt lại hoặc kế thừa thông qua một `concrete class`. Ngoài ra, nếu *request* đòi hỏi ngữ cảnh của đối tượng hiện tại, *receiver* có thể truyền tham chiếu hoặc con trỏ tới chính nó (tương tự con trỏ `this`) khi ủy thác lời gọi xuống *delegate* [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 20 -->
+
+   - *Ví dụ minh họa (`Window` và `Rectangle`):* Theo Gamma et al., để xây dựng một đối tượng cửa sổ hình chữ nhật, thay vì định nghĩa lớp `Window` làm *subclass* của lớp `Rectangle`, lớp `Window` có thể tái sử dụng các hành vi của `Rectangle` bằng cách lưu giữ một thể hiện (*instance*) `Rectangle` làm biến thành viên của chính nó và ủy quyền lời gọi các hành vi liên quan cho đối tượng đó [[1]](#ref-1). Lợi ích chính của cách tiếp cận này là khả năng phối hợp các hành vi khác nhau tại *run-time* và linh hoạt thay đổi cách điều phối chúng: ví dụ, cửa sổ có thể chuyển thành hình tròn chỉ bằng cách đổi đối tượng `Rectangle` mà `Window` đang giữ thành `Circle` (giả định cả `Rectangle` và `Circle` cùng hiện thực một *interface* / `abstract class` chung, và `Window` giữ thành phần thông qua con trỏ hoặc tham chiếu tới *interface* đó) [[1]](#ref-1).
+   - *Đánh đổi:* Tương tự các kỹ thuật tăng tính linh hoạt khác dựa trên `object composition`, một phần mềm được tham số hóa càng sâu thì càng phức tạp trong việc đọc hiểu và truy vết luồng thực thi. Tuy vậy, `Delegation` vẫn là một cơ chế hữu dụng khi mức độ phức tạp hóa phát sinh là xứng đáng để đổi lấy sự tiện lợi mang lại, và việc đánh giá điều này phụ thuộc vào ngữ cảnh của từng bài toán cụ thể [[1]](#ref-1).
+
+2. **`is-implemented-in-terms-of` — tái sử dụng có chọn lọc ở tầng cài đặt:**
+   Ở *implementation domain*, `Composition` còn mang ngữ nghĩa `is-implemented-in-terms-of`, tức một lớp chứa đối tượng của lớp khác làm thành phần `private` để tận dụng phần cài đặt sẵn có [[2]](#ref-2).
+
+   - *Ví dụ minh họa (`Set<T>` cài đặt dựa trên `std::list<T>`):* Một ví dụ do Scott Meyers đưa ra là việc cài đặt `Set` dựa trên `std::list` của C++ [[2]](#ref-2). Ta không thể sử dụng `public inheritance` vì `Set` và `std::list` vi phạm quan hệ `IS-A`: `std::list` cho phép các phần tử trùng lặp trong khi một đối tượng `Set` chỉ chứa các phần tử độc nhất. Thay vào đó, ta cài đặt lớp `Set` giữ một `std::list` bên trong ở phạm vi `private` và chỉ gọi lại các thao tác cần thiết của `std::list`, qua đó giúp giữ cho *interface* công khai được sạch sẽ (Đoạn mã 3) [[2]](#ref-2).
+
+```cpp
+template<class T>
+class Set {
+public:
+    bool member(const T& item) const;
+    void insert(const T& item);
+    void remove(const T& item);
+    std::size_t size() const;
+private:
+    std::list<T> rep;
+};
+
+template<typename T>
+bool Set<T>::member(const T& item) const {
+    return std::find(rep.begin(), rep.end(), item) != rep.end();
+}
+
+template<typename T>
+void Set<T>::insert(const T& item) {
+    if (!member(item)) rep.push_back(item);
+}
+
+template<typename T>
+void Set<T>::remove(const T& item) {
+    typename std::list<T>::iterator it = std::find(rep.begin(), rep.end(), item);
+    if (it != rep.end()) rep.erase(it);
+}
+
+template<typename T>
+std::size_t Set<T>::size() const {
+    return rep.size();
+}
+```
+
+*Đoạn mã 3: Cài đặt lớp `Set<T>` dựa trên thành phần `private` `std::list<T>` theo ngữ nghĩa `is-implemented-in-terms-of` [[2]](#ref-2).*
+
+   - *Đánh đổi:* Nhược điểm của phương pháp này là lập trình viên phải viết các hàm chuyển tiếp tường minh thay vì được tự động thừa hưởng các phương thức như khi dùng `Inheritance` [[2]](#ref-2).
 
 <a id="part-1-3"></a>
 ### 1.3. Composition vs. Inheritance
 
-<!-- TODO: Bảng so sánh tổng hợp duy nhất gồm 6 tiêu chí (Code reuse, Coupling, Flexibility, Extensibility, Maintainability, Testing), mỗi ô có giải thích ngắn. -->
+Trên cơ sở các đặc trưng kỹ thuật đã phân tích ở mục 1.1 và mục 1.2, Bảng 2 tổng hợp so sánh giữa `Composition` và `Inheritance` theo sáu tiêu chí thiết kế cốt lõi.
+
+**Bảng 2.** So sánh tổng hợp giữa `Composition` và `Inheritance` theo 6 tiêu chí thiết kế [[1]](#ref-1), [[2]](#ref-2).
+
+| Tiêu chí | `Composition` | `Inheritance` |
+|---|---|---|
+| **Code reuse** | Lợi thế lớn nhất là khả năng tái sử dụng có chọn lọc và tổ hợp nhiều thành phần độc lập thông qua *interface*, từ đó giúp *codebase* bảo toàn `Encapsulation`.<br><br>Tuy nhiên, việc phải viết thêm mã chuyển tiếp tường minh và phát sinh thêm tầng gián tiếp lại khiến luồng thực thi khó theo dõi hơn trong triển khai thực tiễn. | Khả năng tái sử dụng một cách tự động, nhanh và ít mã lặp lại tại *compile-time*; cây kế thừa trực quan, dễ hình dung.<br><br>Tuy vậy, việc *subclass* thừa hưởng tất cả những phần cài đặt và phụ thuộc không cần thiết từ *parent class* dẫn đến khó khăn khi cần tách ra dùng độc lập trong ngữ cảnh khác. |
+| **Coupling** | Hạn chế rất tốt hiện tượng *tight coupling*. Đối tượng chứa chỉ phụ thuộc vào *interface* công khai của *component objects*, nên thay đổi trong cài đặt bên trong thành phần không kéo theo lỗi dây chuyền.<br><br>Tuy nhiên, lợi thế này chỉ thực sự đạt được khi tương tác qua một `abstract class` hoặc *interface* ổn định; nếu một lớp chứa kiểu `concrete class` cụ thể hoặc *interface* thành phần thay đổi chữ ký hàm thì sự phụ thuộc vẫn tồn tại (dù nhẹ hơn phụ thuộc vào chi tiết nội tại của `class inheritance`). | Về mặt lợi thế, `interface inheritance` giúp *client* chỉ phụ thuộc vào `abstract class` (tức *interface*), qua đó giảm *implementation dependencies* với các lớp cài đặt bên dưới.<br><br>Bù lại, hiện tượng *tight coupling* do `class inheritance` gây ra (mạnh nhất giữa *parent class* và *subclass*) xuất phát từ việc *subclass* phụ thuộc vào chi tiết cài đặt bên trong *parent class*, dẫn đến mọi thay đổi trong *parent class* đều có rủi ro làm hỏng *subclass* kế thừa nó. |
+| **Flexibility** | Định nghĩa động tại *run-time*: có thể thay đổi đối tượng thành phần và phối hợp hành vi linh hoạt khi chương trình đang chạy miễn tuân thủ cùng *interface* (ví dụ: đổi `Attack` của `Hero` giữa `Sword`/`Bow`; đổi `Rectangle` sang `Circle` trong `Window`).<br><br>Tuy nhiên, ta chỉ đạt được tính linh hoạt này khi đã dự trù và thiết kế sẵn các *well-defined interfaces* tại đúng vị trí cần thay đổi. Việc dự trù sai hoặc tách chức năng quá nhỏ sẽ tạo ra những logic phức tạp không cần thiết, đồng thời hành vi thực tế của chương trình ở *run-time* phụ thuộc vào cấu hình đối tượng động nên mã nguồn kém tường minh hơn so với cấu trúc tĩnh. | Đối với những cấu trúc nghiệp vụ ổn định, không cần thay đổi hành vi trong lúc chạy, các ràng buộc tĩnh tại *compile-time* mang lại lợi thế giúp luồng thực thi minh bạch, dễ dự đoán và kiểm tra kiểu chặt ngay khi biên dịch. Đồng thời, ở phía *client*, `interface inheritance` kết hợp với `Polymorphism` vẫn mang lại một mức linh hoạt nhất định vì *client* có thể làm việc đồng nhất với nhiều *subtypes* khác nhau.<br><br>Tuy nhiên, do tính chất cố định tĩnh tại *compile-time* nên không thể thay đổi hành vi trực tiếp tại *run-time*; nếu việc thay đổi là bắt buộc, chương trình sẽ phải chạy một luồng gượng gạo gồm tạo đối tượng mới → sao chép trạng thái → xóa đối tượng cũ (ví dụ: `SwordHero`/`BowHero`). |
+| **Extensibility** | Lợi thế lớn nhất là có thể mở rộng chức năng mới bằng cách kết hợp thêm thành phần tuân thủ *interface* chung và điều phối hành vi qua `Delegation` mà không cần sửa lớp hiện có, tránh hiện tượng *subclass explosion* khi bài toán có nhiều chiều biến thiên độc lập.<br><br>Đổi lại, nếu yêu cầu bài toán mới phát sinh nằm ngoài những gì *interface* hiện tại dự trù — tức buộc phải sửa *interface* chung — thì các lớp thành phần hiện thực *interface* đó cũng phải sửa theo; đồng thời việc mở rộng cũng sẽ tạo ra nhiều lớp nhỏ cần quản lý. Do đó, khi thiết kế chương trình cần cẩn trọng dự trù các trường hợp biên và hướng mở rộng khả thi cho tương lai. | Ưu thế là khả năng mở rộng nhanh nhờ sự hỗ trợ trong cú pháp của ngôn ngữ khi bài toán chỉ biến thiên theo trục phân loại `IS-A` rõ ràng và giữ trọn *interface* gốc của *parent class*.<br><br>Về mặt hạn chế, khi xử lý bài toán đòi hỏi phải tổ hợp nhiều chiều biến thiên độc lập thì số lượng *subclasses* sẽ tăng nhanh (theo tích Descartes) và cây kế thừa sâu, gây khó khăn cho việc mở rộng tiếp. |
+| **Maintainability** | Các lớp được tổ chức nhỏ gọn, `Encapsulation` được thiết lập chặt chẽ và giữ cho *interface* công khai sạch sẽ, dễ quản lý đơn lẻ từng lớp; đồng thời, việc sửa đổi cục bộ trong từng thành phần cũng ít gây ra hiệu ứng dây chuyền.<br><br>Đổi lại, số lượng đối tượng tại *run-time* tăng nhiều, hành vi của chương trình phụ thuộc vào tương tác động giữa các đối tượng này; đồng thời chương trình càng được tham số hóa sâu càng khó đọc hiểu *codebase*, khiến việc truy vết luồng thực thi khó khăn hơn. | Đối với các chương trình tĩnh, ổn định có cây kế thừa nông, quan hệ `IS-A` mang lại lợi thế lớn là tính trực quan, dễ đọc hiểu và lần theo luồng thực thi.<br><br>Ngược lại, nguy cơ lỗi dây chuyền do *tight coupling* khi sửa *parent class*, việc thiết kế sai quan hệ `IS-A` do chủ quan trực giác cũng như sự phình to của cây kế thừa làm việc bảo trì hệ thống trở nên khó khăn hơn. |
+| **Testing** [[3]](#ref-3), [[4]](#ref-4) | Nhờ việc *components* được đưa vào thông qua *interface*, bản thân `Composition` đã tạo ra `Object Seam` sạch sẽ giúp thay thành phần thật bằng các `Test Doubles` như `Stub`, `Fake`, `Mock` dễ và gọn.<br><br>Đổi lại, kiểm thử cô lập bằng `Test Doubles` chưa đảm bảo sự phối hợp thật giữa các thành phần tại *run-time* nên cần bổ sung *integration testing* (và lạm dụng `Mock` có thể làm bộ test phụ thuộc quá chặt vào chi tiết tương tác). | Với cây kế thừa nông mà *parent class* nhỏ, thuần logic (không chứa các phụ thuộc ngoại vi như I/O, mạng, cơ sở dữ liệu...), việc kiểm thử *subclass* đơn giản nhờ loại bỏ nhu cầu dựng thêm *interface* hay `Test Doubles` trung gian.<br><br>Tuy vậy, vì *subclass* bị khóa cứng với *parent class* tại *compile-time*, việc đưa `Test Doubles` vào để cô lập lớp con khó khăn hơn (thường phải chắp vá thông qua các *testing subclasses* và `override` các hàm ảo). |
+
+Vì mỗi cơ chế đều có ưu và nhược điểm tương ứng trên từng tiêu chí, thực tiễn triển khai không nên cực đoan chọn một cơ chế đơn nhất mà nên phối hợp để đạt hiệu quả tối đa. Một ví dụ triển khai khả dĩ là sử dụng `interface inheritance` để định nghĩa các *communication contracts* và `object composition` để tối ưu *code reuse* cũng như dễ dàng hoán đổi cài đặt. Đối với OOP nói riêng và kỹ thuật phần mềm nói chung, việc linh hoạt phối hợp nhiều cơ chế, nguyên lý đem lại hiệu quả cao hơn đáng kể cho không chỉ sự vận hành của hệ thống mà còn cho quy trình phát triển, kiểm thử, bảo trì và mở rộng về sau so với việc tuân thủ cứng nhắc một cơ chế duy nhất.
 
 <a id="part-1-4"></a>
 ### 1.4. Composition over Inheritance
 
-<!-- TODO: Ý nghĩa nguyên lý, lý do khuyến nghị, các vấn đề ngăn chặn, và giải thích vì sao không có nghĩa là không bao giờ dùng Inheritance. -->
+Trong cuốn *Design Patterns: Elements of Reusable Object-Oriented Software*, nhóm tác giả GoF đã đúc kết một nguyên lý thiết kế phần mềm trong OOP: <!-- GoF Ch. 1, Sec. 1.6, p. 20 -->
+
+> *"Favor **object composition** over **class inheritance**."* — Gamma et al., Chapter 1, Section 1.6, p. 20 [[1]](#ref-1)  
+> *(Tạm dịch: "Ưu tiên **object composition** hơn **class inheritance**.")*
+
+Về mặt ngữ nghĩa, nguyên lý cho rằng trong OOP, ta nên **ưu tiên thiết kế hệ thống theo hướng `object composition` hơn là `class inheritance`**. Nguyên lý này được đúc kết sau khi nhóm tác giả so sánh hai cơ chế tái sử dụng mã nguồn là `Inheritance` và `Composition`.
+
+Cần nhận định rõ rằng, nguyên văn nguyên lý dùng từ *"favor"* mang nghĩa **ta ưu tiên chứ không cực đoan** sử dụng cơ chế `object composition` thay cho `class inheritance` bất cứ khi nào có thể. Đồng thời, nguyên lý cũng chỉ xét cụ thể `object composition` của `Composition` và `class inheritance` của `Inheritance`; cách gọi *"Composition over Inheritance"* (tức *"ưu tiên `Composition` hơn `Inheritance`"*) chỉ đơn thuần là bản rút gọn phổ biến cho nguyên lý gốc của GoF. Do đó, cần hiểu đúng phạm vi của nguyên lý chứ không thể hiểu máy móc thành ***loại bỏ mọi dạng `Inheritance`***.
+
+Như đã trình bày trong **Bảng 2** so sánh chung giữa hai cơ chế `Composition` và `Inheritance`, phần lớn các nhược điểm của `Inheritance` (*phá vỡ `Encapsulation`, `tight coupling`, thiếu linh hoạt tại `run-time`...*) xảy ra do biến thể **`class inheritance`**; mặt khác, **`object composition` giải quyết đúng những bài toán mà `class inheritance` giải quyết trong khi không gây ra các nhược điểm tương tự**. Mặc dù vẫn tồn tại những đánh đổi riêng (đã nêu trong Bảng 2), song về mặt tối ưu mã nguồn thì những đánh đổi đó trong phần lớn ngữ cảnh là chấp nhận được khi so với hiệu quả mang lại của `object composition`. Do đó, nguyên lý này chính là **tư duy thiết kế để giải quyết những bài toán như vậy một cách tổng quát, chuẩn mực ở tầng thiết kế**.
+
+Vẫn theo GoF, trong trường hợp lý tưởng, ta sẽ không cần tạo thêm các *components* mới để đạt được hiệu quả tái sử dụng mã nguồn, mà hoàn toàn có thể đạt được mọi tính năng bằng cách kết hợp những *components* cơ sở hiện có thông qua `object composition`. Tuy vậy, trường hợp lý tưởng luôn là trường hợp hiếm gặp: thông thường, số lượng các *components* sẵn có khá hạn chế để có thể đạt được mức tái sử dụng tối ưu, và việc sử dụng `Inheritance` lại đơn giản hơn trong việc tạo ra các *components* mới có thể phối hợp với những gì đã tồn tại.
+
+Do đó, nhóm tác giả cũng suy ra rằng **`Inheritance` và `object composition` nên được sử dụng song song**. **Thứ nhất**, `interface inheritance` vẫn là nền tảng bắt buộc cho `Polymorphism` và cho chính `object composition`. **Thứ hai**, vì trong thực tiễn các *components* cơ sở hiếm khi tồn tại đủ sẵn, `class inheritance` khi này lại là một giải pháp đơn giản và dễ thực thi hơn so với việc cố gắng sinh đủ các *components* cơ sở cho mọi bài toán để áp dụng hoàn toàn `object composition`.
 
 ---
 
@@ -180,8 +289,10 @@ Như vậy, về bản chất, **`IS-A` relationship** trong OOP là **hợp đ�
 <a id="tai-lieu-tham-khao"></a>
 ## Tài liệu Tham khảo
 
-- <a id="ref-1"></a>**[1]** E. Gamma, R. Helm, R. Johnson, and J. Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, 1994. ISBN: `0-201-63361-2`. *(Ch. 1, Sec. 1.1 p. 3; Sec. 1.6 pp. 15, 17–19.)*
-- <a id="ref-2"></a>**[2]** S. Meyers, *Effective C++: 55 Specific Ways to Improve Your Programs and Designs*, 3rd ed., Addison-Wesley, 2005. ISBN: `0-321-33487-6`. *(Ch. 6, Item 32, p. 150.)*
+- <a id="ref-1"></a>**[1]** E. Gamma, R. Helm, R. Johnson, and J. Vlissides, *Design Patterns: Elements of Reusable Object-Oriented Software*, Addison-Wesley, 1994. ISBN: `0-201-63361-2`. *(Ch. 1, Sec. 1.1 p. 3; Sec. 1.6 pp. 15, 17–20.)*
+- <a id="ref-2"></a>**[2]** S. Meyers, *Effective C++: 55 Specific Ways to Improve Your Programs and Designs*, 3rd ed., Addison-Wesley, 2005. ISBN: `0-321-33487-6`. *(Ch. 6, Item 32, p. 150; Item 38.)*
+- <a id="ref-3"></a>**[3]** G. Meszaros, *xUnit Test Patterns: Refactoring Test Code*, Addison-Wesley Professional, 2007. ISBN-13: `978-0131495050`. *(Ch. 23, Test Double Patterns.)*
+- <a id="ref-4"></a>**[4]** M. C. Feathers, *Working Effectively with Legacy Code*, Prentice Hall, 2004. ISBN-13: `978-0131177055`. *(Part I, Ch. 4, The Seam Model.)*
 
 <!-- TODO: Bổ sung đủ tối thiểu 6 nguồn tham khảo (≥ 2 nguồn uy tín) và xác nhận đã tự mở đọc trong AI_using_log.md. -->
 

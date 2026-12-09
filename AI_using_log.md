@@ -1,8 +1,8 @@
 # Nhật ký sử dụng AI (AI Usage Log)
 
-- **Đồ án:** Composition over Inheritance (OOP)
-- **Sinh viên:** `[Họ và tên]` — **MSSV:** `[MSSV]`
-- **Công cụ AI sử dụng:** `[Tên công cụ / mô hình]`
+- **Đồ án:** Composition over Inheritance (Phương pháp Lập trình hướng đối tượng — `CSC1003`, Lớp `25CTT5`)
+- **Sinh viên:** Trần Lê Hưng — **MSSV:** `25120332`
+- **Công cụ AI sử dụng:** Antigravity (trợ lý AI trong IDE)
 - **Mục đích:** Ghi lại minh bạch quá trình sử dụng AI làm công cụ research/cố vấn, tách biệt rõ phần công sức tự thực hiện của sinh viên và hỗ trợ tổng hợp mục **AI Use Statement** cuối báo cáo.
 
 ---
@@ -13,21 +13,90 @@
 
 | # | Tác giả / Tiêu đề / Năm | URL hoặc ISBN | Loại nguồn | Trạng thái tự kiểm chứng |
 |---|---|---|---|---|
-| 1 | *(chưa có)* | — | Academic / Book / Official Docs | `[ ]` Chưa mở đọc |
+| 1 | E. Gamma, R. Helm, R. Johnson, and J. Vlissides — *Design Patterns: Elements of Reusable Object-Oriented Software* (1994) | ISBN: `0-201-63361-2` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Ch. 1: Sec. 1.1 p. 3; Sec. 1.6 pp. 15, 17–20)* |
+| 2 | S. Meyers — *Effective C++: 55 Specific Ways to Improve Your Programs and Designs*, 3rd ed. (2005) | ISBN: `0-321-33487-6` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Ch. 6: Item 32 p. 150; Item 38)* |
+| 3 | G. Meszaros — *xUnit Test Patterns: Refactoring Test Code* (2007) | ISBN-13: `978-0131495050` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Ch. 23, Test Double Patterns)* |
+| 4 | M. C. Feathers — *Working Effectively with Legacy Code* (2004) | ISBN-13: `978-0131177055` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Part I, Ch. 4, The Seam Model)* |
+| 5 | J. Bloch — *Effective Java*, 3rd ed. (2017 / copyright 2018) | ISBN-13: `978-0-13-468599-1` | Book (Authoritative) | `[ ]` Chưa mở đọc *(AI gợi ý cho mục 1.2 / 1.4 / Part 3 — Item 18)* |
+| 6 | B. Stroustrup and H. Sutter — *C++ Core Guidelines* | https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines | Official Language Docs | `[ ]` Chưa mở đọc *(đã lưu trong Notion Resources; AI gợi ý C.120, C.121, C.129)* |
 
 ---
 
 ## Nhật ký theo phiên làm việc (Session Log)
 
-### Phiên #01 — `[YYYY-MM-DD HH:MM]`
-- **Phạm vi / Mục đề bài:** `[VD: Part 1 / Part 2 / Setup / Research]`
+### Phiên #01 — `2026-12-01 19:00`
+- **Phạm vi / Mục đề bài:** Thiết lập workspace & quy chuẩn liêm chính học thuật
 - **Phần sinh viên tự thực hiện:**
-  - `[Mô tả cụ thể: tự đọc tài liệu, viết nháp mục X, thiết kế lớp Y, biên dịch và chạy thử...]`
+  - Đọc kỹ yêu cầu đề bài trong `Composition_over_inheritance_assignment.md`, xác định lộ trình nghiên cứu (Notion → `notes/` → `report/` → LaTeX/PDF) và phê duyệt bộ quy tắc quản trị AI cho workspace.
 - **Phần AI hỗ trợ:**
-  - `[VD: Giải thích khái niệm X, gợi ý 2 nguồn học thuật, review bản nháp draft_v1.md, hỗ trợ sửa lỗi biên dịch...]`
-- **File workspace bị tác động (theo yêu cầu cụ thể):** `[Không có / Tên file]`
+  - Hỗ trợ biên soạn bộ quy tắc quản trị workspace (`GEMINI.md`) và mẫu nhật ký theo dõi sử dụng AI (`AI_using_log.md`) bám sát yêu cầu liêm chính học thuật của đề bài.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `GEMINI.md`, `AI_using_log.md`
+- **Nguồn AI gợi ý trong phiên:** Không có.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
+
+### Phiên #02 — `2026-12-07 16:15–16:28`
+- **Phạm vi / Mục đề bài:** Introduction & Part 1.1 (`Inheritance`)
+- **Phần sinh viên tự thực hiện:**
+  - Tự đọc và chụp đối chiếu *Design Patterns* (Ch. 1, Sec. 1.1 p. 3; Sec. 1.6 pp. 15, 17–19) và *Effective C++* (Ch. 6, Item 32, p. 150) trên Notion (*Phase 1 - Research & Notes*).
+  - Tự diễn đạt phần Giới thiệu, phân biệt *Type/Class* và *Interface Inheritance/Class Inheritance*, nội dung mục `1.1.1` – `1.1.4` (kèm ví dụ `Student` `IS-A` `Person` và bẫy trực giác `Square`/`Rectangle`), sau đó rà soát và duyệt bản chuyển định dạng.
+- **Phần AI hỗ trợ:**
+  - Chuẩn hóa hình thức từ ghi chú Notion sang Markdown chuẩn báo cáo tại `notes/01_introduction_and_inheritance.md` (không viết thêm nội dung phân tích mới), khởi tạo khung bản nháp `report/report_draft_v1.md` theo mẫu `tk Latex/project_report_tk.md` và cập nhật quy chuẩn trình bày vào `GEMINI.md`.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `notes/01_introduction_and_inheritance.md` *(đổi tên ở Phiên #04)*, `report/report_draft_v1.md`, `GEMINI.md`
 - **Nguồn AI gợi ý trong phiên:**
-  - `[ ]` `[Author, Title, Year, URL/ISBN]` — *(trạng thái xác minh)*
+  - `[x]` E. Gamma et al., *Design Patterns*, 1994, ISBN `0-201-63361-2` — *(đã tự mở đọc & xác nhận)*.
+  - `[x]` S. Meyers, *Effective C++*, 3rd ed., 2005, ISBN `0-321-33487-6` — *(đã tự mở đọc & xác nhận)*.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
+
+### Phiên #03 — `2026-12-07 16:50`
+- **Phạm vi / Mục đề bài:** Part 1.2 (`Composition`) — Định hướng nghiên cứu & tra cứu nguồn
+- **Phần sinh viên tự thực hiện:**
+  - Chủ động khởi động giai đoạn nghiên cứu mục 1.2, đối chiếu khung câu hỏi đề bài để tự đọc giáo trình và tổng hợp ghi chú trên Notion.
+- **Phần AI hỗ trợ:**
+  - Gợi ý khung 4 câu hỏi trọng tâm khớp đề bài cho mục 1.2, giải thích khái niệm mức tổng quan (*black-box reuse*, *binding time*, `HAS-A` vs. `is-implemented-in-terms-of`, `Delegation` vs. `Forwarding`, kèm mặt đánh đổi) và đề xuất 4 nguồn học thuật đã kiểm chứng thông tin thư mục để sinh viên tự mở đọc.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** Không có *(chế độ chỉ đọc)*.
+- **Nguồn AI gợi ý trong phiên:**
+  - `[x]` E. Gamma et al., *Design Patterns*, 1994, ISBN `0-201-63361-2` (Ch. 1, Sec. 1.6, pp. 18–22) — *(đã tự mở đọc & xác nhận ở Phiên #04)*.
+  - `[x]` S. Meyers, *Effective C++*, 3rd ed., 2005, ISBN `0-321-33487-6` (Ch. 6, Item 38) — *(đã tự mở đọc & xác nhận ở Phiên #04)*.
+  - `[ ]` J. Bloch, *Effective Java*, 3rd ed., 2017/2018, ISBN-13 `978-0-13-468599-1` (Item 18) — *(chưa mở đọc)*.
+  - `[ ]` B. Stroustrup & H. Sutter, *C++ Core Guidelines*, https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines (C.120, C.121, C.129) — *(chưa mở đọc)*.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
+
+### Phiên #04 — `2026-12-08 16:20–16:25`
+- **Phạm vi / Mục đề bài:** Part 1.2 (`Composition`) — Chuẩn hóa ghi chú, tích hợp vào bản nháp báo cáo & cập nhật nhật ký AI
+- **Phần sinh viên tự thực hiện:**
+  - Tự đọc *Design Patterns* (Ch. 1, Sec. 1.6, pp. 19–20) và *Effective C++* (Ch. 6, Item 38), tự viết đầy đủ nội dung mục 1.2 trên Notion (gồm ví dụ `Hero`/`Attack` cho định nghĩa động tại *run-time*, ví dụ `Person` cho `HAS-A`, ví dụ `Window`/`Rectangle` cho `Delegation`, và mã nguồn C++ `Set<T>` cài đặt dựa trên `std::list<T>` cho `is-implemented-in-terms-of`).
+  - Đối chiếu khái niệm `Composition` trong C++ qua phiên hỏi phụ (*Side question*), trực tiếp đọc và phê duyệt `notes/1_2_composition.md` trước khi cho phép đưa vào báo cáo.
+- **Phần AI hỗ trợ:**
+  - Đổi tên `notes/01_introduction_and_inheritance.md` thành `notes/Introduction_and_1_1_inheritance.md` theo yêu cầu.
+  - Chuyển đổi ghi chú mục 1.2 của sinh viên từ Notion sang định dạng báo cáo chuẩn tại `notes/1_2_composition.md` (chỉ tổ chức/chuẩn hóa văn phong và sửa lỗi đánh máy nhỏ, không tự viết thêm phân tích mới).
+  - Sau khi sinh viên duyệt, tích hợp nội dung 1.2 vào `report/report_draft_v1.md` (cập nhật Mục lục và đối chiếu tài liệu tham khảo `[1]`, `[2]`) và cập nhật `AI_using_log.md`.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `notes/Introduction_and_1_1_inheritance.md`, `notes/1_2_composition.md`, `report/report_draft_v1.md`, `AI_using_log.md`
+- **Nguồn AI gợi ý trong phiên:** Không có nguồn mới *(trích dẫn 2 nguồn sinh viên đã tự mở đọc & xác nhận)*.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
+
+### Phiên #05 — `2026-12-09 12:06–12:25`
+- **Phạm vi / Mục đề bài:** Hoàn tất Part 1 (`1.3` & `1.4`), tạo bản xem trước LaTeX, cập nhật nhật ký AI & commit lên Git
+- **Phần sinh viên tự thực hiện:**
+  - Tự đọc *xUnit Test Patterns* (Ch. 23, Test Double Patterns) và *Working Effectively with Legacy Code* (Part I, Ch. 4, The Seam Model), tự biên soạn bảng so sánh 6 tiêu chí (mục `1.3`) và phần phân tích nguyên lý `Composition over Inheritance` (mục `1.4`) trên Notion.
+  - Trực tiếp rà soát và để lại 2 góp ý chỉnh sửa trên `notes/1_3_and_1_4_comparison_and_principle.md` (tách 2 mặt trong mỗi ô bảng thành 2 đoạn để dễ đọc, lược bỏ trích dẫn lặp lại ở mục `1.4`), quyết định bỏ phần `Tóm tắt` khỏi bản nháp, và yêu cầu xuất kịch bản LaTeX xem trước kèm commit lên repository.
+- **Phần AI hỗ trợ:**
+  - Chuyển đổi ghi chú mục `1.3` và `1.4` sang `notes/1_3_and_1_4_comparison_and_principle.md`, tra cứu xác minh nhà xuất bản cho 2 đầu sách mới (`[3]` Addison-Wesley Professional, `[4]` Prentice Hall), áp dụng 2 góp ý của sinh viên và tích hợp vào `report/report_draft_v1.md` (kèm bỏ mục `Tóm tắt` theo yêu cầu).
+  - Tạo bản xem trước LaTeX tại `report/latex/main.tex` (kèm `report/latex/assets/logo.png`) bám sát khung định dạng mẫu từ `tk Latex/main.tex` mà không tự viết thêm nội dung học thuật, giữ nguyên vùng chờ cho `Part 2–5`.
+  - Cập nhật `AI_using_log.md` và thực hiện `git commit`/`git push` các tệp thuộc đồ án theo yêu cầu.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `notes/1_3_and_1_4_comparison_and_principle.md`, `report/report_draft_v1.md`, `report/latex/main.tex`, `report/latex/assets/logo.png`, `AI_using_log.md`
+- **Nguồn AI gợi ý trong phiên:** Không có nguồn mới *(đối chiếu thông tin nhà xuất bản cho 2 nguồn sinh viên đã đọc là Meszaros 2007 và Feathers 2004)*.
 - **Xác nhận tuân thủ quy tắc:**
   - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
   - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
@@ -37,12 +106,12 @@
 
 ## Nháp tổng hợp AI Use Statement (dùng khi hoàn thành báo cáo)
 
-> Mẫu bắt buộc đặt ở cuối báo cáo theo `Composition_over_inheritance_assignment.md`:
+> Mẫu bắt buộc đặt ở cuối báo cáo theo `Composition_over_inheritance_assignment.md` (sẽ chốt câu chữ sau khi hoàn tất toàn bộ Part 1 – Part 5 và mã nguồn):
 
 ```text
 I used AI tools for this assignment.
-Tools used: ____________________
+Tools used: Antigravity
 How I used them (1-3 sentences): ____________________
 I checked all references and ran all submitted code. Part 5 is my own writing.
-Name / Student ID / Date:
+Name / Student ID / Date: Trần Lê Hưng / 25120332 / [YYYY-MM-DD]
 ```

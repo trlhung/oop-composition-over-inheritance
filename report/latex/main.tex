@@ -1,0 +1,689 @@
+% !TEX program = pdflatex
+\documentclass[11pt,a4paper]{article}
+
+% ==============================================================================
+% 1. DUAL-ENGINE ENCODING, TIMES NEW ROMAN & VIETNAMESE SUPPORT
+% ==============================================================================
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T5]{fontenc}
+  \usepackage{lmodern}    % Font monospace (lmtt) ho tro T5 tieng Viet cho \code{}
+  \usepackage{tgtermes}   % Times New Roman (TeX Gyre Termes) ho tro T5 tieng Viet
+  \usepackage{microtype}  % Toi uu gian chu, giam tran dong tu nhien
+  \usepackage[vietnamese, shorthands=off]{babel}
+\else
+  \usepackage{fontspec}
+  \setmainfont{TeX Gyre Termes}
+  \setmonofont[Scale=0.88, AutoFakeBold=1.5]{Latin Modern Mono}
+  \usepackage[vietnamese, shorthands=off]{babel}
+\fi
+
+% ==============================================================================
+% 2. PAGE LAYOUT & PACKAGES
+% ==============================================================================
+\usepackage[top=2.0cm, bottom=2.0cm, left=2.1cm, right=1.8cm]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+\setlength{\parindent}{0.65cm}
+\setlength{\parskip}{3pt}
+\emergencystretch=3em
+\usepackage{indentfirst}
+\raggedbottom
+
+\usepackage{graphicx}
+\usepackage[table]{xcolor}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage[section]{placeins}
+\usepackage{caption}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{listings}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{tikz}
+
+% ==============================================================================
+% 3. COLORS, CAPTIONS, TABLES, HEADINGS & C++ LISTINGS STYLING
+% ==============================================================================
+\definecolor{NavyPrimary}{HTML}{1B365D}
+\definecolor{AccentBlue}{HTML}{2B6CB0}
+\definecolor{SoftTint}{HTML}{F0F4F8}
+\definecolor{TableHeader}{HTML}{DCE8F5}
+\definecolor{CodeBg}{HTML}{F7F8FA}
+\definecolor{CodeBorder}{HTML}{CBD5E1}
+\definecolor{CodeKeyword}{HTML}{0550AE}
+\definecolor{CodeComment}{HTML}{6E7781}
+\definecolor{CodeString}{HTML}{0A3069}
+\definecolor{BoxGray}{HTML}{64748B}
+
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  textfont=it,
+  skip=4pt
+}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+
+% Dedicated float for C++ listings ("Doan ma")
+\newfloat{codefloat}{htbp}{loc}
+\floatname{codefloat}{Đoạn mã}
+\captionsetup[codefloat]{position=bottom, font=small, labelfont=bf, textfont=it, skip=3.5pt}
+
+% Clean booktabs + rowcolor compatibility
+\setlength{\aboverulesep}{0pt}
+\setlength{\belowrulesep}{0pt}
+\setlength{\extrarowheight}{1.5pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\floatsep}{6pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\titleformat{\section}{\large\bfseries\color{NavyPrimary}}{\thesection.}{0.5em}{}
+\titlespacing*{\section}{0pt}{11pt plus 2pt minus 1pt}{4pt plus 1pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{NavyPrimary}}{\thesubsection.}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{8pt plus 2pt minus 1pt}{3pt plus 1pt}
+\titleformat{\subsubsection}{\normalsize\bfseries\color{AccentBlue}}{\thesubsubsection.}{0.5em}{}
+\titlespacing*{\subsubsection}{0pt}{6pt plus 1.5pt minus 1pt}{2pt plus 0.5pt}
+
+\lstdefinestyle{cppstyle}{
+  language=C++,
+  backgroundcolor=\color{CodeBg},
+  basicstyle=\ttfamily\footnotesize,
+  keywordstyle=\bfseries\color{CodeKeyword},
+  commentstyle=\itshape\color{CodeComment},
+  stringstyle=\color{CodeString},
+  numberstyle=\tiny\color{BoxGray},
+  numbers=left,
+  numbersep=7pt,
+  frame=single,
+  rulecolor=\color{CodeBorder},
+  frameround=tttt,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  tabsize=4,
+  xleftmargin=12pt,
+  xrightmargin=2pt,
+  aboveskip=3pt,
+  belowskip=3pt
+}
+\lstset{style=cppstyle}
+
+% Header & Footer
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\textit{Báo cáo nghiên cứu OOP (CSC1003) --- Composition over Inheritance}}
+\fancyhead[R]{\footnotesize\textit{Trần Lê Hưng --- 25120332}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+\usepackage[unicode]{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=NavyPrimary,
+  citecolor=NavyPrimary,
+  urlcolor=AccentBlue,
+  pdftitle={Composition over Inheritance trong Lap trinh huong doi tuong},
+  pdfauthor={Tran Le Hung (25120332)}
+}
+
+% ==============================================================================
+% 4. HELPER MACROS
+% ==============================================================================
+\DeclareRobustCommand{\code}[1]{{\ttfamily\upshape\small\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\DeclareRobustCommand{\tcode}[1]{{\ttfamily\upshape\footnotesize\renewcommand{\_}{\textunderscore\allowbreak}#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+% Part heading matching assignment numbering (Part 1 -> 1.1, 1.2, ...)
+\newcommand{\partsection}[2]{%
+  \refstepcounter{section}%
+  \setcounter{subsection}{0}%
+  \setcounter{subsubsection}{0}%
+  \section*{Part \thesection\ -- #1}%
+  \addcontentsline{toc}{section}{Part \thesection\ -- #1}%
+  \label{#2}%
+}
+
+\newcommand{\placeholderbox}[2]{%
+  \begin{center}
+  \begin{tikzpicture}
+    \node[
+      draw=BoxGray,
+      dashed,
+      line width=0.8pt,
+      fill=SoftTint,
+      rounded corners=4pt,
+      minimum width=0.94\textwidth,
+      minimum height=1.7cm,
+      align=center,
+      text width=0.86\textwidth,
+      inner sep=8pt
+    ] {\textcolor{NavyPrimary}{\textbf{#1}}\\[4pt]\footnotesize\textit{#2}};
+  \end{tikzpicture}
+  \end{center}
+}
+
+\newenvironment{styledquote}{%
+  \begin{quote}\color{NavyPrimary}\itshape
+}{%
+  \end{quote}
+}
+
+\addto\captionsvietnamese{%
+  \renewcommand{\refname}{Tài liệu Tham khảo}%
+}
+
+\begin{document}
+
+% ==============================================================================
+% TRANG BIA (COVER PAGE)
+% ==============================================================================
+\hypersetup{pageanchor=false}
+\newgeometry{top=2.1cm, bottom=2.1cm, left=2.4cm, right=2.4cm}
+\begin{titlepage}
+  \begin{tikzpicture}[remember picture, overlay]
+    \draw[NavyPrimary, line width=1.6pt]
+      ([xshift=1.4cm, yshift=-1.4cm]current page.north west)
+      rectangle
+      ([xshift=-1.4cm, yshift=1.4cm]current page.south east);
+    \draw[AccentBlue, line width=0.6pt]
+      ([xshift=1.6cm, yshift=-1.6cm]current page.north west)
+      rectangle
+      ([xshift=-1.6cm, yshift=1.6cm]current page.south east);
+  \end{tikzpicture}
+
+  \centering
+  \vspace*{0.3cm}
+
+  {\large\bfseries TRƯỜNG ĐẠI HỌC KHOA HỌC TỰ NHIÊN, ĐHQG - TP.HCM}\\[4pt]
+  {\large\bfseries KHOA CÔNG NGHỆ THÔNG TIN}\\[0.85cm]
+
+  \IfFileExists{assets/logo.png}{%
+    \includegraphics[height=3.2cm]{assets/logo.png}%
+  }{%
+    \begin{tikzpicture}
+      \node[draw=BoxGray, dashed, rounded corners=4pt, fill=SoftTint,
+            minimum width=4.2cm, minimum height=2.8cm, align=center]
+        {\small\textit{[Khung đặt Logo Trường / Khoa]}};
+    \end{tikzpicture}%
+  }
+
+  \vspace{0.9cm}
+  {\Large\bfseries\color{NavyPrimary} BÁO CÁO NGHIÊN CỨU MÔN HỌC}\\[4pt]
+  {\large\bfseries\color{AccentBlue} PHƯƠNG PHÁP LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG}\\[0.5cm]
+  \rule{0.80\textwidth}{1.2pt}\\[0.55cm]
+  {\LARGE\bfseries\color{NavyPrimary}\linespread{1.32}\selectfont
+    COMPOSITION OVER INHERITANCE\\[8pt]
+    {\Large\color{AccentBlue} TRONG LẬP TRÌNH HƯỚNG ĐỐI TƯỢNG}\par
+  }
+  \vspace{0.45cm}
+  \rule{0.80\textwidth}{1.2pt}
+
+  \vfill
+
+  \begin{center}
+  {\normalsize
+  \renewcommand{\arraystretch}{1.38}
+  \begin{tabular}{@{}ll@{}}
+    \textbf{Học phần:} & Phương pháp Lập trình hướng đối tượng (\code{CSC1003}) \\
+    \textbf{Lớp:} & \code{25CTT5} \\
+    \textbf{Giảng viên hướng dẫn:} & Trần Duy Thảo \\
+    \textbf{Sinh viên thực hiện:} & Trần Lê Hưng --- \textbf{MSSV:} \code{25120332} \\
+    \textbf{Ngôn ngữ mã nguồn minh họa:} & C++ \\
+  \end{tabular}
+  }
+  \end{center}
+
+  \vspace{1.2cm}
+  {\centering\small\bfseries TP. Hồ Chí Minh, tháng 12 năm 2026\par}
+  \vspace{0.2cm}
+\end{titlepage}
+\restoregeometry
+\hypersetup{pageanchor=true}
+
+% ==============================================================================
+% FRONT MATTER: MUC LUC
+% ==============================================================================
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+% ==============================================================================
+% GIOI THIEU (INTRODUCTION)
+% ==============================================================================
+\section*{Giới thiệu (Introduction)}
+\addcontentsline{toc}{section}{Giới thiệu (Introduction)}
+
+Trong kỹ thuật lập trình hiện đại, lập trình hướng đối tượng --- Object-Oriented Programming (OOP) --- là một chuẩn mực cho kiến trúc hệ thống. Ở tầng thiết kế, \textit{design patterns} là những mô hình tổ chức sự tương tác giữa các \textit{objects} và các \textit{classes} được tùy biến nhằm giải quyết một vấn đề thiết kế tổng quát có tính lặp lại trong một ngữ cảnh cụ thể~\cite{gof}:
+
+\begin{styledquote}
+``The design patterns in this book are descriptions of communicating objects and classes that are customized to solve a general design problem in a particular context.'' {\upshape\normalcolor --- Gamma et al., Chapter 1, Section 1.1, p.~3~\cite{gof}}
+\end{styledquote}
+
+Các cơ chế nền tảng như \code{Inheritance} và \code{Composition} đóng vai trò cơ sở xây dựng nên các \textit{design patterns} tổng quát cho hệ thống. Báo cáo này tập trung phân tích hai cơ chế nổi bật nhất của OOP là \code{Inheritance} và \code{Composition}, cùng các nguyên lý thiết kế kinh điển xoay quanh chúng. Các nguyên lý OOP và hệ thống ưu/nhược điểm phổ quát được tham khảo chủ yếu từ tài liệu \textit{Design Patterns} của Gamma et al.~\cite{gof}, do đó ngôn ngữ dùng cho mã nguồn minh họa trong báo cáo được lựa chọn là \textbf{C++}.
+
+% TODO: Bo sung 1--2 cau neu ro pham vi va cau truc 5 phan (Part 1 -- Part 5) cua bao cao.
+
+% ==============================================================================
+% PART 1 - FUNDAMENTAL CONCEPTS
+% ==============================================================================
+\partsection{Fundamental Concepts}{sec:part1}
+
+Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực hóa các \textit{design patterns} là \code{Inheritance} (gồm \textit{class inheritance} và \textit{interface inheritance}) và \code{Composition} (\textit{object composition})~\cite{gof}. Trước khi đi sâu vào từng cơ chế, cần phân biệt hai cặp khái niệm cốt lõi sau (Bảng~\ref{tab:interface_vs_impl}):
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Phân biệt các cặp khái niệm nền tảng giữa \textit{Interface} và \textit{Implementation} trong OOP~\cite{gof}.}
+  \label{tab:interface_vs_impl}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{P{3.4cm} Y Y}
+    \toprule
+    \rowcolor{TableHeader}
+    \textbf{Cặp khái niệm} & \textbf{Thành phần thứ nhất} & \textbf{Thành phần thứ hai} \\
+    \midrule
+    \textbf{Type vs.\ Class} &
+      \textbf{Type (\tcode{Interface}):} định nghĩa tập hợp các \textit{operations} (hợp đồng giao tiếp) mà một đối tượng có thể đáp ứng. &
+      \textbf{Class (\tcode{Implementation}):} định nghĩa cách đối tượng được cài đặt bên trong (\textit{internal state} và phần \textit{implementation} của các \textit{operations}). \\
+    \midrule
+    \textbf{Interface Inheritance vs.\ Class Inheritance} &
+      \textbf{Interface Inheritance (\tcode{Subtyping}):} xác định \textit{khi nào một đối tượng có thể được dùng thay thế cho đối tượng khác} (dựa trên việc chia sẻ chung \textit{interface}, tạo nền tảng cho \tcode{Polymorphism}). &
+      \textbf{Class Inheritance (\tcode{Implementation Inheritance}):} xác định \textit{cách cài đặt của một lớp được xây dựng dựa trên cài đặt của lớp khác} (tái sử dụng mã nguồn và biểu diễn bên trong). \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+\noindent\textit{Lưu ý quan trọng:} Nhiều ngôn ngữ lập trình như C++ hay Java dùng chung một cú pháp kế thừa cho cả hai dạng trên nên rất dễ gây nhầm lẫn. Khi bàn về nguyên lý \textbf{``Composition over Inheritance''}, mục tiêu là hạn chế \code{class inheritance} (kế thừa cài đặt), chứ không phải loại bỏ \code{interface inheritance} --- vốn rất cần thiết cho \code{Polymorphism} và cho chính \code{Composition}~\cite{gof}.
+
+% ------------------------------------------------------------------------------
+\subsection{Inheritance}
+\label{sec:inheritance}
+
+\subsubsection{Định nghĩa}
+
+\code{Inheritance} gồm hai dạng là \code{class inheritance} và \code{interface inheritance}~\cite{gof}:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\code{Class Inheritance}} là phương thức định nghĩa các lớp mới (\textit{subclasses}) từ những lớp đã tồn tại (\textit{parent classes}). Khi được định nghĩa bằng \code{class inheritance}, \textit{subclass} thừa kế toàn bộ \textit{data} và \textit{operations} mà \textit{parent class} định nghĩa. Nhờ đó, \textit{object} được khởi tạo từ \textit{subclass} sở hữu cả \textit{data} và \textit{operations} do bản thân \textit{subclass} định nghĩa lẫn từ các \textit{parent classes} của nó~\cite{gof}.
+  \item \textbf{Phân biệt \code{abstract class} và \code{concrete class}}~\cite{gof}:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+      \item \textbf{\code{Abstract class}:} là lớp có chức năng chính là định nghĩa một \textit{interface} chung cho các \textit{subclasses} của nó. Một \code{abstract class} trì hoãn (\textit{defer}) một phần hoặc toàn bộ \textit{implementation} của các \textit{operations} xuống cho từng lớp con tự định nghĩa, và không thể khởi tạo trực tiếp thành \textit{object}.
+      \item \textbf{\code{Concrete class}:} là những lớp không phải \code{abstract class} --- có phần cài đặt đầy đủ và có thể khởi tạo trực tiếp thành \textit{object}.
+    \end{itemize}
+  \item Một cách tổng quát, \code{class inheritance} là cơ chế mở rộng chức năng của ứng dụng bằng cách tái sử dụng những chức năng sẵn có, cho phép định nghĩa các đối tượng mới một cách nhanh chóng~\cite{gof}.
+\end{itemize}
+
+\subsubsection{Những vấn đề \texorpdfstring{\code{Inheritance}}{Inheritance} giải quyết}
+
+\begin{enumerate}[leftmargin=1.4em, itemsep=2.5pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Tái sử dụng mã nguồn (\textit{Code reuse}):} giúp tránh lặp lại mã nguồn (\textit{code duplication}) giữa các lớp có chung \textit{data}/\textit{operations}, cho phép xây dựng lớp mới bằng cách chỉ viết phần khác biệt so với \textit{parent class}~\cite{gof}.
+  \item \textbf{Định nghĩa họ đối tượng dùng chung \textit{interface} và hỗ trợ \code{Polymorphism}:} thường thông qua việc kế thừa cùng một \code{abstract class}~\cite{gof}:
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+      \item \textbf{Điều kiện dùng kế thừa đúng cách để tạo \code{Subtype}:} mọi lớp con kế thừa từ \code{abstract class} phải giữ trọn \textit{interface} của lớp cha --- chỉ thêm (\textit{add}) hoặc ghi đè (\textit{override}), \textbf{không ẩn đi} (\textit{not hide}) các \textit{operations} của lớp cha. Khi đó mọi lớp con đều đáp ứng được các \textit{requests} của \code{abstract class} và thực sự là \textit{subtype} thay thế được.
+      \item \textbf{Hai lợi ích khi \textit{client} chỉ thao tác qua \textit{interface} của \code{abstract class}:}
+        \begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt]
+          \item \textit{Client} không cần biết kiểu cụ thể (\textit{specific types}) của đối tượng đang dùng, miễn là đối tượng tuân thủ đúng \textit{interface} mà \textit{client} kỳ vọng.
+          \item \textit{Client} không cần biết lớp cài đặt (\textit{implementing classes}) bên dưới, mà chỉ phụ thuộc vào \code{abstract class} định nghĩa \textit{interface}.
+        \end{itemize}
+      \item \textbf{Nguyên lý thiết kế cốt lõi rút ra (GoF):} \textbf{\textit{``Program to an interface, not an implementation.''}} Nguyên lý này giúp giảm mạnh \textit{implementation dependencies} giữa các phân hệ --- tạo nền tảng liên hệ trực tiếp tới Open/Closed Principle (OCP) và Dependency Inversion Principle (DIP) ở Part~4~\cite{gof}.
+    \end{itemize}
+\end{enumerate}
+
+\subsubsection{Ưu điểm và Nhược điểm}
+
+\noindent\textbf{Ưu điểm (\textit{Advantages}):}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Tái sử dụng và mở rộng nhanh (\code{class inheritance}):} nhờ được ngôn ngữ lập trình hỗ trợ trực tiếp, \code{class inheritance} được định nghĩa tĩnh tại \textit{compile-time}, dễ dàng kế thừa \textit{data}/\textit{operations} và tùy biến thông qua \code{override}~\cite{gof}.
+  \item \textbf{Hỗ trợ \code{Polymorphism} (\code{interface inheritance}):} cho phép tạo họ đối tượng dùng chung \textit{interface}, giúp \textit{client} tương tác đồng nhất thông qua \code{abstract class} mà không cần thiết lập các cơ chế phân loại đối tượng thủ công~\cite{gof}.
+\end{enumerate}
+
+\noindent\textbf{Nhược điểm (\textit{Disadvantages}):}
+\begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Phá vỡ \code{Encapsulation} (\textit{white-box reuse}) và gây \code{Tight coupling}:} khái niệm \textit{``white-box''} phản ánh việc thông qua \code{Inheritance}, các cơ chế được cài đặt trong \textit{subclass} phụ thuộc vào chi tiết nội tại của \textit{parent class}. Những thay đổi trong \textit{parent class} dễ dẫn đến lỗi ở \textit{subclass}, buộc \textit{subclass} phải được rà soát và cập nhật mỗi khi \textit{parent class} chỉnh sửa~\cite{gof}.
+  \item \textbf{Cố định tại \textit{compile-time}:} quan hệ kế thừa và phần \textit{implementation} được kế thừa bị khóa cứng từ lúc biên dịch, nên không thể thay đổi hành vi kế thừa của đối tượng một cách linh hoạt tại \textit{runtime}. Khi đối tượng cần đổi hành vi trong quá trình chạy, \code{class inheritance} buộc phải tạo đối tượng mới từ lớp khác và sao chép lại trạng thái thay vì thay thế hành vi trực tiếp~\cite{gof}.
+  \item \textbf{Hạn chế tái sử dụng độc lập và dễ gây bùng nổ lớp con (\code{Subclass explosion}):} \textit{subclass} buộc phải mang theo toàn bộ \textit{data}, \textit{operations} và các phụ thuộc từ \textit{parent class}; nếu có phần cài đặt không phù hợp với ngữ cảnh mới thì rất khó tách \textit{subclass} ra để tái sử dụng độc lập. Ngoài ra, khi đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng \code{Inheritance} để tổ hợp, số lượng \textit{subclasses} sẽ tăng theo cấp số nhân (tích Descartes), làm cây phân cấp lớp phình to và khó bảo trì~\cite{gof}.
+\end{enumerate}
+
+\subsubsection{Quan hệ \texorpdfstring{\code{IS-A}}{IS-A} (\textit{IS-A Relationship})}
+
+Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~32, p.~150), \textbf{\code{IS-A} relationship} là mối liên hệ giữa \textit{subclass} và \textit{parent class} khi khai báo \textit{subclass} thông qua \code{public inheritance}~\cite{meyers}. Khi viết \textit{subclass} \code{A} kế thừa công khai từ \textit{parent class} \code{B}, ta đang khẳng định rằng mọi đối tượng kiểu \code{A} đều \textbf{là} (\textit{``is-a''}) kiểu \code{B}, nhưng không có chiều ngược lại --- tức \code{B} đại diện cho khái niệm tổng quát hơn, còn \code{A} đại diện cho khái niệm cụ thể hơn suy ra từ \code{B}~\cite{meyers}.
+
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Ví dụ hợp lệ (\code{Student} \code{IS-A} \code{Person}):} một \code{Student} chắc chắn là một \code{Person}; mọi đặc tính mà đối tượng \code{Person} có (\textit{tên, tuổi, ngày sinh\ldots{}}) thì \code{Student} đều có, đồng thời \code{Student} có thêm những đặc tính riêng (\textit{mã học sinh, lớp\ldots{}}) mà \code{Person} không có. Quan trọng hơn, mọi thao tác áp dụng được cho \code{Person} đều áp dụng được cho \code{Student}, còn chiều ngược lại thì không~\cite{meyers}.
+  \item \textbf{Bẫy trực giác khi thiết kế \code{IS-A} (\code{Square} và \code{Rectangle}):} một cách trực quan theo hình học, ta dễ nghĩ có thể định nghĩa lớp \code{Square} (hình vuông) là một \textit{subclass} kế thừa công khai từ lớp \code{Rectangle} (hình chữ nhật), bởi mọi hình vuông đều là hình chữ nhật nhưng không phải hình chữ nhật nào cũng là hình vuông (Đoạn mã~\ref{lst:square_rect}).
+\end{itemize}
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+class Rectangle { /* ... */ };
+class Square : public Rectangle { /* ... */ };
+\end{lstlisting}
+\caption{Thiết kế \code{Square} kế thừa \code{Rectangle} qua \code{public inheritance} dễ gây nhầm lẫn theo trực giác hình học~\cite{meyers}.}
+\label{lst:square_rect}
+\end{codefloat}
+
+Tuy nhiên, trong OOP thiết kế này là \textbf{SAI} khi xét \code{Rectangle} là đối tượng \textbf{\code{mutable}} (có thể thay đổi trạng thái sau khi khởi tạo): với một \code{Rectangle}, ta có thể tùy ý thay đổi độc lập chiều dài và chiều rộng; nếu khai báo \code{Square} \code{IS-A} \code{Rectangle}, đối tượng \code{Square} cũng phải đáp ứng được điều đó. Trên thực tế, độ dài các cạnh của hình vuông phải luôn bằng nhau, nên không thể độc lập thay đổi riêng một cặp cạnh mà giữ nguyên cặp cạnh còn lại~\cite{meyers}.
+
+Như vậy, về bản chất, \textbf{\code{IS-A} relationship} trong OOP là \textbf{hợp đồng hành vi}: mọi điều đúng với \textit{parent class} buộc phải đúng với \textit{subclass}, do đó cần cẩn trọng và không thiết lập cây kế thừa \code{IS-A} chỉ dựa trên trực giác toán học hay ngôn ngữ đời thường~\cite{meyers}.
+
+% ------------------------------------------------------------------------------
+\subsection{Composition}
+\label{sec:composition}
+
+\subsubsection{Định nghĩa}
+
+\code{Object composition} (gọi tắt là \code{Composition}) là một cơ chế thay thế cho \code{class inheritance} nhằm tái sử dụng mã nguồn. Với cơ chế này, một chức năng mới phức tạp hơn được tạo thành bằng cách kết hợp nhiều đối tượng khác nhau~\cite{gof}.
+
+Đối với \code{Composition}, các đối tượng được sử dụng làm thành phần cấu tạo bắt buộc phải có \textit{well-defined interfaces} --- tức \textit{interface} của từng đối tượng phải được định nghĩa một cách chi tiết, chặt chẽ --- và chúng chỉ tương tác với nhau thông qua các \textit{interfaces} đó~\cite{gof}. Cách tái sử dụng mã nguồn này được gọi là \textit{black-box reuse} (đối lập với \textit{white-box reuse} của \code{Inheritance}), bởi không có bất kỳ chi tiết nội tại nào của các đối tượng thành phần (\textit{component objects}) bị lộ ra hay có thể bị truy cập trực tiếp bởi đối tượng chứa, qua đó bảo toàn \code{Encapsulation}~\cite{gof}.
+
+\subsubsection{Sự khác biệt so với \texorpdfstring{\code{Inheritance}}{Inheritance}}
+
+So với \code{Inheritance}, \code{Composition} khác biệt trên ba phương diện cơ chế cốt lõi sau~\cite{gof}:
+\begin{enumerate}[leftmargin=1.4em, itemsep=2.5pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Cơ chế tái sử dụng:} \textit{white-box reuse} của \code{class inheritance} phụ thuộc vào chi tiết cài đặt bên trong của \textit{parent class}, trong khi \textit{black-box reuse} của \code{Composition} chỉ phụ thuộc vào bản thân \textit{interface} --- hai cách tiếp cận này đối lập nhau~\cite{gof}.
+  \item \textbf{Thời điểm ràng buộc (\textit{Binding time}):} \code{Inheritance} được cố định tĩnh tại \textit{compile-time}, trong khi \code{Composition} có thể thay đổi thành phần một cách linh hoạt xuyên suốt \textit{run-time} (định nghĩa động), miễn là đối tượng mới tuân thủ cùng \textit{interface}~\cite{gof}.
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+      \item \textit{Minh họa định nghĩa động tại run-time:} Giả sử một đối tượng \code{Hero} có hai phương thức tấn công là \code{Sword} và \code{Bow}. Nếu chương trình thiết kế hai phương thức này bằng \code{Inheritance}, hệ thống sẽ hình thành hai nhánh cây kế thừa độc lập là \code{Hero} $\rightarrow$ \code{SwordHero} và \code{Hero} $\rightarrow$ \code{BowHero}. Khi chương trình đang chạy mà người chơi muốn chuyển đổi phương thức tấn công, chương trình buộc phải thực hiện thao tác chuyển đổi gượng gạo: tạo đối tượng thuộc lớp phương thức tấn công mới, sao chép trạng thái hiện tại, rồi xóa bỏ đối tượng cũ. Ngược lại, với \code{object composition}, \code{Hero} chứa một thành phần \code{Attack} thông qua một \textit{interface} chung; miễn là cả \code{Sword} và \code{Bow} cùng hiện thực (\textit{implement}) \textit{interface} này, việc thay đổi phương thức tấn công của \code{Hero} trong lúc chạy chỉ đơn giản là thay thế đối tượng \code{Attack}, giữ nguyên thể hiện \code{Hero} hiện có.
+    \end{itemize}
+  \item \textbf{Tác động lên kiến trúc hệ thống:} Khác với \code{Inheritance} dễ dẫn đến cây phân cấp lớp sâu và phình to, \code{Composition} giữ cho các lớp nhỏ gọn, tập trung vào một nhiệm vụ (\textit{focused on one task}) và được đóng gói tốt (\textit{encapsulated}), từ đó dễ quản lý hơn. Đổi lại, số lượng đối tượng tại \textit{run-time} tăng lên và hành vi của hệ thống phụ thuộc nhiều vào sự tương tác giữa các đối tượng thay vì được định nghĩa tĩnh trong từng lớp~\cite{gof}.
+\end{enumerate}
+
+\subsubsection{Quan hệ \texorpdfstring{\code{HAS-A}}{HAS-A} (\textit{HAS-A Relationship})}
+
+Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~38), xét về mối quan hệ giữa các kiểu dữ liệu, \code{Composition} hình thành khi đối tượng thuộc kiểu này chứa đối tượng thuộc kiểu khác (Đoạn mã~\ref{lst:person_has_a})~\cite{meyers}.
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+class Address { /* ... */ };
+class PhoneNumber { /* ... */ };
+
+class Person {
+public:
+    /* ... */
+private:
+    std::string name;
+    Address address;
+    PhoneNumber voiceNumber;
+    PhoneNumber faxNumber;
+};
+\end{lstlisting}
+\caption{Minh họa quan hệ \code{HAS-A} thông qua việc lớp \code{Person} chứa các đối tượng thành phần thuộc kiểu khác~\cite{meyers}.}
+\label{lst:person_has_a}
+\end{codefloat}
+
+Trong ví dụ trên, đối tượng \code{Person} được tạo thành từ \code{std::string}, một đối tượng \code{Address} và hai đối tượng \code{PhoneNumber}. Ta có thể phát biểu rằng \textit{``một \code{Person} có (\code{has-a}) \code{name}, \code{address}, \code{voiceNumber} và \code{faxNumber}''} --- đây chính là quan hệ \code{HAS-A} giữa các đối tượng trong cơ chế \code{Composition}~\cite{meyers}.
+
+\noindent\textit{Lưu ý:} Nếu \code{IS-A} là ngữ nghĩa thiết kế của \code{public inheritance}, thì \code{Composition} mang hai ngữ nghĩa khác nhau: \code{has-a} (như đã trình bày ở trên) và \code{is-implemented-in-terms-of} (được diễn giải chi tiết ở mục~\ref{sec:comp_reuse})~\cite{meyers}.
+
+\subsubsection{Cách \texorpdfstring{\code{Composition}}{Composition} hỗ trợ tái sử dụng mã nguồn}
+\label{sec:comp_reuse}
+
+\code{Composition} hỗ trợ tái sử dụng mã nguồn thông qua hai cơ chế chính:
+\begin{enumerate}[leftmargin=1.4em, itemsep=3pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\code{Delegation} --- tái sử dụng hành vi linh hoạt tại \textit{run-time}:}
+    \code{Composition} sở hữu cơ chế \code{Delegation}, đóng vai trò tương tự việc \textit{subclass} chuyển giao \textit{requests} cho \textit{parent class} trong \code{Inheritance}~\cite{gof}. Với \code{Delegation}, có hai đối tượng tham gia xử lý một \textit{request}: \textit{receiver} (đối tượng nhận) tiếp nhận \textit{request} và ủy quyền phần xử lý cho đối tượng thành phần đóng vai trò \textit{delegate} (đối tượng đại diện), thay vì tự cài đặt lại hoặc kế thừa thông qua một \code{concrete class}. Ngoài ra, nếu \textit{request} đòi hỏi ngữ cảnh của đối tượng hiện tại, \textit{receiver} có thể truyền tham chiếu hoặc con trỏ tới chính nó (tương tự con trỏ \code{this}) khi ủy thác lời gọi xuống \textit{delegate}~\cite{gof}.
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+      \item \textit{Ví dụ minh họa (\code{Window} và \code{Rectangle}):} Theo Gamma et al., để xây dựng một đối tượng cửa sổ hình chữ nhật, thay vì định nghĩa lớp \code{Window} làm \textit{subclass} của lớp \code{Rectangle}, lớp \code{Window} có thể tái sử dụng các hành vi của \code{Rectangle} bằng cách lưu giữ một thể hiện (\textit{instance}) \code{Rectangle} làm biến thành viên của chính nó và ủy quyền lời gọi các hành vi liên quan cho đối tượng đó~\cite{gof}. Lợi ích chính của cách tiếp cận này là khả năng phối hợp các hành vi khác nhau tại \textit{run-time} và linh hoạt thay đổi cách điều phối chúng: ví dụ, cửa sổ có thể chuyển thành hình tròn chỉ bằng cách đổi đối tượng \code{Rectangle} mà \code{Window} đang giữ thành \code{Circle} (giả định cả \code{Rectangle} và \code{Circle} cùng hiện thực một \textit{interface} / \code{abstract class} chung, và \code{Window} giữ thành phần thông qua con trỏ hoặc tham chiếu tới \textit{interface} đó)~\cite{gof}.
+      \item \textit{Đánh đổi:} Tương tự các kỹ thuật tăng tính linh hoạt khác dựa trên \code{object composition}, một phần mềm được tham số hóa càng sâu thì càng phức tạp trong việc đọc hiểu và truy vết luồng thực thi. Tuy vậy, \code{Delegation} vẫn là một cơ chế hữu dụng khi mức độ phức tạp hóa phát sinh là xứng đáng để đổi lấy sự tiện lợi mang lại, và việc đánh giá điều này phụ thuộc vào ngữ cảnh của từng bài toán cụ thể~\cite{gof}.
+    \end{itemize}
+
+  \item \textbf{\code{is-implemented-in-terms-of} --- tái sử dụng có chọn lọc ở tầng cài đặt:}
+    Ở \textit{implementation domain}, \code{Composition} còn mang ngữ nghĩa \code{is-implemented-in-terms-of}, tức một lớp chứa đối tượng của lớp khác làm thành phần \code{private} để tận dụng phần cài đặt sẵn có~\cite{meyers}.
+    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
+      \item \textit{Ví dụ minh họa (\code{Set\textless{}T\textgreater{}} cài đặt dựa trên \code{std::list\textless{}T\textgreater{}}):} Một ví dụ do Scott Meyers đưa ra là việc cài đặt \code{Set} dựa trên \code{std::list} của C++~\cite{meyers}. Ta không thể sử dụng \code{public inheritance} vì \code{Set} và \code{std::list} vi phạm quan hệ \code{IS-A}: \code{std::list} cho phép các phần tử trùng lặp trong khi một đối tượng \code{Set} chỉ chứa các phần tử độc nhất. Thay vào đó, ta cài đặt lớp \code{Set} giữ một \code{std::list} bên trong ở phạm vi \code{private} và chỉ gọi lại các thao tác cần thiết của \code{std::list}, qua đó giúp giữ cho \textit{interface} công khai được sạch sẽ (Đoạn mã~\ref{lst:set_impl})~\cite{meyers}.
+    \end{itemize}
+\end{enumerate}
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+template<class T>
+class Set {
+public:
+    bool member(const T& item) const;
+    void insert(const T& item);
+    void remove(const T& item);
+    std::size_t size() const;
+private:
+    std::list<T> rep;
+};
+
+template<typename T>
+bool Set<T>::member(const T& item) const {
+    return std::find(rep.begin(), rep.end(), item) != rep.end();
+}
+
+template<typename T>
+void Set<T>::insert(const T& item) {
+    if (!member(item)) rep.push_back(item);
+}
+
+template<typename T>
+void Set<T>::remove(const T& item) {
+    typename std::list<T>::iterator it = std::find(rep.begin(), rep.end(), item);
+    if (it != rep.end()) rep.erase(it);
+}
+
+template<typename T>
+std::size_t Set<T>::size() const {
+    return rep.size();
+}
+\end{lstlisting}
+\caption{Cài đặt lớp \code{Set\textless{}T\textgreater{}} dựa trên thành phần \code{private} \code{std::list\textless{}T\textgreater{}} theo ngữ nghĩa \code{is-implemented-in-terms-of}~\cite{meyers}.}
+\label{lst:set_impl}
+\end{codefloat}
+
+\noindent\textit{Đánh đổi:} Nhược điểm của phương pháp này là lập trình viên phải viết các hàm chuyển tiếp tường minh thay vì được tự động thừa hưởng các phương thức như khi dùng \code{Inheritance}~\cite{meyers}.
+
+% ------------------------------------------------------------------------------
+\subsection{Composition vs.\ Inheritance}
+\label{sec:comparison}
+
+Trên cơ sở các đặc trưng kỹ thuật đã phân tích ở mục~\ref{sec:inheritance} và mục~\ref{sec:composition}, Bảng~\ref{tab:comparison} tổng hợp so sánh giữa \code{Composition} và \code{Inheritance} theo sáu tiêu chí thiết kế cốt lõi.
+
+{\footnotesize\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.20}
+\begin{longtable}{P{2.5cm} P{6.8cm} P{6.8cm}}
+  \caption{So sánh tổng hợp giữa \code{Composition} và \code{Inheritance} theo 6 tiêu chí thiết kế~\cite{gof,meyers}.}
+  \label{tab:comparison} \\
+  \toprule
+  \rowcolor{TableHeader}
+  \textbf{Tiêu chí} & \textbf{\tcode{Composition}} & \textbf{\tcode{Inheritance}} \\
+  \midrule
+  \endfirsthead
+
+  \caption[]{So sánh tổng hợp giữa \code{Composition} và \code{Inheritance} theo 6 tiêu chí thiết kế (tiếp theo).} \\
+  \toprule
+  \rowcolor{TableHeader}
+  \textbf{Tiêu chí} & \textbf{\tcode{Composition}} & \textbf{\tcode{Inheritance}} \\
+  \midrule
+  \endhead
+
+  \midrule
+  \multicolumn{3}{r}{\textit{(Xem tiếp trang sau)}} \\
+  \endfoot
+
+  \bottomrule
+  \endlastfoot
+
+  \textbf{Code reuse} &
+    Lợi thế lớn nhất là khả năng tái sử dụng có chọn lọc và tổ hợp nhiều thành phần độc lập thông qua \textit{interface}, từ đó giúp \textit{codebase} bảo toàn \tcode{Encapsulation}.\par\vspace{3pt}
+    Tuy nhiên, việc phải viết thêm mã chuyển tiếp tường minh và phát sinh thêm tầng gián tiếp lại khiến luồng thực thi khó theo dõi hơn trong triển khai thực tiễn. &
+    Khả năng tái sử dụng một cách tự động, nhanh và ít mã lặp lại tại \textit{compile-time}; cây kế thừa trực quan, dễ hình dung.\par\vspace{3pt}
+    Tuy vậy, việc \textit{subclass} thừa hưởng tất cả những phần cài đặt và phụ thuộc không cần thiết từ \textit{parent class} dẫn đến khó khăn khi cần tách ra dùng độc lập trong ngữ cảnh khác. \\
+  \midrule
+
+  \textbf{Coupling} &
+    Hạn chế rất tốt hiện tượng \textit{tight coupling}. Đối tượng chứa chỉ phụ thuộc vào \textit{interface} công khai của \textit{component objects}, nên thay đổi trong cài đặt bên trong thành phần không kéo theo lỗi dây chuyền.\par\vspace{3pt}
+    Tuy nhiên, lợi thế này chỉ thực sự đạt được khi tương tác qua một \tcode{abstract class} hoặc \textit{interface} ổn định; nếu một lớp chứa kiểu \tcode{concrete class} cụ thể hoặc \textit{interface} thành phần thay đổi chữ ký hàm thì sự phụ thuộc vẫn tồn tại (dù nhẹ hơn phụ thuộc vào chi tiết nội tại của \tcode{class inheritance}). &
+    Về mặt lợi thế, \tcode{interface inheritance} giúp \textit{client} chỉ phụ thuộc vào \tcode{abstract class} (tức \textit{interface}), qua đó giảm \textit{implementation dependencies} với các lớp cài đặt bên dưới.\par\vspace{3pt}
+    Bù lại, hiện tượng \textit{tight coupling} do \tcode{class inheritance} gây ra (mạnh nhất giữa \textit{parent class} và \textit{subclass}) xuất phát từ việc \textit{subclass} phụ thuộc vào chi tiết cài đặt bên trong \textit{parent class}, dẫn đến mọi thay đổi trong \textit{parent class} đều có rủi ro làm hỏng \textit{subclass} kế thừa nó. \\
+  \midrule
+
+  \textbf{Flexibility} &
+    Định nghĩa động tại \textit{run-time}: có thể thay đổi đối tượng thành phần và phối hợp hành vi linh hoạt khi chương trình đang chạy miễn tuân thủ cùng \textit{interface} (ví dụ: đổi \tcode{Attack} của \tcode{Hero} giữa \tcode{Sword}/\tcode{Bow}; đổi \tcode{Rectangle} sang \tcode{Circle} trong \tcode{Window}).\par\vspace{3pt}
+    Tuy nhiên, ta chỉ đạt được tính linh hoạt này khi đã dự trù và thiết kế sẵn các \textit{well-defined interfaces} tại đúng vị trí cần thay đổi. Việc dự trù sai hoặc tách chức năng quá nhỏ sẽ tạo ra những logic phức tạp không cần thiết, đồng thời hành vi thực tế của chương trình ở \textit{run-time} phụ thuộc vào cấu hình đối tượng động nên mã nguồn kém tường minh hơn so với cấu trúc tĩnh. &
+    Đối với những cấu trúc nghiệp vụ ổn định, không cần thay đổi hành vi trong lúc chạy, các ràng buộc tĩnh tại \textit{compile-time} mang lại lợi thế giúp luồng thực thi minh bạch, dễ dự đoán và kiểm tra kiểu chặt ngay khi biên dịch. Đồng thời, ở phía \textit{client}, \tcode{interface inheritance} kết hợp với \tcode{Polymorphism} vẫn mang lại một mức linh hoạt nhất định vì \textit{client} có thể làm việc đồng nhất với nhiều \textit{subtypes} khác nhau.\par\vspace{3pt}
+    Tuy nhiên, do tính chất cố định tĩnh tại \textit{compile-time} nên không thể thay đổi hành vi trực tiếp tại \textit{run-time}; nếu việc thay đổi là bắt buộc, chương trình sẽ phải chạy một luồng gượng gạo gồm tạo đối tượng mới $\rightarrow$ sao chép trạng thái $\rightarrow$ xóa đối tượng cũ (ví dụ: \tcode{SwordHero}/\tcode{BowHero}). \\
+  \midrule
+
+  \textbf{Extensibility} &
+    Lợi thế lớn nhất là có thể mở rộng chức năng mới bằng cách kết hợp thêm thành phần tuân thủ \textit{interface} chung và điều phối hành vi qua \tcode{Delegation} mà không cần sửa lớp hiện có, tránh hiện tượng \textit{subclass explosion} khi bài toán có nhiều chiều biến thiên độc lập.\par\vspace{3pt}
+    Đổi lại, nếu yêu cầu bài toán mới phát sinh nằm ngoài những gì \textit{interface} hiện tại dự trù --- tức buộc phải sửa \textit{interface} chung --- thì các lớp thành phần hiện thực \textit{interface} đó cũng phải sửa theo; đồng thời việc mở rộng cũng sẽ tạo ra nhiều lớp nhỏ cần quản lý. Do đó, khi thiết kế chương trình cần cẩn trọng dự trù các trường hợp biên và hướng mở rộng khả thi cho tương lai. &
+    Ưu thế là khả năng mở rộng nhanh nhờ sự hỗ trợ trong cú pháp của ngôn ngữ khi bài toán chỉ biến thiên theo trục phân loại \tcode{IS-A} rõ ràng và giữ trọn \textit{interface} gốc của \textit{parent class}.\par\vspace{3pt}
+    Về mặt hạn chế, khi xử lý bài toán đòi hỏi phải tổ hợp nhiều chiều biến thiên độc lập thì số lượng \textit{subclasses} sẽ tăng nhanh (theo tích Descartes) và cây kế thừa sâu, gây khó khăn cho việc mở rộng tiếp. \\
+  \midrule
+
+  \textbf{Maintainability} &
+    Các lớp được tổ chức nhỏ gọn, \tcode{Encapsulation} được thiết lập chặt chẽ và giữ cho \textit{interface} công khai sạch sẽ, dễ quản lý đơn lẻ từng lớp; đồng thời, việc sửa đổi cục bộ trong từng thành phần cũng ít gây ra hiệu ứng dây chuyền.\par\vspace{3pt}
+    Đổi lại, số lượng đối tượng tại \textit{run-time} tăng nhiều, hành vi của chương trình phụ thuộc vào tương tác động giữa các đối tượng này; đồng thời chương trình càng được tham số hóa sâu càng khó đọc hiểu \textit{codebase}, khiến việc truy vết luồng thực thi khó khăn hơn. &
+    Đối với các chương trình tĩnh, ổn định có cây kế thừa nông, quan hệ \tcode{IS-A} mang lại lợi thế lớn là tính trực quan, dễ đọc hiểu và lần theo luồng thực thi.\par\vspace{3pt}
+    Ngược lại, nguy cơ lỗi dây chuyền do \textit{tight coupling} khi sửa \textit{parent class}, việc thiết kế sai quan hệ \tcode{IS-A} do chủ quan trực giác cũng như sự phình to của cây kế thừa làm việc bảo trì hệ thống trở nên khó khăn hơn. \\
+  \midrule
+
+  \textbf{Testing}~\cite{meszaros,feathers} &
+    Nhờ việc \textit{components} được đưa vào thông qua \textit{interface}, bản thân \tcode{Composition} đã tạo ra \tcode{Object Seam} sạch sẽ giúp thay thành phần thật bằng các \tcode{Test Doubles} như \tcode{Stub}, \tcode{Fake}, \tcode{Mock} dễ và gọn.\par\vspace{3pt}
+    Đổi lại, kiểm thử cô lập bằng \tcode{Test Doubles} chưa đảm bảo sự phối hợp thật giữa các thành phần tại \textit{run-time} nên cần bổ sung \textit{integration testing} (và lạm dụng \tcode{Mock} có thể làm bộ test phụ thuộc quá chặt vào chi tiết tương tác). &
+    Với cây kế thừa nông mà \textit{parent class} nhỏ, thuần logic (không chứa các phụ thuộc ngoại vi như I/O, mạng, cơ sở dữ liệu\ldots{}), việc kiểm thử \textit{subclass} đơn giản nhờ loại bỏ nhu cầu dựng thêm \textit{interface} hay \tcode{Test Doubles} trung gian.\par\vspace{3pt}
+    Tuy vậy, vì \textit{subclass} bị khóa cứng với \textit{parent class} tại \textit{compile-time}, việc đưa \tcode{Test Doubles} vào để cô lập lớp con khó khăn hơn (thường phải chắp vá thông qua các \textit{testing subclasses} và \tcode{override} các hàm ảo). \\
+\end{longtable}
+}
+
+Vì mỗi cơ chế đều có ưu và nhược điểm tương ứng trên từng tiêu chí, thực tiễn triển khai không nên cực đoan chọn một cơ chế đơn nhất mà nên phối hợp để đạt hiệu quả tối đa. Một ví dụ triển khai khả dĩ là sử dụng \code{interface inheritance} để định nghĩa các \textit{communication contracts} và \code{object composition} để tối ưu \textit{code reuse} cũng như dễ dàng hoán đổi cài đặt. Đối với OOP nói riêng và kỹ thuật phần mềm nói chung, việc linh hoạt phối hợp nhiều cơ chế, nguyên lý đem lại hiệu quả cao hơn đáng kể cho không chỉ sự vận hành của hệ thống mà còn cho quy trình phát triển, kiểm thử, bảo trì và mở rộng về sau so với việc tuân thủ cứng nhắc một cơ chế duy nhất.
+
+% ------------------------------------------------------------------------------
+\subsection{Composition over Inheritance}
+\label{sec:principle}
+
+Trong cuốn \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, nhóm tác giả GoF đã đúc kết một nguyên lý thiết kế phần mềm trong OOP:
+
+\begin{styledquote}
+``Favor \textbf{object composition} over \textbf{class inheritance}.'' {\upshape\normalcolor --- Gamma et al., Chapter 1, Section 1.6, p.~20~\cite{gof}}\\[2pt]
+{\upshape\normalcolor\small\textit{(Tạm dịch: ``Ưu tiên \textbf{object composition} hơn \textbf{class inheritance}.'')}}
+\end{styledquote}
+
+Về mặt ngữ nghĩa, nguyên lý cho rằng trong OOP, ta nên \textbf{ưu tiên thiết kế hệ thống theo hướng \code{object composition} hơn là \code{class inheritance}}. Nguyên lý này được đúc kết sau khi nhóm tác giả so sánh hai cơ chế tái sử dụng mã nguồn là \code{Inheritance} và \code{Composition}.
+
+Cần nhận định rõ rằng, nguyên văn nguyên lý dùng từ \textit{``favor''} mang nghĩa \textbf{ta ưu tiên chứ không cực đoan} sử dụng cơ chế \code{object composition} thay cho \code{class inheritance} bất cứ khi nào có thể. Đồng thời, nguyên lý cũng chỉ xét cụ thể \code{object composition} của \code{Composition} và \code{class inheritance} của \code{Inheritance}; cách gọi \textit{``Composition over Inheritance''} (tức \textit{``ưu tiên \code{Composition} hơn \code{Inheritance}''}) chỉ đơn thuần là bản rút gọn phổ biến cho nguyên lý gốc của GoF. Do đó, cần hiểu đúng phạm vi của nguyên lý chứ không thể hiểu máy móc thành \textbf{\textit{loại bỏ mọi dạng \code{Inheritance}}}.
+
+Như đã trình bày trong \textbf{Bảng~\ref{tab:comparison}} so sánh chung giữa hai cơ chế \code{Composition} và \code{Inheritance}, phần lớn các nhược điểm của \code{Inheritance} (\textit{phá vỡ \code{Encapsulation}, \code{tight coupling}, thiếu linh hoạt tại \code{run-time}\ldots{}}) xảy ra do biến thể \textbf{\code{class inheritance}}; mặt khác, \textbf{\code{object composition} giải quyết đúng những bài toán mà \code{class inheritance} giải quyết trong khi không gây ra các nhược điểm tương tự}. Mặc dù vẫn tồn tại những đánh đổi riêng (đã nêu trong Bảng~\ref{tab:comparison}), song về mặt tối ưu mã nguồn thì những đánh đổi đó trong phần lớn ngữ cảnh là chấp nhận được khi so với hiệu quả mang lại của \code{object composition}. Do đó, nguyên lý này chính là \textbf{tư duy thiết kế để giải quyết những bài toán như vậy một cách tổng quát, chuẩn mực ở tầng thiết kế}.
+
+Vẫn theo GoF, trong trường hợp lý tưởng, ta sẽ không cần tạo thêm các \textit{components} mới để đạt được hiệu quả tái sử dụng mã nguồn, mà hoàn toàn có thể đạt được mọi tính năng bằng cách kết hợp những \textit{components} cơ sở hiện có thông qua \code{object composition}. Tuy vậy, trường hợp lý tưởng luôn là trường hợp hiếm gặp: thông thường, số lượng các \textit{components} sẵn có khá hạn chế để có thể đạt được mức tái sử dụng tối ưu, và việc sử dụng \code{Inheritance} lại đơn giản hơn trong việc tạo ra các \textit{components} mới có thể phối hợp với những gì đã tồn tại.
+
+Do đó, nhóm tác giả cũng suy ra rằng \textbf{\code{Inheritance} và \code{object composition} nên được sử dụng song song}. \textbf{Thứ nhất}, \code{interface inheritance} vẫn là nền tảng bắt buộc cho \code{Polymorphism} và cho chính \code{object composition}. \textbf{Thứ hai}, vì trong thực tiễn các \textit{components} cơ sở hiếm khi tồn tại đủ sẵn, \code{class inheritance} khi này lại là một giải pháp đơn giản và dễ thực thi hơn so với việc cố gắng sinh đủ các \textit{components} cơ sở cho mọi bài toán để áp dụng hoàn toàn \code{object composition}.
+
+% ==============================================================================
+% PART 2 - PRACTICAL EXAMPLES (PLACEHOLDER)
+% ==============================================================================
+\partsection{Practical Examples}{sec:part2}
+\placeholderbox{Part 2 -- Practical Examples (Đang triển khai)}{Tối thiểu 3 ví dụ thuộc 3 lĩnh vực khác nhau ($\geq 1$ kịch bản tự nghĩ ngoài danh sách gợi ý); ví dụ có mã nguồn C++ in Họ tên + MSSV kèm console output thật.}
+
+% ==============================================================================
+% PART 3 - DESIGN PROBLEMS AND REFACTORING (PLACEHOLDER)
+% ==============================================================================
+\partsection{Design Problems and Refactoring}{sec:part3}
+\placeholderbox{Part 3 -- Design Problems and Refactoring (Đang triển khai)}{Thảo luận $\geq 3$ vấn đề của Inheritance; refactor $\geq 1$ thiết kế kèm bằng chứng lỗi, mã nguồn C++, sơ đồ lớp và nêu $\geq 1$ điểm phức tạp/dài dòng hơn sau khi dùng Composition.}
+
+% ==============================================================================
+% PART 4 - CRITICAL THINKING AND TRADE-OFFS (PLACEHOLDER)
+% ==============================================================================
+\partsection{Critical Thinking and Trade-offs}{sec:part4}
+\placeholderbox{Part 4 -- Critical Thinking and Trade-offs (Đang triển khai)}{Thảo luận 6 câu hỏi tư duy phản biện \& trade-offs kèm ví dụ minh họa.}
+
+% ==============================================================================
+% PART 5 - PERSONAL CONCLUSION (STUDENT ONLY - NO AI)
+% ==============================================================================
+\partsection{Personal Conclusion}{sec:part5}
+\placeholderbox{Part 5 -- Personal Conclusion (Sinh viên tự viết không sử dụng AI)}{Phần kết luận cá nhân do sinh viên trực tiếp viết hoàn toàn không dùng AI theo đúng quy định của đề bài.}
+
+% ==============================================================================
+% TAI LIEU THAM KHAO
+% ==============================================================================
+{\small
+\begin{thebibliography}{9}
+\addcontentsline{toc}{section}{Tài liệu Tham khảo}
+
+\bibitem{gof}
+E.~Gamma, R.~Helm, R.~Johnson, and J.~Vlissides, \textit{Design Patterns: Elements of Reusable Object-Oriented Software}, Addison-Wesley, 1994. ISBN: \code{0-201-63361-2}. \textit{(Ch.~1, Sec.~1.1 p.~3; Sec.~1.6 pp.~15, 17--20.)}
+
+\bibitem{meyers}
+S.~Meyers, \textit{Effective C++: 55 Specific Ways to Improve Your Programs and Designs}, 3rd ed., Addison-Wesley, 2005. ISBN: \code{0-321-33487-6}. \textit{(Ch.~6, Item~32 p.~150; Item~38.)}
+
+\bibitem{meszaros}
+G.~Meszaros, \textit{xUnit Test Patterns: Refactoring Test Code}, Addison-Wesley Professional, 2007. ISBN-13: \code{978-0131495050}. \textit{(Ch.~23, Test Double Patterns.)}
+
+\bibitem{feathers}
+M.~C. Feathers, \textit{Working Effectively with Legacy Code}, Prentice Hall, 2004. ISBN-13: \code{978-0131177055}. \textit{(Part~I, Ch.~4, The Seam Model.)}
+
+\end{thebibliography}
+}
+
+% ==============================================================================
+% PHU LUC - GLOSSARY
+% ==============================================================================
+\section*{Phụ lục -- Danh mục Thuật ngữ \& Từ viết tắt (Glossary)}
+\addcontentsline{toc}{section}{Phụ lục -- Danh mục Thuật ngữ \& Từ viết tắt (Glossary)}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{Danh mục thuật ngữ và từ viết tắt (đang tiếp tục bổ sung qua các phần tiếp theo).}
+  \label{tab:glossary}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
+  \begin{tabularx}{\textwidth}{P{3.6cm} Y}
+    \toprule
+    \rowcolor{TableHeader}
+    \textbf{Thuật ngữ / Viết tắt} & \textbf{Nghĩa đầy đủ / Giải thích ngắn} \\
+    \midrule
+    \tcode{OOP} & Object-Oriented Programming (Lập trình hướng đối tượng) \\
+    \midrule
+    \tcode{OCP} & Open/Closed Principle \\
+    \midrule
+    \tcode{DIP} & Dependency Inversion Principle \\
+    \midrule
+    \tcode{LSP} & Liskov Substitution Principle \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+% ==============================================================================
+% AI USE STATEMENT
+% ==============================================================================
+\section*{AI Use Statement}
+\addcontentsline{toc}{section}{AI Use Statement}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[
+    draw=NavyPrimary,
+    line width=0.8pt,
+    fill=CodeBg,
+    rounded corners=3pt,
+    text width=0.92\textwidth,
+    inner sep=10pt,
+    align=left,
+    font=\small
+  ]{%
+    I used AI tools for this assignment.\\[3pt]
+    \textbf{Tools used:} \underline{\hspace{6.5cm}}\\[3pt]
+    \textbf{How I used them (1--3 sentences):} \underline{\hspace{7.8cm}}\\[3pt]
+    I checked all references and ran all submitted code. Part 5 is my own writing.\\[3pt]
+    \textbf{Name / Student ID / Date:} Trần Lê Hưng / \code{25120332} / \code{[YYYY-MM-DD]}
+  };
+\end{tikzpicture}
+\end{center}
+
+\end{document}
