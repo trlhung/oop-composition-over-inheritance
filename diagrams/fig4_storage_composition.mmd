@@ -1,0 +1,65 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class DocumentManager {
+        -storage : unique_ptr~IStorage~
+        +DocumentManager(storage : unique_ptr~IStorage~)
+        +saveDocument(id, data)
+        +loadDocument(id)
+        +setStorage(storage : unique_ptr~IStorage~)
+    }
+
+    class IStorage {
+        <<interface>>
+        +save(id, data)*
+        +load(id)*
+    }
+
+    DocumentManager *-- IStorage : delegates
+
+    class LocalStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class CloudStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class DatabaseStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class InMemoryFakeStorage {
+        <<Test Double>>
+        +save(id, data)
+        +load(id)
+    }
+
+    IStorage <|.. LocalStorage
+    IStorage <|.. CloudStorage
+    IStorage <|.. DatabaseStorage
+    IStorage <|.. InMemoryFakeStorage
+
+    class StorageDecorator {
+        <<abstract>>
+        #wrapped : unique_ptr~IStorage~
+        +save(id, data)
+        +load(id)
+    }
+
+    IStorage <|.. StorageDecorator
+    StorageDecorator *-- IStorage : wraps
+
+    class CompressionStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class EncryptionStorage {
+        +save(id, data)
+        +load(id)
+    }
+
+    StorageDecorator <|-- CompressionStorage
+    StorageDecorator <|-- EncryptionStorage

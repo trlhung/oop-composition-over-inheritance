@@ -97,7 +97,7 @@ Mọi phiên làm việc trong workspace này (bao gồm phiên chính, phiên f
 - **Ngôn ngữ mã nguồn minh họa:** C++ (mọi tệp mã nguồn trong `src/` phải có comment Họ tên + MSSV ở đầu tệp, và chương trình minh họa phải in Họ tên + MSSV ra console).
 
 ### 6.2. Tài liệu Mẫu & Luồng Biên tập
-- **Chuẩn hình thức Markdown (`notes/`, `report/`):** Đối chiếu theo `notes/01_introduction_and_inheritance.md` và `tk Latex/project_report_tk.md`.
+- **Chuẩn hình thức Markdown (`notes/`, `report/`):** Đối chiếu theo `notes/Introduction_and_1_1_inheritance.md` và `tk Latex/project_report_tk.md`.
 - **Chuẩn hình thức LaTeX / PDF:** Đối chiếu theo thư mục `tk Latex/` (`tk Latex/main.tex`, logo `tk Latex/assets/logo.png` — giữ hệ khung trang bìa, mục lục, bảng `booktabs`, khối mã `listings`/`codefloat` và bảng màu `NavyPrimary`/`AccentBlue`).
 - **Luồng chuyển tài liệu:** Notion (*Phase 1 - Research & Notes*) → `notes/*.md` → `report/report_draft_v*.md` → LaTeX/PDF. Khi chuyển nội dung sang `notes/` hoặc `report/`, AI **chỉ tổ chức và chuẩn hóa hình thức** từ đúng nội dung sinh viên đã viết, tuyệt đối không tự viết thêm phân tích hay nội dung mới (đặc biệt giữ nguyên trống mục **Part 5**).
 
@@ -107,5 +107,11 @@ Mọi phiên làm việc trong workspace này (bao gồm phiên chính, phiên f
 - **Bảng, Hình & Đoạn mã:**
   - Tiêu đề bảng đặt **phía trên** bảng: `**Bảng X.** Mô tả ngắn [[n]](#ref-n).`
   - Chú thích hình và đoạn mã đặt **phía dưới**, in nghiêng: `*Hình X. Mô tả...*`, `*Đoạn mã X: Mô tả...*`.
-- **Trích dẫn nội văn & Tài liệu tham khảo:** Gắn liên kết nội bộ dạng `[[1]](#ref-1)` trỏ tới mục `## Tài liệu Tham khảo` dùng neo `<a id="ref-1"></a>**[1]**` (ghi đủ Author, Title, Year, URL hoặc ISBN).
+- **Mật độ trích dẫn nội văn & Tài liệu tham khảo:**
+  - Gắn liên kết nội bộ dạng `[[1]](#ref-1)` (Markdown) / `\cite{...}` (LaTeX) trỏ tới mục `Tài liệu Tham khảo` dùng neo `<a id="ref-1"></a>**[1]**` (ghi đủ Author, Title, Year, URL hoặc ISBN).
+  - **Không trích dẫn lặp lại ở cuối từng câu hay từng gạch đầu dòng** khi cả đoạn văn hoặc tiểu mục cùng tham khảo từ một nguồn duy nhất. Chỉ gắn trích dẫn **1 lần cho mỗi khối ý cùng nguồn** (tại câu mở đầu gắn tên tác giả hoặc cuối câu chốt nguồn).
+  - **Chỉ gắn trích dẫn riêng tại các điểm cần thiết:** (1) trích dẫn nguyên văn (*blockquote*), (2) điểm chuyển đổi sang nguồn khác, (3) định nghĩa/nguyên lý/ví dụ đặc trưng gắn với tác giả cụ thể, và (4) tiêu đề bảng / chú thích đoạn mã lấy từ tài liệu gốc.
+- **Văn phong học thuật & Hạn chế phân cấp Bullet (Prose-first):**
+  - Khi chuyển ghi chú từ Notion sang `notes/`, `report/` và LaTeX, **ưu tiên chuyển đổi danh sách ghi chú thành đoạn văn xuôi học thuật mạch lạc**, dùng cụm từ in đậm đầu đoạn (run-in heading) để tạo điểm neo thị giác thay vì giữ nguyên bullet lồng nhau.
+  - **Giới hạn độ sâu danh sách tối đa 1 tầng** (tuyệt đối không lồng 2–3 tầng bullet/enumerate). Chỉ dùng danh sách 1 tầng khi liệt kê các hạng mục ngắn, ngang hàng (như danh sách ưu/nhược điểm hoặc trục so sánh); mọi ví dụ minh họa hoặc phân tích đánh đổi kèm theo phải viết thành đoạn văn xuôi liền mạch.
 - **Đánh dấu phần chờ hoàn thiện:** Dùng comment HTML `<!-- TODO: ... -->` cho các mục còn thiếu, tuyệt đối không bịa sẵn nội dung thay thế.

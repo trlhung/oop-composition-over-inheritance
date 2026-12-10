@@ -2,11 +2,11 @@
 
 ## Giới thiệu (Introduction)
 
-Trong kỹ thuật lập trình hiện đại, lập trình hướng đối tượng — Object-Oriented Programming (OOP) — là một chuẩn mực cho kiến trúc hệ thống. Ở tầng thiết kế, *design patterns* là những mô hình tổ chức sự tương tác giữa các *objects* và các *classes* được tùy biến nhằm giải quyết một vấn đề thiết kế tổng quát có tính lặp lại trong một ngữ cảnh cụ thể [[1]](#ref-1):
+Trong kỹ thuật lập trình hiện đại, lập trình hướng đối tượng — Object-Oriented Programming (OOP) — là một chuẩn mực cho kiến trúc hệ thống. Ở tầng thiết kế, *design patterns* là những mô hình tổ chức sự tương tác giữa các *objects* và các *classes* được tùy biến nhằm giải quyết một vấn đề thiết kế tổng quát có tính lặp lại trong một ngữ cảnh cụ thể:
 
 > *"The design patterns in this book are descriptions of communicating objects and classes that are customized to solve a general design problem in a particular context."* — Gamma et al., Chapter 1, Section 1.1, p. 3 [[1]](#ref-1)
 
-Các cơ chế nền tảng như `Inheritance` và `Composition` đóng vai trò cơ sở xây dựng nên các *design patterns* tổng quát cho hệ thống. Báo cáo này tập trung phân tích hai cơ chế nổi bật nhất của OOP là `Inheritance` và `Composition`, cùng các nguyên lý thiết kế kinh điển xoay quanh chúng. Các nguyên lý OOP và hệ thống ưu/nhược điểm phổ quát được tham khảo chủ yếu từ tài liệu *Design Patterns* của Gamma et al. [[1]](#ref-1), do đó ngôn ngữ dùng cho mã nguồn minh họa trong báo cáo được lựa chọn là **C++**.
+Các cơ chế nền tảng như `Inheritance` và `Composition` đóng vai trò cơ sở xây dựng nên các *design patterns* tổng quát cho hệ thống. Báo cáo này tập trung phân tích hai cơ chế nổi bật nhất của OOP là `Inheritance` và `Composition`, cùng các nguyên lý thiết kế kinh điển xoay quanh chúng. Các nguyên lý OOP và hệ thống ưu/nhược điểm phổ quát được tham khảo chủ yếu từ tài liệu *Design Patterns* của Gamma et al., do đó ngôn ngữ dùng cho mã nguồn minh họa trong báo cáo được lựa chọn là **C++**.
 
 <!-- TODO: Khi hoàn thiện báo cáo chính thức trong report/, bổ sung 1–2 câu nêu rõ phạm vi và cấu trúc 5 phần (Part 1 – Part 5) của báo cáo. -->
 
@@ -14,7 +14,7 @@ Các cơ chế nền tảng như `Inheritance` và `Composition` đóng vai trò
 
 ## Part 1 – Fundamental Concepts
 
-Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực hóa các *design patterns* là `Inheritance` (gồm *class inheritance* và *interface inheritance*) và `Composition` (*object composition*) [[1]](#ref-1). Trước khi đi sâu vào từng cơ chế, cần phân biệt hai cặp khái niệm cốt lõi sau (Bảng 1):
+Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực hóa các *design patterns* là `Inheritance` (gồm *class inheritance* và *interface inheritance*) và `Composition` (*object composition*). Trước khi đi sâu vào từng cơ chế, cần phân biệt hai cặp khái niệm cốt lõi sau (Bảng 1):
 
 **Bảng 1.** Phân biệt các cặp khái niệm nền tảng giữa *Interface* và *Implementation* trong OOP [[1]](#ref-1).
 
@@ -23,49 +23,44 @@ Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực h
 | **Type vs. Class** | **Type (`Interface`):** định nghĩa tập hợp các *operations* (hợp đồng giao tiếp) mà một đối tượng có thể đáp ứng. | **Class (`Implementation`):** định nghĩa cách đối tượng được cài đặt bên trong (*internal state* và phần *implementation* của các *operations*). |
 | **Interface Inheritance vs. Class Inheritance** | **Interface Inheritance (`Subtyping`):** xác định *khi nào một đối tượng có thể được dùng thay thế cho đối tượng khác* (dựa trên việc chia sẻ chung *interface*, tạo nền tảng cho `Polymorphism`). | **Class Inheritance (`Implementation Inheritance`):** xác định *cách cài đặt của một lớp được xây dựng dựa trên cài đặt của lớp khác* (tái sử dụng mã nguồn và biểu diễn bên trong). |
 
-*Lưu ý quan trọng:* Nhiều ngôn ngữ lập trình như C++ hay Java dùng chung một cú pháp kế thừa cho cả hai dạng trên nên rất dễ gây nhầm lẫn. Khi bàn về nguyên lý **"Composition over Inheritance"**, mục tiêu là hạn chế `class inheritance` (kế thừa cài đặt), chứ không phải loại bỏ `interface inheritance` — vốn rất cần thiết cho `Polymorphism` và cho chính `Composition` [[1]](#ref-1).
+*Lưu ý quan trọng:* Nhiều ngôn ngữ lập trình như C++ hay Java dùng chung một cú pháp kế thừa cho cả hai dạng trên nên rất dễ gây nhầm lẫn. Khi bàn về nguyên lý **"Composition over Inheritance"**, mục tiêu là hạn chế `class inheritance` (kế thừa cài đặt), chứ không phải loại bỏ `interface inheritance` — vốn rất cần thiết cho `Polymorphism` và cho chính `Composition`.
 
 ### 1.1. Inheritance
 
 #### 1.1.1. Định nghĩa
 
-`Inheritance` gồm hai dạng là `class inheritance` và `interface inheritance` [[1]](#ref-1):
+Theo Gamma et al. [[1]](#ref-1), `Inheritance` gồm hai dạng là `class inheritance` và `interface inheritance`. Trong đó, **`class inheritance`** là phương thức định nghĩa các lớp mới (*subclasses*) từ những lớp đã tồn tại (*parent classes*): *subclass* kế thừa toàn bộ *data* và *operations* mà *parent class* định nghĩa, nhờ đó *object* được khởi tạo từ *subclass* sở hữu cả *data* và *operations* do bản thân *subclass* lẫn các *parent classes* của nó định nghĩa. Một cách tổng quát, `class inheritance` là cơ chế mở rộng chức năng của ứng dụng bằng cách tái sử dụng những chức năng sẵn có, cho phép định nghĩa các đối tượng mới một cách nhanh chóng. <!-- GoF Ch. 1, Sec. 1.6, pp. 15, 17 -->
 
-- **`Class Inheritance`** là phương thức định nghĩa các lớp mới (*subclasses*) từ những lớp đã tồn tại (*parent classes*). Khi được định nghĩa bằng `class inheritance`, *subclass* thừa kế toàn bộ *data* và *operations* mà *parent class* định nghĩa. Nhờ đó, *object* được khởi tạo từ *subclass* sở hữu cả *data* và *operations* do bản thân *subclass* định nghĩa lẫn từ các *parent classes* của nó [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 15 -->
-- **Phân biệt `abstract class` và `concrete class`** [[1]](#ref-1): <!-- GoF Ch. 1, Sec. 1.6, p. 15 -->
-  - **`Abstract class`:** là lớp có chức năng chính là định nghĩa một *interface* chung cho các *subclasses* của nó. Một `abstract class` trì hoãn (*defer*) một phần hoặc toàn bộ *implementation* của các *operations* xuống cho từng lớp con tự định nghĩa, và không thể khởi tạo trực tiếp thành *object*.
-  - **`Concrete class`:** là những lớp không phải `abstract class` — có phần cài đặt đầy đủ và có thể khởi tạo trực tiếp thành *object*.
-- Một cách tổng quát, `class inheritance` là cơ chế mở rộng chức năng của ứng dụng bằng cách tái sử dụng những chức năng sẵn có, cho phép định nghĩa các đối tượng mới một cách nhanh chóng [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 17 -->
+Trong cây phân cấp kế thừa, cần phân biệt giữa **`abstract class`** và **`concrete class`**. `Abstract class` có chức năng chính là định nghĩa một *interface* chung cho các *subclasses*, trì hoãn (*defer*) một phần hoặc toàn bộ *implementation* của các *operations* xuống cho từng lớp con tự định nghĩa và không thể khởi tạo trực tiếp thành *object*. Ngược lại, `concrete class` là những lớp không phải `abstract class` — có phần cài đặt đầy đủ và có thể khởi tạo trực tiếp thành *object*.
 
 #### 1.1.2. Những vấn đề `Inheritance` giải quyết
 
-1. **Tái sử dụng mã nguồn (*Code reuse*):** giúp tránh lặp lại mã nguồn (*code duplication*) giữa các lớp có chung *data*/*operations*, cho phép xây dựng lớp mới bằng cách chỉ viết phần khác biệt so với *parent class* [[1]](#ref-1).
-2. **Định nghĩa họ đối tượng dùng chung *interface* và hỗ trợ `Polymorphism`:** thường thông qua việc kế thừa cùng một `abstract class` [[1]](#ref-1): <!-- GoF Ch. 1, Sec. 1.6, p. 18 -->
-   - **Điều kiện dùng kế thừa đúng cách để tạo `Subtype`:** mọi lớp con kế thừa từ `abstract class` phải giữ trọn *interface* của lớp cha — chỉ thêm (*add*) hoặc ghi đè (*override*), **không ẩn đi** (*not hide*) các *operations* của lớp cha. Khi đó mọi lớp con đều đáp ứng được các *requests* của `abstract class` và thực sự là *subtype* thay thế được.
-   - **Hai lợi ích khi *client* chỉ thao tác qua *interface* của `abstract class`:**
-     - *Client* không cần biết kiểu cụ thể (*specific types*) của đối tượng đang dùng, miễn là đối tượng tuân thủ đúng *interface* mà *client* kỳ vọng.
-     - *Client* không cần biết lớp cài đặt (*implementing classes*) bên dưới, mà chỉ phụ thuộc vào `abstract class` định nghĩa *interface*.
-   - **Nguyên lý thiết kế cốt lõi rút ra (GoF):** ***"Program to an interface, not an implementation."*** Nguyên lý này giúp giảm mạnh *implementation dependencies* giữa các phân hệ — tạo nền tảng liên hệ trực tiếp tới Open/Closed Principle (OCP) và Dependency Inversion Principle (DIP) ở Part 4 [[1]](#ref-1).
+**Tái sử dụng mã nguồn (*Code reuse*):** `Inheritance` giúp tránh lặp lại mã nguồn (*code duplication*) giữa các lớp có chung *data* và *operations*, cho phép xây dựng lớp mới bằng cách chỉ viết phần khác biệt so với *parent class*.
+
+**Định nghĩa họ đối tượng dùng chung *interface* và hỗ trợ `Polymorphism`:** Thông qua việc kế thừa cùng một `abstract class`, `Inheritance` cho phép định nghĩa một họ đối tượng có chung *interface*. Để dùng kế thừa đúng cách nhằm tạo `Subtype`, mọi lớp con phải giữ trọn *interface* của lớp cha — chỉ thêm (*add*) hoặc ghi đè (*override*), **không ẩn đi** (*not hide*) các *operations* của lớp cha — nhờ đó mọi lớp con đều đáp ứng được các *requests* của `abstract class` và thực sự là *subtype* thay thế được. Khi *client* chỉ thao tác qua *interface* của `abstract class`, hệ thống đạt hai lợi ích quan trọng: *client* không cần biết kiểu cụ thể (*specific types*) của đối tượng đang dùng miễn đối tượng tuân thủ đúng *interface* kỳ vọng, đồng thời không cần biết lớp cài đặt (*implementing classes*) bên dưới mà chỉ phụ thuộc vào `abstract class`. Từ đó, nhóm tác giả GoF rút ra nguyên lý thiết kế cốt lõi: ***"Program to an interface, not an implementation."*** [[1]](#ref-1) — giúp giảm mạnh *implementation dependencies* giữa các phân hệ và tạo nền tảng liên hệ trực tiếp tới Open/Closed Principle (OCP) và Dependency Inversion Principle (DIP) ở Part 4. <!-- GoF Ch. 1, Sec. 1.6, p. 18 -->
 
 #### 1.1.3. Ưu điểm và Nhược điểm
 
+Tổng hợp từ Gamma et al. [[1]](#ref-1), cơ chế `Inheritance` mang các ưu điểm và nhược điểm chính sau:
+
 **Ưu điểm (*Advantages*):**
 
-1. **Tái sử dụng và mở rộng nhanh (`class inheritance`):** nhờ được ngôn ngữ lập trình hỗ trợ trực tiếp, `class inheritance` được định nghĩa tĩnh tại *compile-time*, dễ dàng kế thừa *data*/*operations* và tùy biến thông qua `override` [[1]](#ref-1).
-2. **Hỗ trợ `Polymorphism` (`interface inheritance`):** cho phép tạo họ đối tượng dùng chung *interface*, giúp *client* tương tác đồng nhất thông qua `abstract class` mà không cần thiết lập các cơ chế phân loại đối tượng thủ công [[1]](#ref-1).
+1. **Tái sử dụng và mở rộng nhanh (`class inheritance`):** nhờ được ngôn ngữ lập trình hỗ trợ trực tiếp, `class inheritance` được định nghĩa tĩnh tại *compile-time*, dễ dàng kế thừa *data*/*operations* và tùy biến thông qua `override`.
+2. **Hỗ trợ `Polymorphism` (`interface inheritance`):** cho phép tạo họ đối tượng dùng chung *interface*, giúp *client* tương tác đồng nhất thông qua `abstract class` mà không cần thiết lập các cơ chế phân loại đối tượng thủ công.
 
 **Nhược điểm (*Disadvantages*):**
 
-1. **Phá vỡ `Encapsulation` (*white-box reuse*) và gây `Tight coupling`:** khái niệm *"white-box"* phản ánh việc thông qua `Inheritance`, các cơ chế được cài đặt trong *subclass* phụ thuộc vào chi tiết nội tại của *parent class*. Những thay đổi trong *parent class* dễ dẫn đến lỗi ở *subclass*, buộc *subclass* phải được rà soát và cập nhật mỗi khi *parent class* chỉnh sửa [[1]](#ref-1).
-2. **Cố định tại *compile-time*:** quan hệ kế thừa và phần *implementation* được kế thừa bị khóa cứng từ lúc biên dịch, nên không thể thay đổi hành vi kế thừa của đối tượng một cách linh hoạt tại *runtime*. Khi đối tượng cần đổi hành vi trong quá trình chạy, `class inheritance` buộc phải tạo đối tượng mới từ lớp khác và sao chép lại trạng thái thay vì thay thế hành vi trực tiếp [[1]](#ref-1). <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
-3. **Hạn chế tái sử dụng độc lập và dễ gây bùng nổ lớp con (`Subclass explosion`):** *subclass* buộc phải mang theo toàn bộ *data*, *operations* và các phụ thuộc từ *parent class*; nếu có phần cài đặt không phù hợp với ngữ cảnh mới thì rất khó tách *subclass* ra để tái sử dụng độc lập. Ngoài ra, khi đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng `Inheritance` để tổ hợp, số lượng *subclasses* sẽ tăng theo cấp số nhân (tích Descartes), làm cây phân cấp lớp phình to và khó bảo trì [[1]](#ref-1).
+1. **Phá vỡ `Encapsulation` (*white-box reuse*) và gây `Tight coupling`:** khái niệm *"white-box"* phản ánh việc thông qua `Inheritance`, các cơ chế được cài đặt trong *subclass* phụ thuộc vào chi tiết nội tại của *parent class*. Những thay đổi trong *parent class* dễ dẫn đến lỗi ở *subclass*, buộc *subclass* phải được rà soát và cập nhật mỗi khi *parent class* chỉnh sửa.
+2. **Cố định tại *compile-time*:** quan hệ kế thừa và phần *implementation* được kế thừa bị khóa cứng từ lúc biên dịch, nên không thể thay đổi hành vi kế thừa của đối tượng một cách linh hoạt tại *runtime*. Khi đối tượng cần đổi hành vi trong quá trình chạy, `class inheritance` buộc phải tạo đối tượng mới từ lớp khác và sao chép lại trạng thái thay vì thay thế hành vi trực tiếp. <!-- GoF Ch. 1, Sec. 1.6, p. 19 -->
+3. **Hạn chế tái sử dụng độc lập và dễ gây bùng nổ lớp con (`Subclass explosion`):** *subclass* buộc phải mang theo toàn bộ *data*, *operations* và các phụ thuộc từ *parent class*; nếu có phần cài đặt không phù hợp với ngữ cảnh mới thì rất khó tách *subclass* ra để tái sử dụng độc lập. Ngoài ra, khi đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng `Inheritance` để tổ hợp, số lượng *subclasses* sẽ tăng theo cấp số nhân (tích Descartes), làm cây phân cấp lớp phình to và khó bảo trì.
 
 #### 1.1.4. Quan hệ `IS-A` (*IS-A Relationship*)
 
-Theo Scott Meyers (*Effective C++*, Chapter 6, Item 32, p. 150), **`IS-A` relationship** là mối liên hệ giữa *subclass* và *parent class* khi khai báo *subclass* thông qua `public inheritance` [[2]](#ref-2). Khi viết *subclass* `A` kế thừa công khai từ *parent class* `B`, ta đang khẳng định rằng mọi đối tượng kiểu `A` đều **là** (*"is-a"*) kiểu `B`, nhưng không có chiều ngược lại — tức `B` đại diện cho khái niệm tổng quát hơn, còn `A` đại diện cho khái niệm cụ thể hơn suy ra từ `B` [[2]](#ref-2).
+Theo Scott Meyers (*Effective C++*, Chapter 6, Item 32, p. 150) [[2]](#ref-2), **`IS-A` relationship** là mối liên hệ giữa *subclass* và *parent class* khi khai báo *subclass* thông qua `public inheritance`. Khi viết *subclass* `A` kế thừa công khai từ *parent class* `B`, ta đang khẳng định rằng mọi đối tượng kiểu `A` đều **là** (*"is-a"*) kiểu `B`, nhưng không có chiều ngược lại — tức `B` đại diện cho khái niệm tổng quát hơn, còn `A` đại diện cho khái niệm cụ thể hơn suy ra từ `B`.
 
-- **Ví dụ hợp lệ (`Student` `IS-A` `Person`):** một `Student` chắc chắn là một `Person`; mọi đặc tính mà đối tượng `Person` có (*tên, tuổi, ngày sinh...*) thì `Student` đều có, đồng thời `Student` có thêm những đặc tính riêng (*mã học sinh, lớp...*) mà `Person` không có. Quan trọng hơn, mọi thao tác áp dụng được cho `Person` đều áp dụng được cho `Student`, còn chiều ngược lại thì không [[2]](#ref-2).
-- **Bẫy trực giác khi thiết kế `IS-A` (`Square` và `Rectangle`):** một cách trực quan theo hình học, ta dễ nghĩ có thể định nghĩa lớp `Square` (hình vuông) là một *subclass* kế thừa công khai từ lớp `Rectangle` (hình chữ nhật), bởi mọi hình vuông đều là hình chữ nhật nhưng không phải hình chữ nhật nào cũng là hình vuông (Đoạn mã 1).
+**Ví dụ hợp lệ (`Student` `IS-A` `Person`):** Một `Student` chắc chắn là một `Person`; mọi đặc tính mà đối tượng `Person` có (*tên, tuổi, ngày sinh...*) thì `Student` đều có, đồng thời `Student` có thêm những đặc tính riêng (*mã học sinh, lớp...*) mà `Person` không có. Quan trọng hơn, mọi thao tác áp dụng được cho `Person` đều áp dụng được cho `Student`, còn chiều ngược lại thì không.
+
+**Bẫy trực giác khi thiết kế `IS-A` (`Square` và `Rectangle`):** Một cách trực quan theo hình học, ta dễ nghĩ có thể định nghĩa lớp `Square` (hình vuông) là một *subclass* kế thừa công khai từ lớp `Rectangle` (hình chữ nhật), bởi mọi hình vuông đều là hình chữ nhật nhưng không phải hình chữ nhật nào cũng là hình vuông (Đoạn mã 1).
 
 ```cpp
 class Rectangle { /* ... */ };
@@ -74,9 +69,9 @@ class Square : public Rectangle { /* ... */ };
 
 *Đoạn mã 1: Thiết kế `Square` kế thừa `Rectangle` qua `public inheritance` dễ gây nhầm lẫn theo trực giác hình học [[2]](#ref-2).*
 
-Tuy nhiên, trong OOP thiết kế này là **SAI** khi xét `Rectangle` là đối tượng **`mutable`** (có thể thay đổi trạng thái sau khi khởi tạo): với một `Rectangle`, ta có thể tùy ý thay đổi độc lập chiều dài và chiều rộng; nếu khai báo `Square` `IS-A` `Rectangle`, đối tượng `Square` cũng phải đáp ứng được điều đó. Trên thực tế, độ dài các cạnh của hình vuông phải luôn bằng nhau, nên không thể độc lập thay đổi riêng một cặp cạnh mà giữ nguyên cặp cạnh còn lại [[2]](#ref-2).
+Tuy nhiên, trong OOP thiết kế này là **SAI** khi xét `Rectangle` là đối tượng **`mutable`** (có thể thay đổi trạng thái sau khi khởi tạo): với một `Rectangle`, ta có thể tùy ý thay đổi độc lập chiều dài và chiều rộng; nếu khai báo `Square` `IS-A` `Rectangle`, đối tượng `Square` cũng phải đáp ứng được điều đó. Trên thực tế, độ dài các cạnh của hình vuông phải luôn bằng nhau, nên không thể độc lập thay đổi riêng một cặp cạnh mà giữ nguyên cặp cạnh còn lại.
 
-Như vậy, về bản chất, **`IS-A` relationship** trong OOP là **hợp đồng hành vi**: mọi điều đúng với *parent class* buộc phải đúng với *subclass*, do đó cần cẩn trọng và không thiết lập cây kế thừa `IS-A` chỉ dựa trên trực giác toán học hay ngôn ngữ đời thường [[2]](#ref-2).
+Như vậy, về bản chất, **`IS-A` relationship** trong OOP là **hợp đồng hành vi**: mọi điều đúng với *parent class* buộc phải đúng với *subclass*, do đó cần cẩn trọng và không thiết lập cây kế thừa `IS-A` chỉ dựa trên trực giác toán học hay ngôn ngữ đời thường.
 
 <!-- TODO: Chuyển tiếp sang 1.2. Composition (GoF Sec. 1.6 từ trang 19 trở đi + quan hệ HAS-A trong Effective C++). -->
 

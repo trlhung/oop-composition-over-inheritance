@@ -1,0 +1,57 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class FileStorage {
+        <<abstract>>
+        +save(id, data)*
+        +load(id)*
+    }
+
+    class LocalStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class CloudStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class DatabaseStorage {
+        +save(id, data)
+        +load(id)
+    }
+
+    FileStorage <|-- LocalStorage
+    FileStorage <|-- CloudStorage
+    FileStorage <|-- DatabaseStorage
+
+    class CompressedCloudStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class EncryptedCloudStorage {
+        +save(id, data)
+        +load(id)
+    }
+    class EncryptedCompressedCloudStorage {
+        +save(id, data)
+        +load(id)
+    }
+
+    CloudStorage <|-- CompressedCloudStorage
+    CloudStorage <|-- EncryptedCloudStorage
+    CloudStorage <|-- EncryptedCompressedCloudStorage
+
+    class LocalSubtree["... 3 variants: Compressed, Encrypted, EncryptedCompressed"]
+    class DatabaseSubtree["... 3 variants: Compressed, Encrypted, EncryptedCompressed"]
+
+    LocalStorage <|-- LocalSubtree
+    DatabaseStorage <|-- DatabaseSubtree
+
+    class DocumentManager {
+        +saveDocument(id, data)
+        +loadDocument(id)
+    }
+
+    EncryptedCompressedCloudStorage <|-- DocumentManager

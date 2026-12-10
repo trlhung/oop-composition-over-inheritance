@@ -1,0 +1,57 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class TransitTrip {
+        <<abstract>>
+        +calculatePassengerFare()* double
+        +calculateCitySubsidy()* double
+    }
+
+    class BusTrip {
+        <<abstract>>
+        +calculatePassengerFare() double
+    }
+    class MrtTrip {
+        <<abstract>>
+        #fromStation : int
+        #toStation : int
+        #baseRouteFare : double
+        +MrtTrip(from, to, baseRouteFare)
+        +estimateRouteFare() double
+    }
+
+    TransitTrip <|-- BusTrip
+    TransitTrip <|-- MrtTrip
+
+    class BusPriorityTrip {
+        +calculateCitySubsidy() double
+    }
+    class BusStudentTrip {
+        +calculateCitySubsidy() double
+    }
+    class BusAdultTrip {
+        +calculateCitySubsidy() double
+    }
+
+    BusTrip <|-- BusPriorityTrip
+    BusTrip <|-- BusStudentTrip
+    BusTrip <|-- BusAdultTrip
+
+    class MrtPriorityTrip {
+        +calculatePassengerFare() double
+        +calculateCitySubsidy() double
+    }
+    class MrtStudentTrip {
+        +calculatePassengerFare() double
+        +calculateCitySubsidy() double
+    }
+    class MrtAdultTrip {
+        +calculatePassengerFare() double
+        +calculateCitySubsidy() double
+    }
+
+    MrtTrip <|-- MrtPriorityTrip
+    MrtTrip <|-- MrtStudentTrip
+    MrtTrip <|-- MrtAdultTrip

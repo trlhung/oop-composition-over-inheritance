@@ -1,0 +1,67 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Character {
+        -moveBehavior : unique_ptr~IMoveBehavior~
+        -attackBehavior : unique_ptr~IAttackBehavior~
+        -defenseBehavior : unique_ptr~IDefenseBehavior~
+        +move()
+        +attack()
+        +defend()
+        +setMoveBehavior(move : unique_ptr~IMoveBehavior~)
+        +setAttackBehavior(attack : unique_ptr~IAttackBehavior~)
+        +setDefenseBehavior(defense : unique_ptr~IDefenseBehavior~)
+    }
+
+    class IMoveBehavior {
+        <<interface>>
+        +move()*
+    }
+    class IAttackBehavior {
+        <<interface>>
+        +attack()*
+    }
+    class IDefenseBehavior {
+        <<interface>>
+        +defend()*
+    }
+
+    Character *-- IMoveBehavior : delegates
+    Character *-- IAttackBehavior : delegates
+    Character *-- IDefenseBehavior : delegates
+
+    class Walk {
+        +move()
+    }
+    class Sprint {
+        +move()
+    }
+    class Dash {
+        +move()
+    }
+
+    IMoveBehavior <|.. Walk
+    IMoveBehavior <|.. Sprint
+    IMoveBehavior <|.. Dash
+
+    class Melee {
+        +attack()
+    }
+    class Range {
+        +attack()
+    }
+
+    IAttackBehavior <|.. Melee
+    IAttackBehavior <|.. Range
+
+    class Shield {
+        +defend()
+    }
+    class MagicShield {
+        +defend()
+    }
+
+    IDefenseBehavior <|.. Shield
+    IDefenseBehavior <|.. MagicShield

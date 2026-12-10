@@ -1,0 +1,59 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Character {
+        <<abstract>>
+        +move()*
+        +attack()*
+        +defend()*
+    }
+
+    class WalkCharacter {
+        +move()
+    }
+    class SprintCharacter {
+        +move()
+    }
+    class DashCharacter {
+        +move()
+    }
+
+    Character <|-- WalkCharacter
+    Character <|-- SprintCharacter
+    Character <|-- DashCharacter
+
+    class WalkMeleeCharacter {
+        +attack()
+    }
+    class WalkRangeCharacter {
+        +attack()
+    }
+
+    WalkCharacter <|-- WalkMeleeCharacter
+    WalkCharacter <|-- WalkRangeCharacter
+
+    class WalkMeleeShieldCharacter {
+        +defend()
+    }
+    class WalkMeleeMagicShieldCharacter {
+        +defend()
+    }
+    class WalkRangeShieldCharacter {
+        +defend()
+    }
+    class WalkRangeMagicShieldCharacter {
+        +defend()
+    }
+
+    WalkMeleeCharacter <|-- WalkMeleeShieldCharacter
+    WalkMeleeCharacter <|-- WalkMeleeMagicShieldCharacter
+    WalkRangeCharacter <|-- WalkRangeShieldCharacter
+    WalkRangeCharacter <|-- WalkRangeMagicShieldCharacter
+
+    class SprintSubtree["... 4 leaf classes: Sprint + Melee/Range + Shield/MagicShield"]
+    class DashSubtree["... 4 leaf classes: Dash + Melee/Range + Shield/MagicShield"]
+
+    SprintCharacter <|-- SprintSubtree
+    DashCharacter <|-- DashSubtree

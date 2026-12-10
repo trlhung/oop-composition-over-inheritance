@@ -186,6 +186,12 @@
   \end{quote}
 }
 
+\newenvironment{notebox}{%
+  \begin{quote}\small\color{NavyPrimary}
+}{%
+  \end{quote}
+}
+
 \addto\captionsvietnamese{%
   \renewcommand{\refname}{Tài liệu Tham khảo}%
 }
@@ -272,13 +278,13 @@
 \section*{Giới thiệu (Introduction)}
 \addcontentsline{toc}{section}{Giới thiệu (Introduction)}
 
-Trong kỹ thuật lập trình hiện đại, lập trình hướng đối tượng --- Object-Oriented Programming (OOP) --- là một chuẩn mực cho kiến trúc hệ thống. Ở tầng thiết kế, \textit{design patterns} là những mô hình tổ chức sự tương tác giữa các \textit{objects} và các \textit{classes} được tùy biến nhằm giải quyết một vấn đề thiết kế tổng quát có tính lặp lại trong một ngữ cảnh cụ thể~\cite{gof}:
+Trong kỹ thuật lập trình hiện đại, lập trình hướng đối tượng --- Object-Oriented Programming (OOP) --- là một chuẩn mực cho kiến trúc hệ thống. Ở tầng thiết kế, \textit{design patterns} là những mô hình tổ chức sự tương tác giữa các \textit{objects} và các \textit{classes} được tùy biến nhằm giải quyết một vấn đề thiết kế tổng quát có tính lặp lại trong một ngữ cảnh cụ thể:
 
 \begin{styledquote}
 ``The design patterns in this book are descriptions of communicating objects and classes that are customized to solve a general design problem in a particular context.'' {\upshape\normalcolor --- Gamma et al., Chapter 1, Section 1.1, p.~3~\cite{gof}}
 \end{styledquote}
 
-Các cơ chế nền tảng như \code{Inheritance} và \code{Composition} đóng vai trò cơ sở xây dựng nên các \textit{design patterns} tổng quát cho hệ thống. Báo cáo này tập trung phân tích hai cơ chế nổi bật nhất của OOP là \code{Inheritance} và \code{Composition}, cùng các nguyên lý thiết kế kinh điển xoay quanh chúng. Các nguyên lý OOP và hệ thống ưu/nhược điểm phổ quát được tham khảo chủ yếu từ tài liệu \textit{Design Patterns} của Gamma et al.~\cite{gof}, do đó ngôn ngữ dùng cho mã nguồn minh họa trong báo cáo được lựa chọn là \textbf{C++}.
+Các cơ chế nền tảng như \code{Inheritance} và \code{Composition} đóng vai trò cơ sở xây dựng nên các \textit{design patterns} tổng quát cho hệ thống. Báo cáo này tập trung phân tích hai cơ chế nổi bật nhất của OOP là \code{Inheritance} và \code{Composition}, cùng các nguyên lý thiết kế kinh điển xoay quanh chúng. Các nguyên lý OOP và hệ thống ưu/nhược điểm phổ quát được tham khảo chủ yếu từ tài liệu \textit{Design Patterns} của Gamma et al., do đó ngôn ngữ dùng cho mã nguồn minh họa trong báo cáo được lựa chọn là \textbf{C++}.
 
 % TODO: Bo sung 1--2 cau neu ro pham vi va cau truc 5 phan (Part 1 -- Part 5) cua bao cao.
 
@@ -287,7 +293,7 @@ Các cơ chế nền tảng như \code{Inheritance} và \code{Composition} đón
 % ==============================================================================
 \partsection{Fundamental Concepts}{sec:part1}
 
-Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực hóa các \textit{design patterns} là \code{Inheritance} (gồm \textit{class inheritance} và \textit{interface inheritance}) và \code{Composition} (\textit{object composition})~\cite{gof}. Trước khi đi sâu vào từng cơ chế, cần phân biệt hai cặp khái niệm cốt lõi sau (Bảng~\ref{tab:interface_vs_impl}):
+Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực hóa các \textit{design patterns} là \code{Inheritance} (gồm \textit{class inheritance} và \textit{interface inheritance}) và \code{Composition} (\textit{object composition}). Trước khi đi sâu vào từng cơ chế, cần phân biệt hai cặp khái niệm cốt lõi sau (Bảng~\ref{tab:interface_vs_impl}):
 
 \begin{table}[!htbp]
   \centering
@@ -310,7 +316,7 @@ Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực h
   \end{tabularx}}
 \end{table}
 
-\noindent\textit{Lưu ý quan trọng:} Nhiều ngôn ngữ lập trình như C++ hay Java dùng chung một cú pháp kế thừa cho cả hai dạng trên nên rất dễ gây nhầm lẫn. Khi bàn về nguyên lý \textbf{``Composition over Inheritance''}, mục tiêu là hạn chế \code{class inheritance} (kế thừa cài đặt), chứ không phải loại bỏ \code{interface inheritance} --- vốn rất cần thiết cho \code{Polymorphism} và cho chính \code{Composition}~\cite{gof}.
+\noindent\textit{Lưu ý quan trọng:} Nhiều ngôn ngữ lập trình như C++ hay Java dùng chung một cú pháp kế thừa cho cả hai dạng trên nên rất dễ gây nhầm lẫn. Khi bàn về nguyên lý \textbf{``Composition over Inheritance''}, mục tiêu là hạn chế \code{class inheritance} (kế thừa cài đặt), chứ không phải loại bỏ \code{interface inheritance} --- vốn rất cần thiết cho \code{Polymorphism} và cho chính \code{Composition}.
 
 % ------------------------------------------------------------------------------
 \subsection{Inheritance}
@@ -318,56 +324,40 @@ Trong OOP, hai cơ chế nền tảng được sử dụng để hiện thực h
 
 \subsubsection{Định nghĩa}
 
-\code{Inheritance} gồm hai dạng là \code{class inheritance} và \code{interface inheritance}~\cite{gof}:
-\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \item \textbf{\code{Class Inheritance}} là phương thức định nghĩa các lớp mới (\textit{subclasses}) từ những lớp đã tồn tại (\textit{parent classes}). Khi được định nghĩa bằng \code{class inheritance}, \textit{subclass} thừa kế toàn bộ \textit{data} và \textit{operations} mà \textit{parent class} định nghĩa. Nhờ đó, \textit{object} được khởi tạo từ \textit{subclass} sở hữu cả \textit{data} và \textit{operations} do bản thân \textit{subclass} định nghĩa lẫn từ các \textit{parent classes} của nó~\cite{gof}.
-  \item \textbf{Phân biệt \code{abstract class} và \code{concrete class}}~\cite{gof}:
-    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-      \item \textbf{\code{Abstract class}:} là lớp có chức năng chính là định nghĩa một \textit{interface} chung cho các \textit{subclasses} của nó. Một \code{abstract class} trì hoãn (\textit{defer}) một phần hoặc toàn bộ \textit{implementation} của các \textit{operations} xuống cho từng lớp con tự định nghĩa, và không thể khởi tạo trực tiếp thành \textit{object}.
-      \item \textbf{\code{Concrete class}:} là những lớp không phải \code{abstract class} --- có phần cài đặt đầy đủ và có thể khởi tạo trực tiếp thành \textit{object}.
-    \end{itemize}
-  \item Một cách tổng quát, \code{class inheritance} là cơ chế mở rộng chức năng của ứng dụng bằng cách tái sử dụng những chức năng sẵn có, cho phép định nghĩa các đối tượng mới một cách nhanh chóng~\cite{gof}.
-\end{itemize}
+Theo Gamma et al.~\cite{gof}, \code{Inheritance} gồm hai dạng là \code{class inheritance} và \code{interface inheritance}. Trong đó, \textbf{\code{class inheritance}} là phương thức định nghĩa các lớp mới (\textit{subclasses}) từ những lớp đã tồn tại (\textit{parent classes}): \textit{subclass} kế thừa toàn bộ \textit{data} và \textit{operations} mà \textit{parent class} định nghĩa, nhờ đó \textit{object} được khởi tạo từ \textit{subclass} sở hữu cả \textit{data} và \textit{operations} do bản thân \textit{subclass} lẫn các \textit{parent classes} của nó định nghĩa. Một cách tổng quát, \code{class inheritance} là cơ chế mở rộng chức năng của ứng dụng bằng cách tái sử dụng những chức năng sẵn có, cho phép định nghĩa các đối tượng mới một cách nhanh chóng.
+
+Trong cây phân cấp kế thừa, cần phân biệt giữa \textbf{\code{abstract class}} và \textbf{\code{concrete class}}. \code{Abstract class} có chức năng chính là định nghĩa một \textit{interface} chung cho các \textit{subclasses}, trì hoãn (\textit{defer}) một phần hoặc toàn bộ \textit{implementation} của các \textit{operations} xuống cho từng lớp con tự định nghĩa và không thể khởi tạo trực tiếp thành \textit{object}. Ngược lại, \code{concrete class} là những lớp không phải \code{abstract class} --- có phần cài đặt đầy đủ và có thể khởi tạo trực tiếp thành \textit{object}.
 
 \subsubsection{Những vấn đề \texorpdfstring{\code{Inheritance}}{Inheritance} giải quyết}
 
-\begin{enumerate}[leftmargin=1.4em, itemsep=2.5pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Tái sử dụng mã nguồn (\textit{Code reuse}):} giúp tránh lặp lại mã nguồn (\textit{code duplication}) giữa các lớp có chung \textit{data}/\textit{operations}, cho phép xây dựng lớp mới bằng cách chỉ viết phần khác biệt so với \textit{parent class}~\cite{gof}.
-  \item \textbf{Định nghĩa họ đối tượng dùng chung \textit{interface} và hỗ trợ \code{Polymorphism}:} thường thông qua việc kế thừa cùng một \code{abstract class}~\cite{gof}:
-    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-      \item \textbf{Điều kiện dùng kế thừa đúng cách để tạo \code{Subtype}:} mọi lớp con kế thừa từ \code{abstract class} phải giữ trọn \textit{interface} của lớp cha --- chỉ thêm (\textit{add}) hoặc ghi đè (\textit{override}), \textbf{không ẩn đi} (\textit{not hide}) các \textit{operations} của lớp cha. Khi đó mọi lớp con đều đáp ứng được các \textit{requests} của \code{abstract class} và thực sự là \textit{subtype} thay thế được.
-      \item \textbf{Hai lợi ích khi \textit{client} chỉ thao tác qua \textit{interface} của \code{abstract class}:}
-        \begin{itemize}[leftmargin=1.2em, itemsep=1pt, topsep=1pt, parsep=0pt]
-          \item \textit{Client} không cần biết kiểu cụ thể (\textit{specific types}) của đối tượng đang dùng, miễn là đối tượng tuân thủ đúng \textit{interface} mà \textit{client} kỳ vọng.
-          \item \textit{Client} không cần biết lớp cài đặt (\textit{implementing classes}) bên dưới, mà chỉ phụ thuộc vào \code{abstract class} định nghĩa \textit{interface}.
-        \end{itemize}
-      \item \textbf{Nguyên lý thiết kế cốt lõi rút ra (GoF):} \textbf{\textit{``Program to an interface, not an implementation.''}} Nguyên lý này giúp giảm mạnh \textit{implementation dependencies} giữa các phân hệ --- tạo nền tảng liên hệ trực tiếp tới Open/Closed Principle (OCP) và Dependency Inversion Principle (DIP) ở Part~4~\cite{gof}.
-    \end{itemize}
-\end{enumerate}
+\noindent\textbf{Tái sử dụng mã nguồn (\textit{Code reuse}):} \code{Inheritance} giúp tránh lặp lại mã nguồn (\textit{code duplication}) giữa các lớp có chung \textit{data} và \textit{operations}, cho phép xây dựng lớp mới bằng cách chỉ viết phần khác biệt so với \textit{parent class}.
+
+\noindent\textbf{Định nghĩa họ đối tượng dùng chung \textit{interface} và hỗ trợ \code{Polymorphism}:} Thông qua việc kế thừa cùng một \code{abstract class}, \code{Inheritance} cho phép định nghĩa một họ đối tượng có chung \textit{interface}. Để dùng kế thừa đúng cách nhằm tạo \code{Subtype}, mọi lớp con phải giữ trọn \textit{interface} của lớp cha --- chỉ thêm (\textit{add}) hoặc ghi đè (\textit{override}), \textbf{không ẩn đi} (\textit{not hide}) các \textit{operations} của lớp cha --- nhờ đó mọi lớp con đều đáp ứng được các \textit{requests} của \code{abstract class} và thực sự là \textit{subtype} thay thế được. Khi \textit{client} chỉ thao tác qua \textit{interface} của \code{abstract class}, hệ thống đạt hai lợi ích quan trọng: \textit{client} không cần biết kiểu cụ thể (\textit{specific types}) của đối tượng đang dùng miễn đối tượng tuân thủ đúng \textit{interface} kỳ vọng, đồng thời không cần biết lớp cài đặt (\textit{implementing classes}) bên dưới mà chỉ phụ thuộc vào \code{abstract class}. Từ đó, nhóm tác giả GoF rút ra nguyên lý thiết kế cốt lõi: \textbf{\textit{``Program to an interface, not an implementation.''}}~\cite{gof} --- giúp giảm mạnh \textit{implementation dependencies} giữa các phân hệ và tạo nền tảng liên hệ trực tiếp tới Open/Closed Principle (OCP) và Dependency Inversion Principle (DIP) ở Part~4.
 
 \subsubsection{Ưu điểm và Nhược điểm}
 
+Tổng hợp từ Gamma et al.~\cite{gof}, cơ chế \code{Inheritance} mang các ưu điểm và nhược điểm chính sau:
+
 \noindent\textbf{Ưu điểm (\textit{Advantages}):}
 \begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Tái sử dụng và mở rộng nhanh (\code{class inheritance}):} nhờ được ngôn ngữ lập trình hỗ trợ trực tiếp, \code{class inheritance} được định nghĩa tĩnh tại \textit{compile-time}, dễ dàng kế thừa \textit{data}/\textit{operations} và tùy biến thông qua \code{override}~\cite{gof}.
-  \item \textbf{Hỗ trợ \code{Polymorphism} (\code{interface inheritance}):} cho phép tạo họ đối tượng dùng chung \textit{interface}, giúp \textit{client} tương tác đồng nhất thông qua \code{abstract class} mà không cần thiết lập các cơ chế phân loại đối tượng thủ công~\cite{gof}.
+  \item \textbf{Tái sử dụng và mở rộng nhanh (\code{class inheritance}):} nhờ được ngôn ngữ lập trình hỗ trợ trực tiếp, \code{class inheritance} được định nghĩa tĩnh tại \textit{compile-time}, dễ dàng kế thừa \textit{data}/\textit{operations} và tùy biến thông qua \code{override}.
+  \item \textbf{Hỗ trợ \code{Polymorphism} (\code{interface inheritance}):} cho phép tạo họ đối tượng dùng chung \textit{interface}, giúp \textit{client} tương tác đồng nhất thông qua \code{abstract class} mà không cần thiết lập các cơ chế phân loại đối tượng thủ công.
 \end{enumerate}
 
 \noindent\textbf{Nhược điểm (\textit{Disadvantages}):}
 \begin{enumerate}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Phá vỡ \code{Encapsulation} (\textit{white-box reuse}) và gây \code{Tight coupling}:} khái niệm \textit{``white-box''} phản ánh việc thông qua \code{Inheritance}, các cơ chế được cài đặt trong \textit{subclass} phụ thuộc vào chi tiết nội tại của \textit{parent class}. Những thay đổi trong \textit{parent class} dễ dẫn đến lỗi ở \textit{subclass}, buộc \textit{subclass} phải được rà soát và cập nhật mỗi khi \textit{parent class} chỉnh sửa~\cite{gof}.
-  \item \textbf{Cố định tại \textit{compile-time}:} quan hệ kế thừa và phần \textit{implementation} được kế thừa bị khóa cứng từ lúc biên dịch, nên không thể thay đổi hành vi kế thừa của đối tượng một cách linh hoạt tại \textit{runtime}. Khi đối tượng cần đổi hành vi trong quá trình chạy, \code{class inheritance} buộc phải tạo đối tượng mới từ lớp khác và sao chép lại trạng thái thay vì thay thế hành vi trực tiếp~\cite{gof}.
-  \item \textbf{Hạn chế tái sử dụng độc lập và dễ gây bùng nổ lớp con (\code{Subclass explosion}):} \textit{subclass} buộc phải mang theo toàn bộ \textit{data}, \textit{operations} và các phụ thuộc từ \textit{parent class}; nếu có phần cài đặt không phù hợp với ngữ cảnh mới thì rất khó tách \textit{subclass} ra để tái sử dụng độc lập. Ngoài ra, khi đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng \code{Inheritance} để tổ hợp, số lượng \textit{subclasses} sẽ tăng theo cấp số nhân (tích Descartes), làm cây phân cấp lớp phình to và khó bảo trì~\cite{gof}.
+  \item \textbf{Phá vỡ \code{Encapsulation} (\textit{white-box reuse}) và gây \code{Tight coupling}:} khái niệm \textit{``white-box''} phản ánh việc thông qua \code{Inheritance}, các cơ chế được cài đặt trong \textit{subclass} phụ thuộc vào chi tiết nội tại của \textit{parent class}. Những thay đổi trong \textit{parent class} dễ dẫn đến lỗi ở \textit{subclass}, buộc \textit{subclass} phải được rà soát và cập nhật mỗi khi \textit{parent class} chỉnh sửa.
+  \item \textbf{Cố định tại \textit{compile-time}:} quan hệ kế thừa và phần \textit{implementation} được kế thừa bị khóa cứng từ lúc biên dịch, nên không thể thay đổi hành vi kế thừa của đối tượng một cách linh hoạt tại \textit{runtime}. Khi đối tượng cần đổi hành vi trong quá trình chạy, \code{class inheritance} buộc phải tạo đối tượng mới từ lớp khác và sao chép lại trạng thái thay vì thay thế hành vi trực tiếp.
+  \item \textbf{Hạn chế tái sử dụng độc lập và dễ gây bùng nổ lớp con (\code{Subclass explosion}):} \textit{subclass} buộc phải mang theo toàn bộ \textit{data}, \textit{operations} và các phụ thuộc từ \textit{parent class}; nếu có phần cài đặt không phù hợp với ngữ cảnh mới thì rất khó tách \textit{subclass} ra để tái sử dụng độc lập. Ngoài ra, khi đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng \code{Inheritance} để tổ hợp, số lượng \textit{subclasses} sẽ tăng theo cấp số nhân (tích Descartes), làm cây phân cấp lớp phình to và khó bảo trì.
 \end{enumerate}
 
 \subsubsection{Quan hệ \texorpdfstring{\code{IS-A}}{IS-A} (\textit{IS-A Relationship})}
 
-Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~32, p.~150), \textbf{\code{IS-A} relationship} là mối liên hệ giữa \textit{subclass} và \textit{parent class} khi khai báo \textit{subclass} thông qua \code{public inheritance}~\cite{meyers}. Khi viết \textit{subclass} \code{A} kế thừa công khai từ \textit{parent class} \code{B}, ta đang khẳng định rằng mọi đối tượng kiểu \code{A} đều \textbf{là} (\textit{``is-a''}) kiểu \code{B}, nhưng không có chiều ngược lại --- tức \code{B} đại diện cho khái niệm tổng quát hơn, còn \code{A} đại diện cho khái niệm cụ thể hơn suy ra từ \code{B}~\cite{meyers}.
+Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~32, p.~150)~\cite{meyers}, \textbf{\code{IS-A} relationship} là mối liên hệ giữa \textit{subclass} và \textit{parent class} khi khai báo \textit{subclass} thông qua \code{public inheritance}. Khi viết \textit{subclass} \code{A} kế thừa công khai từ \textit{parent class} \code{B}, ta đang khẳng định rằng mọi đối tượng kiểu \code{A} đều \textbf{là} (\textit{``is-a''}) kiểu \code{B}, nhưng không có chiều ngược lại --- tức \code{B} đại diện cho khái niệm tổng quát hơn, còn \code{A} đại diện cho khái niệm cụ thể hơn suy ra từ \code{B}.
 
-\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Ví dụ hợp lệ (\code{Student} \code{IS-A} \code{Person}):} một \code{Student} chắc chắn là một \code{Person}; mọi đặc tính mà đối tượng \code{Person} có (\textit{tên, tuổi, ngày sinh\ldots{}}) thì \code{Student} đều có, đồng thời \code{Student} có thêm những đặc tính riêng (\textit{mã học sinh, lớp\ldots{}}) mà \code{Person} không có. Quan trọng hơn, mọi thao tác áp dụng được cho \code{Person} đều áp dụng được cho \code{Student}, còn chiều ngược lại thì không~\cite{meyers}.
-  \item \textbf{Bẫy trực giác khi thiết kế \code{IS-A} (\code{Square} và \code{Rectangle}):} một cách trực quan theo hình học, ta dễ nghĩ có thể định nghĩa lớp \code{Square} (hình vuông) là một \textit{subclass} kế thừa công khai từ lớp \code{Rectangle} (hình chữ nhật), bởi mọi hình vuông đều là hình chữ nhật nhưng không phải hình chữ nhật nào cũng là hình vuông (Đoạn mã~\ref{lst:square_rect}).
-\end{itemize}
+\noindent\textbf{Ví dụ hợp lệ (\code{Student} \code{IS-A} \code{Person}):} Một \code{Student} chắc chắn là một \code{Person}; mọi đặc tính mà đối tượng \code{Person} có (\textit{tên, tuổi, ngày sinh\ldots{}}) thì \code{Student} đều có, đồng thời \code{Student} có thêm những đặc tính riêng (\textit{mã học sinh, lớp\ldots{}}) mà \code{Person} không có. Quan trọng hơn, mọi thao tác áp dụng được cho \code{Person} đều áp dụng được cho \code{Student}, còn chiều ngược lại thì không.
+
+\noindent\textbf{Bẫy trực giác khi thiết kế \code{IS-A} (\code{Square} và \code{Rectangle}):} Một cách trực quan theo hình học, ta dễ nghĩ có thể định nghĩa lớp \code{Square} (hình vuông) là một \textit{subclass} kế thừa công khai từ lớp \code{Rectangle} (hình chữ nhật), bởi mọi hình vuông đều là hình chữ nhật nhưng không phải hình chữ nhật nào cũng là hình vuông (Đoạn mã~\ref{lst:square_rect}).
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
@@ -378,9 +368,9 @@ class Square : public Rectangle { /* ... */ };
 \label{lst:square_rect}
 \end{codefloat}
 
-Tuy nhiên, trong OOP thiết kế này là \textbf{SAI} khi xét \code{Rectangle} là đối tượng \textbf{\code{mutable}} (có thể thay đổi trạng thái sau khi khởi tạo): với một \code{Rectangle}, ta có thể tùy ý thay đổi độc lập chiều dài và chiều rộng; nếu khai báo \code{Square} \code{IS-A} \code{Rectangle}, đối tượng \code{Square} cũng phải đáp ứng được điều đó. Trên thực tế, độ dài các cạnh của hình vuông phải luôn bằng nhau, nên không thể độc lập thay đổi riêng một cặp cạnh mà giữ nguyên cặp cạnh còn lại~\cite{meyers}.
+Tuy nhiên, trong OOP thiết kế này là \textbf{SAI} khi xét \code{Rectangle} là đối tượng \textbf{\code{mutable}} (có thể thay đổi trạng thái sau khi khởi tạo): với một \code{Rectangle}, ta có thể tùy ý thay đổi độc lập chiều dài và chiều rộng; nếu khai báo \code{Square} \code{IS-A} \code{Rectangle}, đối tượng \code{Square} cũng phải đáp ứng được điều đó. Trên thực tế, độ dài các cạnh của hình vuông phải luôn bằng nhau, nên không thể độc lập thay đổi riêng một cặp cạnh mà giữ nguyên cặp cạnh còn lại.
 
-Như vậy, về bản chất, \textbf{\code{IS-A} relationship} trong OOP là \textbf{hợp đồng hành vi}: mọi điều đúng với \textit{parent class} buộc phải đúng với \textit{subclass}, do đó cần cẩn trọng và không thiết lập cây kế thừa \code{IS-A} chỉ dựa trên trực giác toán học hay ngôn ngữ đời thường~\cite{meyers}.
+Như vậy, về bản chất, \textbf{\code{IS-A} relationship} trong OOP là \textbf{hợp đồng hành vi}: mọi điều đúng với \textit{parent class} buộc phải đúng với \textit{subclass}, do đó cần cẩn trọng và không thiết lập cây kế thừa \code{IS-A} chỉ dựa trên trực giác toán học hay ngôn ngữ đời thường.
 
 % ------------------------------------------------------------------------------
 \subsection{Composition}
@@ -388,25 +378,23 @@ Như vậy, về bản chất, \textbf{\code{IS-A} relationship} trong OOP là \
 
 \subsubsection{Định nghĩa}
 
-\code{Object composition} (gọi tắt là \code{Composition}) là một cơ chế thay thế cho \code{class inheritance} nhằm tái sử dụng mã nguồn. Với cơ chế này, một chức năng mới phức tạp hơn được tạo thành bằng cách kết hợp nhiều đối tượng khác nhau~\cite{gof}.
+\code{Object composition} (gọi tắt là \code{Composition}) là một cơ chế thay thế cho \code{class inheritance} nhằm tái sử dụng mã nguồn, trong đó một chức năng mới phức tạp hơn được tạo thành bằng cách kết hợp nhiều đối tượng khác nhau~\cite{gof}.
 
-Đối với \code{Composition}, các đối tượng được sử dụng làm thành phần cấu tạo bắt buộc phải có \textit{well-defined interfaces} --- tức \textit{interface} của từng đối tượng phải được định nghĩa một cách chi tiết, chặt chẽ --- và chúng chỉ tương tác với nhau thông qua các \textit{interfaces} đó~\cite{gof}. Cách tái sử dụng mã nguồn này được gọi là \textit{black-box reuse} (đối lập với \textit{white-box reuse} của \code{Inheritance}), bởi không có bất kỳ chi tiết nội tại nào của các đối tượng thành phần (\textit{component objects}) bị lộ ra hay có thể bị truy cập trực tiếp bởi đối tượng chứa, qua đó bảo toàn \code{Encapsulation}~\cite{gof}.
+Đối với \code{Composition}, các đối tượng được sử dụng làm thành phần cấu tạo bắt buộc phải có \textit{well-defined interfaces} --- tức \textit{interface} của từng đối tượng phải được định nghĩa một cách chi tiết, chặt chẽ --- và chúng chỉ tương tác với nhau thông qua các \textit{interfaces} đó. Cách tái sử dụng mã nguồn này được gọi là \textit{black-box reuse} (đối lập với \textit{white-box reuse} của \code{Inheritance}), bởi không có bất kỳ chi tiết nội tại nào của các đối tượng thành phần (\textit{component objects}) bị lộ ra hay có thể bị truy cập trực tiếp bởi đối tượng chứa, qua đó bảo toàn \code{Encapsulation}.
 
 \subsubsection{Sự khác biệt so với \texorpdfstring{\code{Inheritance}}{Inheritance}}
 
 So với \code{Inheritance}, \code{Composition} khác biệt trên ba phương diện cơ chế cốt lõi sau~\cite{gof}:
-\begin{enumerate}[leftmargin=1.4em, itemsep=2.5pt, topsep=2pt, parsep=0pt]
-  \item \textbf{Cơ chế tái sử dụng:} \textit{white-box reuse} của \code{class inheritance} phụ thuộc vào chi tiết cài đặt bên trong của \textit{parent class}, trong khi \textit{black-box reuse} của \code{Composition} chỉ phụ thuộc vào bản thân \textit{interface} --- hai cách tiếp cận này đối lập nhau~\cite{gof}.
-  \item \textbf{Thời điểm ràng buộc (\textit{Binding time}):} \code{Inheritance} được cố định tĩnh tại \textit{compile-time}, trong khi \code{Composition} có thể thay đổi thành phần một cách linh hoạt xuyên suốt \textit{run-time} (định nghĩa động), miễn là đối tượng mới tuân thủ cùng \textit{interface}~\cite{gof}.
-    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-      \item \textit{Minh họa định nghĩa động tại run-time:} Giả sử một đối tượng \code{Hero} có hai phương thức tấn công là \code{Sword} và \code{Bow}. Nếu chương trình thiết kế hai phương thức này bằng \code{Inheritance}, hệ thống sẽ hình thành hai nhánh cây kế thừa độc lập là \code{Hero} $\rightarrow$ \code{SwordHero} và \code{Hero} $\rightarrow$ \code{BowHero}. Khi chương trình đang chạy mà người chơi muốn chuyển đổi phương thức tấn công, chương trình buộc phải thực hiện thao tác chuyển đổi gượng gạo: tạo đối tượng thuộc lớp phương thức tấn công mới, sao chép trạng thái hiện tại, rồi xóa bỏ đối tượng cũ. Ngược lại, với \code{object composition}, \code{Hero} chứa một thành phần \code{Attack} thông qua một \textit{interface} chung; miễn là cả \code{Sword} và \code{Bow} cùng hiện thực (\textit{implement}) \textit{interface} này, việc thay đổi phương thức tấn công của \code{Hero} trong lúc chạy chỉ đơn giản là thay thế đối tượng \code{Attack}, giữ nguyên thể hiện \code{Hero} hiện có.
-    \end{itemize}
-  \item \textbf{Tác động lên kiến trúc hệ thống:} Khác với \code{Inheritance} dễ dẫn đến cây phân cấp lớp sâu và phình to, \code{Composition} giữ cho các lớp nhỏ gọn, tập trung vào một nhiệm vụ (\textit{focused on one task}) và được đóng gói tốt (\textit{encapsulated}), từ đó dễ quản lý hơn. Đổi lại, số lượng đối tượng tại \textit{run-time} tăng lên và hành vi của hệ thống phụ thuộc nhiều vào sự tương tác giữa các đối tượng thay vì được định nghĩa tĩnh trong từng lớp~\cite{gof}.
-\end{enumerate}
+
+\noindent\textbf{Về cơ chế tái sử dụng:} \textit{white-box reuse} của \code{class inheritance} phụ thuộc vào chi tiết cài đặt bên trong của \textit{parent class}, trong khi \textit{black-box reuse} của \code{Composition} chỉ phụ thuộc vào bản thân \textit{interface} --- hai cách tiếp cận này đối lập nhau.
+
+\noindent\textbf{Về thời điểm ràng buộc (\textit{Binding time}):} \code{Inheritance} được cố định tĩnh tại \textit{compile-time}, trong khi \code{Composition} có thể thay đổi thành phần một cách linh hoạt xuyên suốt \textit{run-time} (định nghĩa động), miễn là đối tượng mới tuân thủ cùng \textit{interface}. Chẳng hạn, xét một đối tượng \code{Hero} có hai phương thức tấn công là \code{Sword} và \code{Bow}: nếu thiết kế bằng \code{Inheritance}, hệ thống sẽ hình thành hai nhánh cây kế thừa độc lập là \code{Hero} $\rightarrow$ \code{SwordHero} và \code{Hero} $\rightarrow$ \code{BowHero}; khi người chơi muốn đổi phương thức tấn công lúc đang chạy, chương trình buộc phải tạo đối tượng mới thuộc lớp tấn công tương ứng, sao chép trạng thái hiện tại rồi xóa bỏ đối tượng cũ một cách gượng gạo. Ngược lại, với \code{object composition}, \code{Hero} chứa một thành phần \code{Attack} thông qua một \textit{interface} chung; miễn là cả \code{Sword} và \code{Bow} cùng hiện thực (\textit{implement}) \textit{interface} này, việc đổi phương thức tấn công trong lúc chạy chỉ đơn giản là thay thế đối tượng \code{Attack}, giữ nguyên thể hiện \code{Hero} hiện có.
+
+\noindent\textbf{Về tác động lên kiến trúc hệ thống:} Khác với \code{Inheritance} dễ dẫn đến cây phân cấp lớp sâu và phình to, \code{Composition} giữ cho các lớp nhỏ gọn, tập trung vào một nhiệm vụ (\textit{focused on one task}) và được đóng gói tốt (\textit{encapsulated}), từ đó dễ quản lý hơn. Đổi lại, số lượng đối tượng tại \textit{run-time} tăng lên và hành vi của hệ thống phụ thuộc nhiều vào sự tương tác giữa các đối tượng thay vì được định nghĩa tĩnh trong từng lớp.
 
 \subsubsection{Quan hệ \texorpdfstring{\code{HAS-A}}{HAS-A} (\textit{HAS-A Relationship})}
 
-Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~38), xét về mối quan hệ giữa các kiểu dữ liệu, \code{Composition} hình thành khi đối tượng thuộc kiểu này chứa đối tượng thuộc kiểu khác (Đoạn mã~\ref{lst:person_has_a})~\cite{meyers}.
+Theo Scott Meyers (\textit{Effective C++}, Chapter~6, Item~38)~\cite{meyers}, xét về mối quan hệ giữa các kiểu dữ liệu, \code{Composition} hình thành khi đối tượng thuộc kiểu này chứa đối tượng thuộc kiểu khác (Đoạn mã~\ref{lst:person_has_a}).
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
@@ -427,28 +415,24 @@ private:
 \label{lst:person_has_a}
 \end{codefloat}
 
-Trong ví dụ trên, đối tượng \code{Person} được tạo thành từ \code{std::string}, một đối tượng \code{Address} và hai đối tượng \code{PhoneNumber}. Ta có thể phát biểu rằng \textit{``một \code{Person} có (\code{has-a}) \code{name}, \code{address}, \code{voiceNumber} và \code{faxNumber}''} --- đây chính là quan hệ \code{HAS-A} giữa các đối tượng trong cơ chế \code{Composition}~\cite{meyers}.
+Trong ví dụ trên, đối tượng \code{Person} được tạo thành từ \code{std::string}, một đối tượng \code{Address} và hai đối tượng \code{PhoneNumber}. Ta có thể phát biểu rằng \textit{``một \code{Person} có (\code{has-a}) \code{name}, \code{address}, \code{voiceNumber} và \code{faxNumber}''} --- đây chính là quan hệ \code{HAS-A} giữa các đối tượng trong cơ chế \code{Composition}.
 
-\noindent\textit{Lưu ý:} Nếu \code{IS-A} là ngữ nghĩa thiết kế của \code{public inheritance}, thì \code{Composition} mang hai ngữ nghĩa khác nhau: \code{has-a} (như đã trình bày ở trên) và \code{is-implemented-in-terms-of} (được diễn giải chi tiết ở mục~\ref{sec:comp_reuse})~\cite{meyers}.
+\noindent\textit{Lưu ý:} Nếu \code{IS-A} là ngữ nghĩa thiết kế của \code{public inheritance}, thì \code{Composition} mang hai ngữ nghĩa khác nhau: \code{has-a} (như đã trình bày ở trên) và \code{is-implemented-in-terms-of} (được diễn giải chi tiết ở mục~\ref{sec:comp_reuse}).
 
 \subsubsection{Cách \texorpdfstring{\code{Composition}}{Composition} hỗ trợ tái sử dụng mã nguồn}
 \label{sec:comp_reuse}
 
-\code{Composition} hỗ trợ tái sử dụng mã nguồn thông qua hai cơ chế chính:
-\begin{enumerate}[leftmargin=1.4em, itemsep=3pt, topsep=2pt, parsep=0pt]
-  \item \textbf{\code{Delegation} --- tái sử dụng hành vi linh hoạt tại \textit{run-time}:}
-    \code{Composition} sở hữu cơ chế \code{Delegation}, đóng vai trò tương tự việc \textit{subclass} chuyển giao \textit{requests} cho \textit{parent class} trong \code{Inheritance}~\cite{gof}. Với \code{Delegation}, có hai đối tượng tham gia xử lý một \textit{request}: \textit{receiver} (đối tượng nhận) tiếp nhận \textit{request} và ủy quyền phần xử lý cho đối tượng thành phần đóng vai trò \textit{delegate} (đối tượng đại diện), thay vì tự cài đặt lại hoặc kế thừa thông qua một \code{concrete class}. Ngoài ra, nếu \textit{request} đòi hỏi ngữ cảnh của đối tượng hiện tại, \textit{receiver} có thể truyền tham chiếu hoặc con trỏ tới chính nó (tương tự con trỏ \code{this}) khi ủy thác lời gọi xuống \textit{delegate}~\cite{gof}.
-    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-      \item \textit{Ví dụ minh họa (\code{Window} và \code{Rectangle}):} Theo Gamma et al., để xây dựng một đối tượng cửa sổ hình chữ nhật, thay vì định nghĩa lớp \code{Window} làm \textit{subclass} của lớp \code{Rectangle}, lớp \code{Window} có thể tái sử dụng các hành vi của \code{Rectangle} bằng cách lưu giữ một thể hiện (\textit{instance}) \code{Rectangle} làm biến thành viên của chính nó và ủy quyền lời gọi các hành vi liên quan cho đối tượng đó~\cite{gof}. Lợi ích chính của cách tiếp cận này là khả năng phối hợp các hành vi khác nhau tại \textit{run-time} và linh hoạt thay đổi cách điều phối chúng: ví dụ, cửa sổ có thể chuyển thành hình tròn chỉ bằng cách đổi đối tượng \code{Rectangle} mà \code{Window} đang giữ thành \code{Circle} (giả định cả \code{Rectangle} và \code{Circle} cùng hiện thực một \textit{interface} / \code{abstract class} chung, và \code{Window} giữ thành phần thông qua con trỏ hoặc tham chiếu tới \textit{interface} đó)~\cite{gof}.
-      \item \textit{Đánh đổi:} Tương tự các kỹ thuật tăng tính linh hoạt khác dựa trên \code{object composition}, một phần mềm được tham số hóa càng sâu thì càng phức tạp trong việc đọc hiểu và truy vết luồng thực thi. Tuy vậy, \code{Delegation} vẫn là một cơ chế hữu dụng khi mức độ phức tạp hóa phát sinh là xứng đáng để đổi lấy sự tiện lợi mang lại, và việc đánh giá điều này phụ thuộc vào ngữ cảnh của từng bài toán cụ thể~\cite{gof}.
-    \end{itemize}
+\code{Composition} hỗ trợ tái sử dụng mã nguồn thông qua hai cơ chế chính là \code{Delegation} và \code{is-implemented-in-terms-of}.
 
-  \item \textbf{\code{is-implemented-in-terms-of} --- tái sử dụng có chọn lọc ở tầng cài đặt:}
-    Ở \textit{implementation domain}, \code{Composition} còn mang ngữ nghĩa \code{is-implemented-in-terms-of}, tức một lớp chứa đối tượng của lớp khác làm thành phần \code{private} để tận dụng phần cài đặt sẵn có~\cite{meyers}.
-    \begin{itemize}[leftmargin=1.2em, itemsep=1.5pt, topsep=1.5pt, parsep=0pt]
-      \item \textit{Ví dụ minh họa (\code{Set\textless{}T\textgreater{}} cài đặt dựa trên \code{std::list\textless{}T\textgreater{}}):} Một ví dụ do Scott Meyers đưa ra là việc cài đặt \code{Set} dựa trên \code{std::list} của C++~\cite{meyers}. Ta không thể sử dụng \code{public inheritance} vì \code{Set} và \code{std::list} vi phạm quan hệ \code{IS-A}: \code{std::list} cho phép các phần tử trùng lặp trong khi một đối tượng \code{Set} chỉ chứa các phần tử độc nhất. Thay vào đó, ta cài đặt lớp \code{Set} giữ một \code{std::list} bên trong ở phạm vi \code{private} và chỉ gọi lại các thao tác cần thiết của \code{std::list}, qua đó giúp giữ cho \textit{interface} công khai được sạch sẽ (Đoạn mã~\ref{lst:set_impl})~\cite{meyers}.
-    \end{itemize}
-\end{enumerate}
+\noindent\textbf{\code{Delegation} --- tái sử dụng hành vi linh hoạt tại \textit{run-time}:} \code{Composition} sở hữu cơ chế \code{Delegation}, đóng vai trò tương tự việc \textit{subclass} chuyển giao \textit{requests} cho \textit{parent class} trong \code{Inheritance}~\cite{gof}. Với \code{Delegation}, có hai đối tượng tham gia xử lý một \textit{request}: \textit{receiver} (đối tượng nhận) tiếp nhận \textit{request} và ủy quyền phần xử lý cho đối tượng thành phần đóng vai trò \textit{delegate} (đối tượng đại diện), thay vì tự cài đặt lại hoặc kế thừa thông qua một \code{concrete class}. Ngoài ra, nếu \textit{request} đòi hỏi ngữ cảnh của đối tượng hiện tại, \textit{receiver} có thể truyền tham chiếu hoặc con trỏ tới chính nó (tương tự con trỏ \code{this}) khi ủy thác lời gọi xuống \textit{delegate}.
+
+\noindent\textit{Ví dụ minh họa (\code{Window} và \code{Rectangle}):} Theo Gamma et al., để xây dựng một đối tượng cửa sổ hình chữ nhật, thay vì định nghĩa lớp \code{Window} làm \textit{subclass} của lớp \code{Rectangle}, lớp \code{Window} có thể tái sử dụng các hành vi của \code{Rectangle} bằng cách lưu giữ một thể hiện (\textit{instance}) \code{Rectangle} làm biến thành viên của chính nó và ủy quyền lời gọi các hành vi liên quan cho đối tượng đó. Lợi ích chính của cách tiếp cận này là khả năng phối hợp các hành vi khác nhau tại \textit{run-time} và linh hoạt thay đổi cách điều phối chúng: ví dụ, cửa sổ có thể chuyển thành hình tròn chỉ bằng cách đổi đối tượng \code{Rectangle} mà \code{Window} đang giữ thành \code{Circle} (giả định cả \code{Rectangle} và \code{Circle} cùng hiện thực một \textit{interface} / \code{abstract class} chung, và \code{Window} giữ thành phần thông qua con trỏ hoặc tham chiếu tới \textit{interface} đó).
+
+\noindent\textit{Đánh đổi:} Tương tự các kỹ thuật tăng tính linh hoạt khác dựa trên \code{object composition}, một phần mềm được tham số hóa càng sâu thì càng phức tạp trong việc đọc hiểu và truy vết luồng thực thi. Tuy vậy, \code{Delegation} vẫn là một cơ chế hữu dụng khi mức độ phức tạp hóa phát sinh là xứng đáng để đổi lấy sự tiện lợi mang lại, và việc đánh giá điều này phụ thuộc vào ngữ cảnh của từng bài toán cụ thể.
+
+\noindent\textbf{\code{is-implemented-in-terms-of} --- tái sử dụng có chọn lọc ở tầng cài đặt:} Ở \textit{implementation domain}, theo Scott Meyers~\cite{meyers}, \code{Composition} còn mang ngữ nghĩa \code{is-implemented-in-terms-of}, tức một lớp chứa đối tượng của lớp khác làm thành phần \code{private} để tận dụng phần cài đặt sẵn có.
+
+\noindent\textit{Ví dụ minh họa (\code{Set\textless{}T\textgreater{}} cài đặt dựa trên \code{std::list\textless{}T\textgreater{}}):} Để cài đặt lớp \code{Set} dựa trên \code{std::list} của C++, ta không thể sử dụng \code{public inheritance} vì \code{Set} và \code{std::list} vi phạm quan hệ \code{IS-A}: \code{std::list} cho phép các phần tử trùng lặp trong khi một đối tượng \code{Set} chỉ chứa các phần tử độc nhất. Thay vào đó, ta cài đặt lớp \code{Set} giữ một \code{std::list} bên trong ở phạm vi \code{private} và chỉ gọi lại các thao tác cần thiết của \code{std::list}, qua đó giúp giữ cho \textit{interface} công khai được sạch sẽ (Đoạn mã~\ref{lst:set_impl}).
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
@@ -488,7 +472,7 @@ std::size_t Set<T>::size() const {
 \label{lst:set_impl}
 \end{codefloat}
 
-\noindent\textit{Đánh đổi:} Nhược điểm của phương pháp này là lập trình viên phải viết các hàm chuyển tiếp tường minh thay vì được tự động thừa hưởng các phương thức như khi dùng \code{Inheritance}~\cite{meyers}.
+\noindent\textit{Đánh đổi:} Nhược điểm của phương pháp này là lập trình viên phải viết các hàm chuyển tiếp tường minh thay vì được tự động thừa hưởng các phương thức như khi dùng \code{Inheritance}.
 
 % ------------------------------------------------------------------------------
 \subsection{Composition vs.\ Inheritance}
@@ -587,10 +571,536 @@ Vẫn theo GoF, trong trường hợp lý tưởng, ta sẽ không cần tạo t
 Do đó, nhóm tác giả cũng suy ra rằng \textbf{\code{Inheritance} và \code{object composition} nên được sử dụng song song}. \textbf{Thứ nhất}, \code{interface inheritance} vẫn là nền tảng bắt buộc cho \code{Polymorphism} và cho chính \code{object composition}. \textbf{Thứ hai}, vì trong thực tiễn các \textit{components} cơ sở hiếm khi tồn tại đủ sẵn, \code{class inheritance} khi này lại là một giải pháp đơn giản và dễ thực thi hơn so với việc cố gắng sinh đủ các \textit{components} cơ sở cho mọi bài toán để áp dụng hoàn toàn \code{object composition}.
 
 % ==============================================================================
-% PART 2 - PRACTICAL EXAMPLES (PLACEHOLDER)
+% PART 2 - PRACTICAL EXAMPLES
 % ==============================================================================
 \partsection{Practical Examples}{sec:part2}
-\placeholderbox{Part 2 -- Practical Examples (Đang triển khai)}{Tối thiểu 3 ví dụ thuộc 3 lĩnh vực khác nhau ($\geq 1$ kịch bản tự nghĩ ngoài danh sách gợi ý); ví dụ có mã nguồn C++ in Họ tên + MSSV kèm console output thật.}
+
+Nhằm đơn giản hóa và tập trung vào các vấn đề trọng tâm của OOP, các kịch bản dưới đây bỏ qua các vấn đề của các hệ thống ngoại vi như I/O, UI hoặc tương tự.
+
+% ------------------------------------------------------------------------------
+\subsection{Kịch bản 1: Game Character (Lĩnh vực Phát triển Game)}
+\label{sec:part2_game}
+
+\subsubsection{Bối cảnh}
+
+Lập trình và phát triển game là một trong những lĩnh vực mà OOP được ứng dụng rõ rệt nhất. Mỗi nhân vật trong game đều là một đối tượng cần có nhiều nhóm hành vi khác nhau (di chuyển, tấn công, phòng thủ\ldots{}), đồng thời các hành vi này phải có nhiều biến thể thay đổi được thông qua tương tác qua lại với các đối tượng độc lập khác.
+
+Giả sử nhân vật có 3 kiểu di chuyển, 2 kiểu tấn công và 2 kiểu phòng thủ.
+
+\subsubsection{Thiết kế theo hướng \texorpdfstring{\code{Inheritance}}{Inheritance} và các hạn chế}
+
+Thiết kế theo hướng \code{Inheritance-based}, ta thu được cây kế thừa như minh họa trong Hình~\ref{fig:game_inh}.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig1_game_inheritance.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig1_game_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 1 -- Sơ đồ lớp Game Character (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig1\_game\_inheritance.mmd} và đặt tại \tcode{assets/fig1\_game\_inheritance.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{Game Character} theo hướng \code{Inheritance} với 12 lớp lá ở tầng đáy.}
+  \label{fig:game_inh}
+\end{figure}
+
+Theo tích Descartes, tổng cộng ta thu được 12 lớp con cho tổ hợp các biến thể của 3 hành vi cơ bản của nhân vật. Giả sử nhân vật được mở rộng lên thêm một số hành vi với nhiều biến thể khác nhau của mỗi hành vi, vẫn theo nguyên lý kế thừa đó, ta dễ dàng khẳng định được cây kế thừa sẽ bùng nổ tầng đáy.
+
+Một cách trực quan ở tầng thiết kế, cây kế thừa như trên vô cùng kém tối ưu với nhiều lớp con khác nhánh sử dụng những cơ chế trùng lặp nhau. Ngoài ra, khi nhân vật xuất hiện thêm nhiều hành vi khác, nhằm tránh lặp code và sự bùng nổ lớp con của cây kế thừa đơn, ta thường dễ có xu hướng chuyển sang \code{multiple inheritance} gây phức tạp cho tổng thể mã nguồn và mọi thao tác mở rộng, cập nhật đều ngày càng trở nên khó khăn.
+
+Đồng thời, như đã trình bày bên trên về vấn đề cố định tĩnh tại \textit{compile-time}, khi nhân vật thay đổi hành vi, một loạt các thao tác tạo mới, gán, xóa bỏ xảy ra sẽ khiến tổng thể chương trình vận hành chậm, tốn tài nguyên phần cứng cho những thao tác mang tính chắp vá không cần thiết. Nghiêm trọng hơn, mọi đối tượng khác đang chạy trong chương trình giữ con trỏ hoặc tham chiếu tới nhân vật hiện tại (camera, UI, địch\ldots{}) đều bị hỏng tham chiếu hoặc phải có thêm một cơ chế cập nhật đồng loạt, càng làm tăng sự phức tạp và tốn kém.
+
+\subsubsection{Thiết kế thay thế theo hướng \texorpdfstring{\code{Composition}}{Composition} và so sánh}
+
+Một hướng thiết kế thay thế là ta thiết lập một lớp \code{Character} giữ các con trỏ mang kiểu của các \code{abstract class} đóng vai trò là \textit{interface} đại diện cho từng hành vi tổng quát (\code{IMoveBehavior}, \code{IAttackBehavior}, \code{IDefenseBehavior}), trỏ tới các \textit{concrete object} được khởi tạo từ các \textit{concrete subclass} cài đặt hành vi cụ thể tương ứng như sơ đồ minh họa trong Hình~\ref{fig:game_comp}.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig2_game_composition.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig2_game_composition.png}%
+  }{%
+    \placeholderbox{Hình 2 -- Sơ đồ lớp Game Character (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig2\_game\_composition.mmd} và đặt tại \tcode{assets/fig2\_game\_composition.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{Game Character} theo hướng \code{Composition} thông qua \code{Delegation} và các \code{interface} hành vi.}
+  \label{fig:game_comp}
+\end{figure}
+
+Hướng thiết kế này dễ thấy đã giúp sơ đồ kiến trúc trở nên gọn gàng hơn rất nhiều so với \code{Inheritance-based}, đồng thời giải quyết các nhược điểm đã nêu trên cũng như mở ra nhiều lợi ích về luồng thực thi và cách mở rộng về sau.
+
+Trở lại tình huống nhân vật cần thay đổi hành vi trong lúc trò chơi đang diễn ra, thông qua các \textit{interface} là các \code{abstract class}, \code{Character} được tách biệt khỏi các cài đặt về hành vi cụ thể của mỗi trạng thái; khi được gọi \code{move()}, \code{attack()}, \code{defend()}, \code{Character} chỉ cần ủy quyền (\code{Delegation}) lời gọi xuống \textit{concrete object} đang được giữ. Việc chuyển đổi trạng thái cũng diễn ra đơn giản là thay đổi \textit{concrete object} cụ thể bên dưới, tránh một loạt các thao tác cứng nhắc không phù hợp và đảm bảo liên hệ giữa \code{Character} và các đối tượng khác hiện đang vận hành trong chương trình được bảo toàn.
+
+Mặc dù gọi là \code{Composition-based design}, song sự tồn tại của cơ chế kế thừa (mà cụ thể là \code{interface inheritance}) trong thiết kế này là cần thiết như đã trình bày trong nội dung của Part~1. Bảng~\ref{tab:game_comp} tổng hợp so sánh hai thiết kế cho kịch bản \code{Game Character}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{So sánh thiết kế \code{Inheritance-based} và \code{Composition-based} cho kịch bản \code{Game Character}.}
+  \label{tab:game_comp}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{P{3.4cm} Y Y}
+    \toprule
+    \rowcolor{TableHeader}
+    \textbf{Tiêu chí} & \textbf{\tcode{Inheritance-based}} & \textbf{\tcode{Composition-based}} \\
+    \midrule
+    \textbf{Mức độ mở rộng của cấu trúc lớp khi thêm 1 biến thể hành vi mới} &
+      Tăng theo tích Descartes (ví dụ: thêm 1 kiểu di chuyển kéo theo $2 \times 2 = 4$ lớp lá mới, từ 12 lên 16 lớp lá). &
+      Tăng theo tổng (ví dụ: thêm 1 kiểu di chuyển chỉ cần thêm đúng 1 \textit{concrete class} mới, từ 7 lên 8 lớp hành vi). \\
+    \midrule
+    \textbf{Trade-off} &
+      \textbullet~Bùng nổ số lớp con ở tầng đáy và lặp cơ chế giữa các nhánh khác nhau.\par\vspace{2pt}
+      \textbullet~Dễ bị đẩy sang \tcode{multiple inheritance} làm phức tạp mã nguồn.\par\vspace{2pt}
+      \textbullet~Cố định tại \textit{compile-time}: đổi hành vi lúc chạy tốn tài nguyên và làm hỏng tham chiếu từ các đối tượng khác (camera, UI, địch\ldots{}). &
+      \textbullet~Buộc phải viết thêm các \textit{interface}, hàm chuyển tiếp, hàm setter.\par\vspace{2pt}
+      \textbullet~Cần quản lý vòng đời con trỏ chặt chẽ.\par\vspace{2pt}
+      \textbullet~Hành vi thực tế chỉ xác định trong lúc \textit{run-time} gây khó truy vết tĩnh. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+Trong thực tiễn, đặc thù một chương trình game hiện đại thường cần tổ hợp nhiều chiều và thay đổi hành vi liên tục mà vẫn giữ danh tính của mỗi đối tượng, do đó \code{Composition-based design} có ưu thế vượt trội. Tuy nhiên, trong ngữ cảnh một mini-game đơn giản kiểu xếp gạch hay sudoku, các đối tượng thường không cần thay đổi hành vi liên tục và cây kế thừa tương đối nông thì các nhược điểm của \code{Inheritance-based design} là có thể chấp nhận được so với khả năng triển khai tiện lợi của nó.
+
+% ------------------------------------------------------------------------------
+\subsection{Kịch bản 2: File Storage (Lĩnh vực Hạ tầng và Lưu trữ Dữ liệu)}
+\label{sec:part2_storage}
+
+\subsubsection{Bối cảnh}
+
+Xét một ứng dụng quản lý tài liệu cần lưu, đọc, xử lý file qua nhiều hạ tầng khác nhau như \code{local}, \code{cloud} và \code{database}. Để có thể mở rộng thêm các chức năng khác như nén dữ liệu, mã hóa hay chuyển đổi hạ tầng lưu trữ, hoặc dễ dàng kiểm thử độc lập mà không cần phụ thuộc vào ổ đĩa cứng hay mạng thật, kiến trúc hệ thống ban đầu cần được xây dựng chặt chẽ.
+
+Trong hệ thống, ta thành lập tầng nghiệp vụ có class \code{DocumentManager} thực hiện tiếp nhận và xử lý nghiệp vụ lưu hoặc tải lên của ứng dụng; tầng lưu trữ được chia thành 3 hạ tầng lần lượt là các class \code{LocalStorage}, \code{CloudStorage} và \code{DatabaseStorage} đảm nhận thao tác đọc/ghi thực tế. Ta muốn mở rộng hệ thống bằng cách tổ chức thêm các nghiệp vụ nén, mã hóa có thể được sử dụng riêng lẻ hoặc kết hợp.
+
+\subsubsection{Thiết kế theo hướng \texorpdfstring{\code{Inheritance}}{Inheritance} và các hạn chế}
+
+Xét class \code{FileStorage} là \textit{parent class}: vì hệ thống có 3 hạ tầng lưu trữ là \code{Local}, \code{Cloud} và \code{Database}, theo định hướng \code{Inheritance-based}, ta phân cấp 3 \textit{subclass} kế thừa là \code{LocalStorage}, \code{CloudStorage} và \code{DatabaseStorage}. Mỗi \textit{subclass} này cùng sở hữu những nghiệp vụ xử lý chung là \code{save} và \code{load} thông qua khai báo \textit{pure virtual function} trong \textit{parent class}.
+
+Vì 3 nghiệp vụ mới là nén (\code{Compressed}), mã hóa (\code{Encrypted}) và mã hóa nén (\code{EncryptedCompressed}) không phải các \textit{pure virtual functions} của \textit{parent class} như \code{save()} và \code{load()}, ta phải viết các \textit{subclasses} riêng lẻ cho từng class hạ tầng lưu trữ như minh họa trong Hình~\ref{fig:storage_inh}. Ngoài ra, việc đưa 3 nghiệp vụ mới lên làm hàm thuần ảo như \code{save()} hay \code{load()} trong \textit{parent class} sẽ làm phình to \code{FileStorage}, ép các \textit{subclasses} bên dưới phải mang hành vi thừa và mỗi lần sửa \code{FileStorage} sẽ buộc phải sửa luôn cả những \textit{subclasses} tương ứng.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig3_storage_inheritance.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig3_storage_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 3 -- Sơ đồ lớp File Storage (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig3\_storage\_inheritance.mmd} và đặt tại \tcode{assets/fig3\_storage\_inheritance.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{File Storage} theo hướng \code{Inheritance} gây bùng nổ biến thể và gắn cứng \code{DocumentManager} vào một nhánh cụ thể.}
+  \label{fig:storage_inh}
+\end{figure}
+
+Có thể thấy, với mỗi nghiệp vụ cụ thể được sử dụng chung giữa các hạ tầng cần thêm vào, ta sẽ buộc phải tạo ra đủ số \textit{subclass} tương ứng. Việc này khiến cho số lượng class về sau sẽ bùng nổ rất nhanh, đặc biệt là khi muốn bổ sung thêm những nghiệp vụ nhỏ hơn, phụ thuộc sâu hơn nữa trong cây kế thừa. Thêm nữa, vì kế thừa đơn như sơ đồ trên không thể chia sẻ đồng đẳng, giả sử logic thuật toán mã hóa có thay đổi, ta buộc phải sửa rải rác tại nhiều \textit{subclasses}.
+
+Ngoài ra, \code{DocumentManager} --- với vai trò là nơi tiếp nhận yêu cầu nghiệp vụ từ \textit{client} --- là một \textit{subclass} riêng lẻ, nên nó chỉ có thể được kế thừa tại tầng cuối cùng từ một trong các nhánh của cây. Vì lý do đó, \code{DocumentManager} hoàn toàn không cung cấp khả năng thực thi nghiệp vụ trên những nhánh hạ tầng còn lại; trong trường hợp ta muốn đổi hạ tầng, ta buộc phải sửa lại khai báo kế thừa của \code{DocumentManager} và biên dịch lại. Hơn nữa, về bản chất, nghiệp vụ quản lý file không ``là'' (\code{IS-A}) một kho lưu trữ đám mây, nên sơ đồ trên hoàn toàn sai về quan hệ \code{IS-A}. Về tác vụ \textit{Testing}, \code{DocumentManager} do bị khóa cứng với \code{EncryptedCompressedCloudStorage} tại \textit{compile-time} nên ta không thể thay bằng \code{FakeStorage} hay \code{MockStorage} để chạy \textit{unit test} độc lập mà không chạm vào mạng hay \textit{Cloud} thật.
+
+\subsubsection{Thiết kế thay thế theo hướng \texorpdfstring{\code{Composition}}{Composition} và so sánh}
+
+Hình~\ref{fig:storage_comp} trình bày sơ đồ kiến trúc thay thế cho kịch bản \code{File Storage} theo hướng \code{Composition}.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig4_storage_composition.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig4_storage_composition.png}%
+  }{%
+    \placeholderbox{Hình 4 -- Sơ đồ lớp File Storage (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig4\_storage\_composition.mmd} và đặt tại \tcode{assets/fig4\_storage\_composition.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{File Storage} theo hướng \code{Composition} kết hợp lớp bọc \code{StorageDecorator} và \code{Test Double}.}
+  \label{fig:storage_comp}
+\end{figure}
+
+Về mặt kiến trúc, thiết kế \code{Composition-based} bên trên đã thay đổi khá nhiều so với bản \code{Inheritance-based} với 5 class mới xuất hiện là \code{IStorage}, \code{InMemoryFakeStorage}, \code{StorageDecorator} và 2 \textit{subclass} của nó là \code{CompressionStorage} và \code{EncryptionStorage}. Mặc dù vậy, tổng thể sơ đồ kiến trúc giờ đây lại gọn gàng và trực quan hơn đáng kể.
+
+\code{DocumentManager} giờ đây không còn vi phạm quan hệ \code{IS-A} nữa khi mà giao diện duy nhất mà nó tương tác trực tiếp là \code{IStorage} --- một \code{abstract class} có vai trò là \textit{interface} được khai báo 2 hàm thuần ảo là \code{save()} và \code{load()} phục vụ đúng luồng nghiệp vụ tổng quát của hệ thống. Theo thiết kế đó, \code{DocumentManager} giữ con trỏ kiểu \code{IStorage} nhận từ bên ngoài thông qua \textit{constructor} hoặc hàm \code{setStorage()}; tại \textit{run-time}, con trỏ đó trỏ tới một trong các \textit{concrete objects} và ủy quyền lời gọi mà \code{DocumentManager} tiếp nhận từ \textit{client} qua cơ chế \code{Polymorphism}.
+
+Nhờ đó, ta có thể đổi qua lại giữa 3 hạ tầng lưu trữ mà không cần sửa mã nguồn của \code{DocumentManager}; đồng thời cũng tạo ra một \code{Object Seam} sạch để truyền \code{InMemoryFakeStorage} với vai trò là \code{Test Double} phục vụ cho tác vụ kiểm thử độc lập với hệ thống thực~\cite{meszaros,feathers}.
+
+Có một điểm khác biệt đáng chú ý so với kịch bản trước là cơ chế bọc xếp chồng tạo nên \code{StorageDecorator}. Đây là một \code{abstract class} vừa kế thừa \textit{interface} \code{IStorage} vừa giữ con trỏ \code{\#wrapped} kiểu \code{IStorage} để 2 \textit{subclasses} của nó có thể bọc bất kỳ hạ tầng nào hoặc bọc lồng nhau. Ví dụ, với luồng chạy \code{DocumentManager} $\rightarrow$ \code{CompressionStorage} $\rightarrow$ \code{EncryptionStorage} $\rightarrow$ \code{CloudStorage}, lệnh \code{save()} xử lý từ ngoài vào trong (nén $\rightarrow$ mã hóa $\rightarrow$ lưu lên \textit{Cloud}) và \code{load()} sẽ xử lý ngược lại (tải $\rightarrow$ giải mã $\rightarrow$ giải nén). Nhờ cơ chế đó, logic nén hoặc mã hóa chỉ cần cài đặt đúng một lần thay vì phải lặp lại trên 3 nhánh hạ tầng riêng biệt. Bảng~\ref{tab:storage_comp} đối chiếu các chỉ số giữa hai thiết kế cho kịch bản \code{File Storage}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{So sánh thiết kế \code{Inheritance-based} và \code{Composition-based} cho kịch bản \code{File Storage}.}
+  \label{tab:storage_comp}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{P{3.4cm} Y Y}
+    \toprule
+    \rowcolor{TableHeader}
+    \textbf{Tiêu chí} & \textbf{\tcode{Inheritance-based}} & \textbf{\tcode{Composition-based}} \\
+    \midrule
+    \textbf{Số lớp và Tái sử dụng mã} &
+      12 lớp trùng lặp logic nén/mã hóa trên 3 nhánh. &
+      Chỉ gồm 5 lớp cài đặt độc lập (3 hạ tầng, 2 lớp bọc). \\
+    \midrule
+    \textbf{Đổi hạ tầng và Kiểm thử} &
+      \textbullet~Khóa cứng tại \textit{compile-time}.\par\vspace{2pt}
+      \textbullet~Sai quan hệ \tcode{IS-A}.\par\vspace{2pt}
+      \textbullet~Không cô lập được \textit{Test}. &
+      \textbullet~Khả năng đổi hạ tầng an toàn.\par\vspace{2pt}
+      \textbullet~Chèn \tcode{Test Double} cho tác vụ kiểm thử độc lập với hệ thống thực. \\
+    \midrule
+    \textbf{Trade-off} &
+      \textbullet~Bùng nổ số lớp con ở tầng đáy và lặp cơ chế giữa các nhánh khác nhau.\par\vspace{2pt}
+      \textbullet~\textit{Tight coupling}.\par\vspace{2pt}
+      \textbullet~Sai quan hệ \tcode{IS-A}. &
+      \textbullet~Chuỗi bọc dài dòng.\par\vspace{2pt}
+      \textbullet~Số đối tượng tăng thêm khi chạy.\par\vspace{2pt}
+      \textbullet~\textit{Call stack} sâu hơn, khó \textit{debug} khi xếp sai thứ tự xử lý.\par\vspace{2pt}
+      \textbullet~Khó truy vết tĩnh trên \textit{codebase}. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+Đối với hệ thống nhiều hạ tầng, nhiều bước xử lý tùy chọn và cần có \textit{unit test} tự động, ta thấy rằng các ưu thế mà \code{Composition-based design} mang lại vượt trội hoàn toàn kiến trúc \code{Inheritance-based}. Tuy vậy, nếu chương trình chỉ đóng vai trò như một bộ công cụ nhỏ lưu file cục bộ cố định, không cần nén/mã hóa hay thay đổi hạ tầng phức tạp, việc sử dụng trực tiếp một lớp lưu trữ cụ thể (hoặc cây kế thừa nông đơn giản) thay vì dựng thêm \code{IStorage} và chuỗi \code{StorageDecorator} lại tiết kiệm chi phí công sức, triển khai nhanh và dễ dàng hơn đáng kể.
+
+Như vậy, một lần nữa ta thấy rằng mỗi nguyên lý thiết kế đều có mặt ưu và nhược riêng, và điều quan trọng là làm sao ta có thể phối hợp linh hoạt những nguyên lý đó cho từng bối cảnh cụ thể để tối đa hóa ưu điểm trong khi hạn chế được những nhược điểm của mỗi nguyên lý.
+
+% ------------------------------------------------------------------------------
+\subsection{Kịch bản 3: HCMC Public Transit Fare \& Subsidy System (Lĩnh vực Giao thông Công cộng --- Kịch bản tự xây dựng)}
+\label{sec:part2_transit}
+
+\subsubsection{Bối cảnh và giả định phạm vi}
+
+Hiện nay Thành phố Hồ Chí Minh đang đẩy mạnh các chính sách khuyến khích công dân sử dụng phương tiện giao thông công cộng, đơn cử nổi bật là chính sách trợ giá vé xe buýt và tàu điện nội thành (MRT). Kịch bản này xét riêng cụ thể nghiệp vụ tính toán chi phí doanh nghiệp vận hành dịch vụ giao thông công cộng thu của người dân sử dụng dịch vụ và khoản phí quyết toán mà thành phố cần trả cho doanh nghiệp theo chính sách trợ giá. Trên thực tế các chính sách này có nhiều thành phần phức tạp khó có thể được triển khai hết trong phạm vi bài báo cáo, do đó kịch bản dựa trên các giả định phạm vi sau:
+
+\noindent\textbf{Giả định 1 --- Phân nhóm công dân:} Công dân thành phố khi sử dụng xe buýt hoặc MRT được chia thành 3 mức ưu tiên gồm nhóm \code{(i)} người già, trẻ em dưới 11 tuổi và đối tượng ưu tiên (người có công, người khuyết tật\ldots{}), nhóm \code{(ii)} Học sinh - Sinh viên, và nhóm \code{(iii)} Người trưởng thành.
+
+\noindent\textbf{Giả định 2 --- Chính sách trợ giá theo loại hình:} Chính sách trợ giá được phân biệt với từng loại hình vận tải như sau:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Đối với xe buýt:} hành khách đi xe buýt được miễn phí hoàn toàn (0 đồng), còn biểu giá thành phố quyết toán cho doanh nghiệp theo từng mức ưu tiên lần lượt là 0, 3, 7 (nghìn đồng) không phụ thuộc độ dài chặng di chuyển tương ứng thứ tự liệt kê bên trên (nhóm \code{(i)} được doanh nghiệp miễn hoàn toàn nên mức quyết toán bằng 0). Quyết toán cuối cùng là tổng số lượt di chuyển của mỗi nhóm nhân cho biểu giá.
+  \item \textbf{Đối với MRT:} thành phố trợ giá cho công dân theo phần trăm trên cước phí di chuyển, lần lượt là nhóm ưu tiên \code{(i)} hưởng chính sách trợ giá 100\%, nhóm ưu tiên \code{(ii)} hưởng 50\% và nhóm \code{(iii)} không được trợ giá.
+\end{itemize}
+
+\noindent\textbf{Giả định 3 --- Xác thực và cước phí chặng:} Cơ chế xác thực công dân và tính cước phí theo chặng cho MRT là có sẵn và đáng tin cậy.
+
+\noindent\textit{Mã nguồn C++ minh họa:} lưu trữ tại \href{https://github.com/trlhung/oop-composition-over-inheritance/tree/main/src}{GitHub --- \code{src/}} (\code{src/part2\_transit/inheritance/} và \code{src/part2\_transit/composition/}).
+
+\subsubsection{Thiết kế theo hướng \texorpdfstring{\code{Inheritance}}{Inheritance} và các hạn chế}
+
+Xét thiết kế theo hướng \code{Inheritance-based}, vì bài toán hiện có 2 loại phương tiện công cộng nhưng để thuận tiện cho việc quyết toán của thành phố, ta gom nhóm cả \code{BusTrip} và \code{MrtTrip} vào dưới một gốc chung là \code{TransitTrip}, tận dụng cơ chế \code{Polymorphism} của \code{Inheritance} (Hình~\ref{fig:transit_inh}).
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig5_transit_inheritance.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig5_transit_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 5 -- Sơ đồ lớp HCMC Public Transit (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig5\_transit\_inheritance.mmd} và đặt tại \tcode{assets/fig5\_transit\_inheritance.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{HCMC Public Transit} theo hướng \code{Inheritance} với 6 \textit{concrete subclasses} ở tầng đáy.}
+  \label{fig:transit_inh}
+\end{figure}
+
+Với mỗi loại phương tiện, khoản phí mà người sử dụng phải đóng và phí trợ giá mà thành phố cần quyết toán cho doanh nghiệp phụ thuộc vào xếp loại ưu tiên của công dân đó. Do đó, mỗi cặp (loại phương tiện, nhóm công dân) phải tạo thành một \textit{concrete subclass} riêng biệt chứa cả hai nghiệp vụ trên (tổng cộng $2 \times 3 = 6$ \textit{concrete subclasses} ở tầng đáy). Từ cách thiết kế đó, số lượng lớp con ở tầng đáy bùng nổ theo tích Descartes.
+
+Vì chính sách trợ giá và cách thức phân nhóm công dân đã bị khóa cứng tại \textit{compile-time}, giả sử thành phố có bất kỳ thay đổi nào về chính sách so với hiện tại, việc cập nhật hệ thống là phức tạp và tốn kém (\textit{sửa cài đặt chi tiết của nghiệp vụ rải rác, nguy cơ cập nhật không đồng bộ\ldots{}}); đồng thời, khi công dân chuyển nhóm ưu tiên theo thời gian hoặc cùng một công dân sử dụng nhiều loại phương tiện khác nhau, thiết kế này cũng không bảo toàn được danh tính công dân gốc. Ngoài ra, trong tương lai với mỗi loại phương tiện giao thông công cộng mới được thêm vào hệ thống, số lượng \textit{subclasses} nằm ở tầng đáy sẽ tăng nhanh chóng với những phương thức nghiệp vụ trùng lặp.
+
+\subsubsection{Thiết kế thay thế theo hướng \texorpdfstring{\code{Composition}}{Composition} và so sánh}
+
+Với thiết kế \code{Composition-based}, ta chia bài toán thành 3 chủ thể chính: Doanh nghiệp, Chính quyền và Công dân được điều phối thông qua class \code{TransitTrip} (Hình~\ref{fig:transit_comp}). Khác với Kịch bản~1 (\code{Game Character}), 3 chủ thể trên có tương tác chéo với nhau dưới công thức thống nhất: \code{passengerFare = baseFare} (Doanh nghiệp cung cấp) \code{ - citySubsidy} (chính sách của Chính quyền), trong đó chữ ký \textit{interface} tổng quát cho phép truyền ngữ cảnh \code{citizen} vào cả \code{ITransitOperator} và \code{ICitySubsidyPolicy}. Như vậy, ta đã phủ hết mọi trường hợp rẽ nhánh nghiệp vụ phụ thuộc phương tiện và nhóm công dân.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig6_transit_composition.png}{%
+    \includegraphics[width=0.95\textwidth]{assets/fig6_transit_composition.png}%
+  }{%
+    \placeholderbox{Hình 6 -- Sơ đồ lớp HCMC Public Transit (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig6\_transit\_composition.mmd} và đặt tại \tcode{assets/fig6\_transit\_composition.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{HCMC Public Transit} theo hướng \code{Composition} tách 3 chủ thể \code{Citizen}, \code{ITransitOperator} và \code{ICitySubsidyPolicy}.}
+  \label{fig:transit_comp}
+\end{figure}
+
+Một cách trực quan, sơ đồ thiết kế của \code{Composition-based} có vẻ phức tạp và rối rắm hơn luồng kế thừa đơn của \code{Inheritance-based design}. Điều đó xảy ra là vì nhược điểm của \code{Composition} đòi hỏi ta phải viết thêm các \textit{interfaces} hoặc các tầng gián tiếp; đồng thời cài đặt chi tiết của mỗi class cũng trở nên phức tạp hơn vì phải quản lý thêm các đặc tính của chính nó.
+
+Tuy vậy, sự phức tạp ban đầu đó đổi lại cho hệ thống sự linh hoạt vượt trội. Một công dân bây giờ chỉ cần định danh (được xác định dưới 1 đối tượng) một lần duy nhất trong hệ thống là có thể linh hoạt sử dụng cả hai loại phương tiện với chính sách tương ứng quy định theo thời gian thực (giả định hệ thống luôn được cập nhật đồng bộ với thực tế). Hơn nữa, giả sử thành phố phát triển thêm các loại hình giao thông công cộng khác bổ sung vào hệ thống hoặc có sự thay đổi trong chính sách, quá trình cập nhật, sửa đổi hệ thống diễn ra đơn giản hơn đáng kể nhờ mã nguồn xử lý một nghiệp vụ cụ thể được gom nhóm chuyên biệt chứ không nằm rải rác trùng lặp như \code{Inheritance-based design}.
+
+\begin{notebox}
+\noindent\textbf{Mở rộng --- Đánh đổi khi thiết kế thực thể \code{Citizen}:} Thực chất đối tượng \code{citizen} có hai cách triển khai khác nhau là \code{(1)} kết hợp class \code{Citizen} và \code{enum class CitizenGroup} để phân loại, hoặc \code{(2)} dùng \code{abstract class} \code{ICitizen} làm \textit{interface} với 3 \textit{subclasses} tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
+
+Dù vẫn vận hành theo thời gian thực, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo Giả định~3), không thể có chuyện một hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách \code{(2)} thể hiện rõ ràng sự phân nhóm của công dân.
+
+Thế nhưng hệ thống vẫn được triển khai theo cách \code{(1)} là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn, và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách \code{(1)} ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của \code{(2)} sẽ tạo ra 3 \textit{subclasses} gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi \textit{over-engineering} thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
+\end{notebox}
+
+Bảng~\ref{tab:transit_comp} tổng hợp so sánh hai thiết kế cho kịch bản \code{HCMC Public Transit Fare \& Subsidy System}.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{So sánh thiết kế \code{Inheritance-based} và \code{Composition-based} cho kịch bản \code{HCMC Public Transit Fare \& Subsidy System}.}
+  \label{tab:transit_comp}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.22}
+  \begin{tabularx}{\textwidth}{P{3.4cm} Y Y}
+    \toprule
+    \rowcolor{TableHeader}
+    \textbf{Tiêu chí} & \textbf{\tcode{Inheritance-based}} & \textbf{\tcode{Composition-based}} \\
+    \midrule
+    \textbf{Số lớp và Khả năng mở rộng} &
+      \textbullet~6 \textit{concrete subclasses} ở tầng đáy ($2 \times 3$), tăng theo tích Descartes.\par\vspace{2pt}
+      \textbullet~Thêm phương tiện mới làm số lớp tầng đáy tăng nhanh kèm lặp phương thức nghiệp vụ. &
+      \textbullet~Tách theo 3 chủ thể: 2 lớp vận hành, 2 lớp chính sách, 1 lớp \tcode{Citizen} + \tcode{enum} \tcode{CitizenGroup}.\par\vspace{2pt}
+      \textbullet~Mã nguồn gom nhóm chuyên biệt, dễ bổ sung phương tiện/chính sách mới không lặp mã. \\
+    \midrule
+    \textbf{Cập nhật chính sách và Danh tính công dân} &
+      \textbullet~Chính sách trợ giá và phân nhóm bị khóa cứng tại \textit{compile-time}; đổi chính sách phải sửa rải rác, dễ mất đồng bộ.\par\vspace{2pt}
+      \textbullet~Không bảo toàn danh tính công dân gốc khi đổi nhóm ưu tiên hoặc đi nhiều phương tiện. &
+      \textbullet~Công dân định danh 1 lần duy nhất, dùng chung cho nhiều phương tiện và bảo toàn danh tính khi đổi nhóm ưu tiên.\par\vspace{2pt}
+      \textbullet~Đổi chính sách trợ giá linh hoạt tại \textit{run-time} qua \tcode{setSubsidyPolicy()}. \\
+    \midrule
+    \textbf{Trade-off} &
+      \textbullet~Bùng nổ lớp con ở tầng đáy và lặp nghiệp vụ khi mở rộng.\par\vspace{2pt}
+      \textbullet~Khó cập nhật chính sách đồng bộ, mất danh tính công dân gốc. &
+      \textbullet~Kiến trúc phức tạp hơn kế thừa đơn, phải viết thêm \textit{interfaces} và tầng gián tiếp.\par\vspace{2pt}
+      \textbullet~Nguy cơ ghép lệch cặp Doanh nghiệp -- Chính sách nếu không kiểm soát lúc lắp ráp.\par\vspace{2pt}
+      \textbullet~Chữ ký \textit{interface} tổng quát làm một số lớp (như \tcode{MrtOperator}) nhận tham số ngữ cảnh \tcode{citizen} không dùng tới. \\
+    \bottomrule
+  \end{tabularx}}
+\end{table}
+
+Dù có độ phức tạp khởi tạo ban đầu cao, hướng thiết kế \code{Composition} với 3 chủ thể chính vẫn đáng thực hiện hơn \code{Inheritance} vì hạ tầng giao thông có thể mở rộng thêm loại hình mới trong tương lai cũng như chính sách trợ giá có thể thay đổi tùy theo giai đoạn ngân sách. Chỉ khi bài toán thu hẹp lại thành hệ thống tính vé cố định cho 1--2 tuyến khép kín với biểu giá hiếm khi thay đổi thì cây kế thừa nông 6 lớp ngược lại sẽ gọn gàng và tránh được rủi ro ghép lệch cặp chính sách.
+
+Ngoài ra, cách xây dựng hệ thống như trên cũng là một ví dụ đắt giá cho việc dự trù những giải pháp mở rộng trong tương lai khi thiết kế. Dự trù tốt, đủ và đúng đắn sẽ giúp ta lựa chọn đúng định hướng thiết kế, chấp nhận những nhược điểm phải đánh đổi để đạt được hiệu quả triển khai và vận hành tốt hơn về lâu dài.
+
+\subsubsection{Triển khai mã nguồn C++ và kết quả thực thi thực tế}
+
+Toàn bộ mã nguồn C++ cài đặt cho Kịch bản~3 được tổ chức trong hai thư mục \code{src/part2\_transit/inheritance/} và \code{src/part2\_transit/composition/}, trong đó mọi tệp đều có chú thích Họ tên + MSSV ở đầu tệp; phần cài đặt chi tiết (\code{.cpp}) và chương trình điều phối (\code{main.cpp}) được lưu trữ đầy đủ trong kho mã nguồn nộp kèm. Dưới đây là khai báo cấu trúc lớp cốt lõi của hai thiết kế (Đoạn mã~\ref{lst:p2_inh_hpp}, Đoạn mã~\ref{lst:p2_comp_hpp} và Đoạn mã~\ref{lst:p2_trip_hpp}).
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+// Ho ten: Tran Le Hung
+// MSSV: 25120332
+// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Inheritance-based Design)
+
+#pragma once
+
+class TransitTrip {
+    public:
+        virtual double calculatePassengerFare() = 0;
+        virtual double calculateCitySubsidy() = 0;
+
+        virtual ~TransitTrip() = default;
+};
+
+class BusTrip : public TransitTrip {
+    public:
+        double calculatePassengerFare() override;
+};
+
+class MrtTrip : public TransitTrip {
+    protected:
+        int fromStation;
+        int toStation;
+
+        double baseRouteFare;
+    public:
+        MrtTrip(int from, int to, double baseRouteFare);
+
+        double estimateRouteFare();
+};
+
+class BusPriorityTrip : public BusTrip {
+    public:
+        double calculateCitySubsidy() override;
+};
+
+class BusStudentTrip : public BusTrip {
+    public:
+        double calculateCitySubsidy() override;
+};
+
+class BusAdultTrip : public BusTrip {
+    public:
+        double calculateCitySubsidy() override;
+};
+
+class MrtPriorityTrip : public MrtTrip {
+    public:
+        using MrtTrip::MrtTrip;
+
+        double calculatePassengerFare() override;
+        double calculateCitySubsidy() override;
+};
+
+class MrtStudentTrip : public MrtTrip {
+    public:
+        using MrtTrip::MrtTrip;
+        
+        double calculatePassengerFare() override;
+        double calculateCitySubsidy() override;
+};
+
+class MrtAdultTrip : public MrtTrip {
+    public:
+        using MrtTrip::MrtTrip;
+        
+        double calculatePassengerFare() override;
+        double calculateCitySubsidy() override;
+};
+\end{lstlisting}
+\caption{Khai báo phân cấp lớp thiết kế \code{Inheritance-based} trong \code{src/part2\_transit/inheritance/inheritance\_design.hpp}.}
+\label{lst:p2_inh_hpp}
+\end{codefloat}
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+// Ho ten: Tran Le Hung
+// MSSV: 25120332
+// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Composition-based Design)
+
+#pragma once
+#include <string>
+
+using namespace std;
+
+// ===================
+// CITIZEN
+// ===================
+enum class CitizenGroup {
+    Priority,
+    Student,
+    Adult,
+};
+
+class Citizen {
+    protected:
+        string id;
+        string name;
+        CitizenGroup group;
+    public:
+        Citizen(string id, string name, CitizenGroup group);
+
+        CitizenGroup getGroup() const;
+        void setGroup(CitizenGroup group);
+
+        string getName() const;
+};
+
+// ==================
+// OPERATOR
+// ==================
+class ITransitOperator {
+    public:
+        virtual string getModeName() = 0;
+        virtual double getBaseFare(const Citizen& citizen) = 0;
+
+        virtual ~ITransitOperator() = default;
+};
+
+class BusOperator : public ITransitOperator {
+    public:
+        string getModeName() override;
+        double getBaseFare(const Citizen& citizen) override;
+};
+
+class MrtOperator : public ITransitOperator {
+    protected:
+        int fromStation, toStation;
+        double baseRouteFare;
+    private:
+        double estimateRouteFare();
+    public:
+        MrtOperator(int from, int to, double baseFare);
+        string getModeName() override;
+        double getBaseFare(const Citizen& citizen) override;
+};
+
+// =============
+// SUBSIDY
+// =============
+class ICitySubsidyPolicy {
+    public:
+        virtual string getPolicyName() = 0;
+        virtual double calculateSubsidy(const Citizen& citizen, double baseFare) = 0;
+
+        virtual ~ICitySubsidyPolicy() = default;
+};
+
+class BusFullSubsidyPolicy : public ICitySubsidyPolicy {
+    public:
+        string getPolicyName() override;
+        double calculateSubsidy(const Citizen& citizen, double baseFare) override;
+};
+
+class MrtPercentSubsidyPolicy : public ICitySubsidyPolicy {
+    public:
+        string getPolicyName() override;
+        double calculateSubsidy(const Citizen& citizen, double baseFare) override;
+};
+
+struct FareResult {
+    double passengerFare;
+    double citySubsidy;
+};
+\end{lstlisting}
+\caption{Khai báo các thành phần độc lập (\code{Citizen}, \code{ITransitOperator}, \code{ICitySubsidyPolicy}) trong \code{src/part2\_transit/composition/components.hpp}.}
+\label{lst:p2_comp_hpp}
+\end{codefloat}
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+// Ho ten: Tran Le Hung
+// MSSV: 25120332
+// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Composition-based Design)
+#pragma once
+
+#include "components.hpp"
+#include <memory>
+
+using namespace std;
+
+class TransitTrip {
+    protected:
+        shared_ptr<Citizen> citizen;
+        shared_ptr<ITransitOperator> transitOperator;
+        shared_ptr<ICitySubsidyPolicy> subsidyPolicy;
+    public:
+        TransitTrip(
+            shared_ptr<Citizen> citizen,
+            shared_ptr<ITransitOperator> transit,
+            shared_ptr<ICitySubsidyPolicy> policy
+        ) :
+        citizen(citizen), transitOperator(transit), subsidyPolicy(policy) {}
+
+        void setSubsidyPolicy(shared_ptr<ICitySubsidyPolicy> policy) {
+            subsidyPolicy = policy;
+        }
+
+        FareResult calculateFare() {
+            if (!citizen || !transitOperator || !subsidyPolicy) return {0, 0};
+
+            FareResult res;
+
+            double baseFare = transitOperator->getBaseFare(*citizen);
+
+            res.citySubsidy = subsidyPolicy->calculateSubsidy(*citizen, baseFare);
+            res.passengerFare = baseFare - res.citySubsidy;
+
+            return res;
+        }
+};
+\end{lstlisting}
+\caption{Lớp điều phối \code{TransitTrip} ủy quyền xử lý sang \code{ITransitOperator} và \code{ICitySubsidyPolicy} trong \code{src/part2\_transit/composition/TransitTrip.hpp}.}
+\label{lst:p2_trip_hpp}
+\end{codefloat}
+
+Sau khi biên dịch và thực thi thực tế cả hai chương trình với trình biên dịch \code{g++} (\code{-std=c++17 -Wall -Wextra}), kết quả đầu ra trên console được ghi nhận tại Hình~\ref{fig:console_p2_inh} và Hình~\ref{fig:console_p2_comp}.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/console_p2_inheritance.png}{%
+    \includegraphics[width=0.92\textwidth]{assets/console_p2_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 7 -- Console output thiết kế Inheritance}{Thiếu ảnh \tcode{assets/console\_p2\_inheritance.png}}%
+  }
+  \caption{Kết quả thực thi thực tế của chương trình minh họa thiết kế \code{Inheritance-based} (\code{inheritance\_demo.exe}).}
+  \label{fig:console_p2_inh}
+\end{figure}
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/console_p2_composition.png}{%
+    \includegraphics[width=0.92\textwidth]{assets/console_p2_composition.png}%
+  }{%
+    \placeholderbox{Hình 8 -- Console output thiết kế Composition}{Thiếu ảnh \tcode{assets/console\_p2\_composition.png}}%
+  }
+  \caption{Kết quả thực thi thực tế của chương trình minh họa thiết kế \code{Composition-based} (\code{composition\_demo.exe}).}
+  \label{fig:console_p2_comp}
+\end{figure}
+
+Kết quả thực thi cho thấy cả hai thiết kế đều cho cùng tổng quyết toán cơ sở (\code{TOTAL SETTLEMENT}: hành khách trả \code{25000} VND, thành phố trợ giá \code{35000} VND trên 6 lượt đi chuẩn), đồng thời bản \code{Composition} minh họa thêm được việc cập nhật hạng công dân của \code{Tran Thi B} từ \code{Student} (\code{10000} / \code{10000} VND) sang \code{Adult} (\code{20000} / \code{0} VND) ngay trên cùng đối tượng \code{Citizen} và hoán đổi chính sách trợ giá xe buýt tại \textit{run-time} từ \code{[BUS] Full subsidy} (\code{0} / \code{7000} VND) sang \code{[MRT] Percent subsidy} (\code{7000} / \code{0} VND).
+
+\medskip
+\noindent Nhìn xuyên suốt cả 3 kịch bản trải trên 3 lĩnh vực khác nhau --- từ hành vi độc lập đổi liên tục (\code{Game Character}), bọc tính năng và tách hạ tầng kiểm thử (\code{File Storage}), đến 3 chủ thể tương tác chéo có kiểm chứng C++ (\code{HCMC Public Transit}) --- quyết định chọn \code{Composition} hay \code{Inheritance} phụ thuộc trực tiếp vào chiều biến thiên và mức độ thay đổi của nghiệp vụ.
 
 % ==============================================================================
 % PART 3 - DESIGN PROBLEMS AND REFACTORING (PLACEHOLDER)

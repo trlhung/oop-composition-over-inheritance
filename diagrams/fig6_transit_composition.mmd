@@ -1,0 +1,84 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class CitizenGroup {
+        <<enumeration>>
+        Priority
+        Student
+        Adult
+    }
+
+    class Citizen {
+        #id : string
+        #name : string
+        #group : CitizenGroup
+        +Citizen(id, name, group)
+        +getGroup() CitizenGroup
+        +setGroup(group : CitizenGroup)
+        +getName() string
+    }
+
+    Citizen --> CitizenGroup
+
+    class FareResult {
+        <<struct>>
+        +passengerFare : double
+        +citySubsidy : double
+    }
+
+    class ITransitOperator {
+        <<interface>>
+        +getModeName()* string
+        +getBaseFare(citizen : Citizen)* double
+    }
+
+    class BusOperator {
+        +getModeName() string
+        +getBaseFare(citizen : Citizen) double
+    }
+    class MrtOperator {
+        #fromStation : int
+        #toStation : int
+        #baseRouteFare : double
+        -estimateRouteFare() double
+        +MrtOperator(from, to, baseFare)
+        +getModeName() string
+        +getBaseFare(citizen : Citizen) double
+    }
+
+    ITransitOperator <|.. BusOperator
+    ITransitOperator <|.. MrtOperator
+
+    class ICitySubsidyPolicy {
+        <<interface>>
+        +getPolicyName()* string
+        +calculateSubsidy(citizen : Citizen, baseFare : double)* double
+    }
+
+    class BusFullSubsidyPolicy {
+        +getPolicyName() string
+        +calculateSubsidy(citizen : Citizen, baseFare : double) double
+    }
+    class MrtPercentSubsidyPolicy {
+        +getPolicyName() string
+        +calculateSubsidy(citizen : Citizen, baseFare : double) double
+    }
+
+    ICitySubsidyPolicy <|.. BusFullSubsidyPolicy
+    ICitySubsidyPolicy <|.. MrtPercentSubsidyPolicy
+
+    class TransitTrip {
+        #citizen : shared_ptr~Citizen~
+        #transitOperator : shared_ptr~ITransitOperator~
+        #subsidyPolicy : shared_ptr~ICitySubsidyPolicy~
+        +TransitTrip(citizen, transit, policy)
+        +setSubsidyPolicy(policy : shared_ptr~ICitySubsidyPolicy~)
+        +calculateFare() FareResult
+    }
+
+    TransitTrip o-- Citizen
+    TransitTrip o-- ITransitOperator : delegates
+    TransitTrip o-- ICitySubsidyPolicy : delegates
+    TransitTrip ..> FareResult : returns

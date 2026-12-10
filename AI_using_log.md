@@ -102,6 +102,24 @@
   - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
   - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
 
+### Phiên #06 — `2026-12-09 – 2026-12-10`
+- **Phạm vi / Mục đề bài:** Part 2 – Practical Examples (`Game Character`, `File Storage`, `HCMC Public Transit Fare & Subsidy System`)
+- **Phần sinh viên tự thực hiện:**
+  - Chốt 3 lĩnh vực tách biệt cho Part 2 (`Game Character`, `File Storage`, và kịch bản tự xây dựng `HCMC Public Transit Fare & Subsidy System`).
+  - Tự nghiên cứu cơ chế pháp lý và chính sách trợ giá thực tế tại TP.HCM, xác định giả định phạm vi, tự viết toàn bộ nội dung phân tích cùng 6 sơ đồ lớp Mermaid cho cả 3 kịch bản trên trang Notion `PART 2`.
+  - Tự thiết kế và viết mã nguồn C++ hoàn chỉnh trong `src/part2_transit/inheritance/` và `src/part2_transit/composition/`, tự biên dịch với `g++` và chạy thực tế để lấy 2 ảnh console output.
+  - Trực tiếp rà soát và duyệt bản chuẩn hóa tại `notes/2_practical_examples.md` trước khi cho phép tích hợp vào báo cáo.
+- **Phần AI hỗ trợ:**
+  - Phản biện kỹ thuật lựa chọn 3 kịch bản và phần *Bối cảnh* trên Notion; thực hiện chỉnh sửa nhỏ (lỗi chính tả, đánh số `(i)`–`(iii)`, làm rõ miễn phí xe buýt) trực tiếp trên trang Notion theo yêu cầu cụ thể.
+  - Chuyển đổi và chuẩn hóa định dạng từ Notion sang `notes/2_practical_examples.md` (không tự viết thêm nội dung phân tích mới), trích xuất 6 tệp nguồn Mermaid vào `diagrams/`, tích hợp vào `report/report_draft_v1.md` và `report/latex/main.tex` kèm sao chép 2 ảnh console output sang `report/latex/assets/`.
+  - Cập nhật `AI_using_log.md` theo yêu cầu.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `notes/2_practical_examples.md`, `diagrams/fig1_game_inheritance.mmd` – `fig6_transit_composition.mmd`, `report/report_draft_v1.md`, `report/latex/main.tex`, `report/latex/assets/console_p2_inheritance.png`, `report/latex/assets/console_p2_composition.png`, `AI_using_log.md`
+- **Nguồn AI gợi ý trong phiên:** Không có nguồn mới *(tái sử dụng nguồn `[3]`, `[4]` sinh viên đã tự mở đọc & xác nhận từ Part 1)*.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
+
 ---
 
 ## Nháp tổng hợp AI Use Statement (dùng khi hoàn thành báo cáo)
