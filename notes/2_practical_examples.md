@@ -538,12 +538,6 @@ Một cách trực quan, sơ đồ thiết kế của `Composition-based` có v�
 
 Tuy vậy, sự phức tạp ban đầu đó đổi lại cho hệ thống sự linh hoạt vượt trội. Một công dân bây giờ chỉ cần định danh (được xác định dưới 1 đối tượng) một lần duy nhất trong hệ thống là có thể linh hoạt sử dụng cả hai loại phương tiện với chính sách tương ứng quy định theo thời gian thực (giả định hệ thống luôn được cập nhật đồng bộ với thực tế). Hơn nữa, giả sử thành phố phát triển thêm các loại hình giao thông công cộng khác bổ sung vào hệ thống hoặc có sự thay đổi trong chính sách, quá trình cập nhật, sửa đổi hệ thống diễn ra đơn giản hơn đáng kể nhờ mã nguồn xử lý một nghiệp vụ cụ thể được gom nhóm chuyên biệt chứ không nằm rải rác trùng lặp như `Inheritance-based design`.
 
-> **Mở rộng — Đánh đổi khi thiết kế thực thể `Citizen`:** Thực chất đối tượng `citizen` có hai cách triển khai khác nhau là `(1)` kết hợp class `Citizen` và `enum class CitizenGroup` để phân loại, hoặc `(2)` dùng `abstract class` `ICitizen` làm *interface* với 3 *subclasses* tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
->
-> Dù vẫn vận hành theo thời gian thực, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo Giả định 3), không thể có chuyện một hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách `(2)` thể hiện rõ ràng sự phân nhóm của công dân.
->
-> Thế nhưng hệ thống vẫn được triển khai theo cách `(1)` là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn, và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách `(1)` ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của `(2)` sẽ tạo ra 3 *subclasses* gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi *over-engineering* thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
-
 Bảng 5 tổng hợp so sánh hai thiết kế cho kịch bản `HCMC Public Transit Fare & Subsidy System`.
 
 **Bảng 5.** So sánh thiết kế `Inheritance-based` và `Composition-based` cho kịch bản `HCMC Public Transit Fare & Subsidy System`.

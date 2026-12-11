@@ -97,7 +97,7 @@
 \lstdefinestyle{cppstyle}{
   language=C++,
   backgroundcolor=\color{CodeBg},
-  basicstyle=\ttfamily\footnotesize,
+  basicstyle=\ttfamily\scriptsize,
   keywordstyle=\bfseries\color{CodeKeyword},
   commentstyle=\itshape\color{CodeComment},
   stringstyle=\color{CodeString},
@@ -594,7 +594,7 @@ Thiết kế theo hướng \code{Inheritance-based}, ta thu được cây kế t
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig1_game_inheritance.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig1_game_inheritance.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig1_game_inheritance.png}%
   }{%
     \placeholderbox{Hình 1 -- Sơ đồ lớp Game Character (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig1\_game\_inheritance.mmd} và đặt tại \tcode{assets/fig1\_game\_inheritance.png}}%
   }
@@ -615,7 +615,7 @@ Một hướng thiết kế thay thế là ta thiết lập một lớp \code{Ch
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig2_game_composition.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig2_game_composition.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig2_game_composition.png}%
   }{%
     \placeholderbox{Hình 2 -- Sơ đồ lớp Game Character (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig2\_game\_composition.mmd} và đặt tại \tcode{assets/fig2\_game\_composition.png}}%
   }
@@ -675,7 +675,7 @@ Vì 3 nghiệp vụ mới là nén (\code{Compressed}), mã hóa (\code{Encrypte
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig3_storage_inheritance.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig3_storage_inheritance.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig3_storage_inheritance.png}%
   }{%
     \placeholderbox{Hình 3 -- Sơ đồ lớp File Storage (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig3\_storage\_inheritance.mmd} và đặt tại \tcode{assets/fig3\_storage\_inheritance.png}}%
   }
@@ -694,7 +694,7 @@ Hình~\ref{fig:storage_comp} trình bày sơ đồ kiến trúc thay thế cho k
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig4_storage_composition.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig4_storage_composition.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig4_storage_composition.png}%
   }{%
     \placeholderbox{Hình 4 -- Sơ đồ lớp File Storage (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig4\_storage\_composition.mmd} và đặt tại \tcode{assets/fig4\_storage\_composition.png}}%
   }
@@ -774,7 +774,7 @@ Xét thiết kế theo hướng \code{Inheritance-based}, vì bài toán hiện 
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig5_transit_inheritance.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig5_transit_inheritance.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig5_transit_inheritance.png}%
   }{%
     \placeholderbox{Hình 5 -- Sơ đồ lớp HCMC Public Transit (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig5\_transit\_inheritance.mmd} và đặt tại \tcode{assets/fig5\_transit\_inheritance.png}}%
   }
@@ -793,7 +793,7 @@ Với thiết kế \code{Composition-based}, ta chia bài toán thành 3 chủ t
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/fig6_transit_composition.png}{%
-    \includegraphics[width=0.95\textwidth]{assets/fig6_transit_composition.png}%
+    \includegraphics[width=0.95\textwidth, height=0.28\textheight, keepaspectratio]{assets/fig6_transit_composition.png}%
   }{%
     \placeholderbox{Hình 6 -- Sơ đồ lớp HCMC Public Transit (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig6\_transit\_composition.mmd} và đặt tại \tcode{assets/fig6\_transit\_composition.png}}%
   }
@@ -804,14 +804,6 @@ Với thiết kế \code{Composition-based}, ta chia bài toán thành 3 chủ t
 Một cách trực quan, sơ đồ thiết kế của \code{Composition-based} có vẻ phức tạp và rối rắm hơn luồng kế thừa đơn của \code{Inheritance-based design}. Điều đó xảy ra là vì nhược điểm của \code{Composition} đòi hỏi ta phải viết thêm các \textit{interfaces} hoặc các tầng gián tiếp; đồng thời cài đặt chi tiết của mỗi class cũng trở nên phức tạp hơn vì phải quản lý thêm các đặc tính của chính nó.
 
 Tuy vậy, sự phức tạp ban đầu đó đổi lại cho hệ thống sự linh hoạt vượt trội. Một công dân bây giờ chỉ cần định danh (được xác định dưới 1 đối tượng) một lần duy nhất trong hệ thống là có thể linh hoạt sử dụng cả hai loại phương tiện với chính sách tương ứng quy định theo thời gian thực (giả định hệ thống luôn được cập nhật đồng bộ với thực tế). Hơn nữa, giả sử thành phố phát triển thêm các loại hình giao thông công cộng khác bổ sung vào hệ thống hoặc có sự thay đổi trong chính sách, quá trình cập nhật, sửa đổi hệ thống diễn ra đơn giản hơn đáng kể nhờ mã nguồn xử lý một nghiệp vụ cụ thể được gom nhóm chuyên biệt chứ không nằm rải rác trùng lặp như \code{Inheritance-based design}.
-
-\begin{notebox}
-\noindent\textbf{Mở rộng --- Đánh đổi khi thiết kế thực thể \code{Citizen}:} Thực chất đối tượng \code{citizen} có hai cách triển khai khác nhau là \code{(1)} kết hợp class \code{Citizen} và \code{enum class CitizenGroup} để phân loại, hoặc \code{(2)} dùng \code{abstract class} \code{ICitizen} làm \textit{interface} với 3 \textit{subclasses} tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
-
-Dù vẫn vận hành theo thời gian thực, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo Giả định~3), không thể có chuyện một hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách \code{(2)} thể hiện rõ ràng sự phân nhóm của công dân.
-
-Thế nhưng hệ thống vẫn được triển khai theo cách \code{(1)} là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn, và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách \code{(1)} ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của \code{(2)} sẽ tạo ra 3 \textit{subclasses} gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi \textit{over-engineering} thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
-\end{notebox}
 
 Bảng~\ref{tab:transit_comp} tổng hợp so sánh hai thiết kế cho kịch bản \code{HCMC Public Transit Fare \& Subsidy System}.
 
@@ -857,215 +849,84 @@ Toàn bộ mã nguồn C++ cài đặt cho Kịch bản~3 được tổ chức t
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
-// Ho ten: Tran Le Hung
-// MSSV: 25120332
-// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Inheritance-based Design)
-
-#pragma once
-
 class TransitTrip {
     public:
         virtual double calculatePassengerFare() = 0;
         virtual double calculateCitySubsidy() = 0;
-
         virtual ~TransitTrip() = default;
 };
-
 class BusTrip : public TransitTrip {
-    public:
-        double calculatePassengerFare() override;
+    public: double calculatePassengerFare() override;
 };
-
 class MrtTrip : public TransitTrip {
-    protected:
-        int fromStation;
-        int toStation;
-
-        double baseRouteFare;
-    public:
-        MrtTrip(int from, int to, double baseRouteFare);
-
-        double estimateRouteFare();
+    protected: int fromStation, toStation; double baseRouteFare;
+    public: MrtTrip(int from, int to, double baseRouteFare);
+            double estimateRouteFare();
 };
-
 class BusPriorityTrip : public BusTrip {
-    public:
-        double calculateCitySubsidy() override;
+    public: double calculateCitySubsidy() override;
 };
-
-class BusStudentTrip : public BusTrip {
-    public:
-        double calculateCitySubsidy() override;
-};
-
-class BusAdultTrip : public BusTrip {
-    public:
-        double calculateCitySubsidy() override;
-};
-
 class MrtPriorityTrip : public MrtTrip {
-    public:
-        using MrtTrip::MrtTrip;
-
-        double calculatePassengerFare() override;
-        double calculateCitySubsidy() override;
+    public: using MrtTrip::MrtTrip;
+            double calculatePassengerFare() override;
+            double calculateCitySubsidy() override;
 };
-
-class MrtStudentTrip : public MrtTrip {
-    public:
-        using MrtTrip::MrtTrip;
-        
-        double calculatePassengerFare() override;
-        double calculateCitySubsidy() override;
-};
-
-class MrtAdultTrip : public MrtTrip {
-    public:
-        using MrtTrip::MrtTrip;
-        
-        double calculatePassengerFare() override;
-        double calculateCitySubsidy() override;
-};
+// ... Tuong tu cho BusStudentTrip, BusAdultTrip, MrtStudentTrip, MrtAdultTrip
+// (xem day du tai src/part2_transit/inheritance/inheritance_design.hpp)
 \end{lstlisting}
-\caption{Khai báo phân cấp lớp thiết kế \code{Inheritance-based} trong \code{src/part2\_transit/inheritance/inheritance\_design.hpp}.}
+\caption{Trích đoạn phân cấp lớp thiết kế \code{Inheritance-based} trong \code{src/part2\_transit/inheritance/inheritance\_design.hpp}.}
 \label{lst:p2_inh_hpp}
 \end{codefloat}
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
-// Ho ten: Tran Le Hung
-// MSSV: 25120332
-// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Composition-based Design)
-
-#pragma once
-#include <string>
-
-using namespace std;
-
-// ===================
-// CITIZEN
-// ===================
-enum class CitizenGroup {
-    Priority,
-    Student,
-    Adult,
-};
+enum class CitizenGroup { Priority, Student, Adult };
 
 class Citizen {
-    protected:
-        string id;
-        string name;
-        CitizenGroup group;
-    public:
-        Citizen(string id, string name, CitizenGroup group);
-
-        CitizenGroup getGroup() const;
-        void setGroup(CitizenGroup group);
-
-        string getName() const;
+    protected: string id, name; CitizenGroup group;
+    public: Citizen(string id, string name, CitizenGroup group);
+            CitizenGroup getGroup() const;
+            void setGroup(CitizenGroup group);
+            string getName() const;
 };
-
-// ==================
-// OPERATOR
-// ==================
 class ITransitOperator {
-    public:
-        virtual string getModeName() = 0;
-        virtual double getBaseFare(const Citizen& citizen) = 0;
-
-        virtual ~ITransitOperator() = default;
+    public: virtual string getModeName() = 0;
+            virtual double getBaseFare(const Citizen& citizen) = 0;
+            virtual ~ITransitOperator() = default;
 };
-
-class BusOperator : public ITransitOperator {
-    public:
-        string getModeName() override;
-        double getBaseFare(const Citizen& citizen) override;
-};
-
-class MrtOperator : public ITransitOperator {
-    protected:
-        int fromStation, toStation;
-        double baseRouteFare;
-    private:
-        double estimateRouteFare();
-    public:
-        MrtOperator(int from, int to, double baseFare);
-        string getModeName() override;
-        double getBaseFare(const Citizen& citizen) override;
-};
-
-// =============
-// SUBSIDY
-// =============
 class ICitySubsidyPolicy {
-    public:
-        virtual string getPolicyName() = 0;
-        virtual double calculateSubsidy(const Citizen& citizen, double baseFare) = 0;
-
-        virtual ~ICitySubsidyPolicy() = default;
+    public: virtual string getPolicyName() = 0;
+            virtual double calculateSubsidy(const Citizen& citizen, double baseFare) = 0;
+            virtual ~ICitySubsidyPolicy() = default;
 };
-
-class BusFullSubsidyPolicy : public ICitySubsidyPolicy {
-    public:
-        string getPolicyName() override;
-        double calculateSubsidy(const Citizen& citizen, double baseFare) override;
-};
-
-class MrtPercentSubsidyPolicy : public ICitySubsidyPolicy {
-    public:
-        string getPolicyName() override;
-        double calculateSubsidy(const Citizen& citizen, double baseFare) override;
-};
-
-struct FareResult {
-    double passengerFare;
-    double citySubsidy;
-};
+struct FareResult { double passengerFare; double citySubsidy; };
+// ... Cac lop cai dat BusOperator, MrtOperator, BusFullSubsidyPolicy,
+// MrtPercentSubsidyPolicy xem day du tai src/part2_transit/composition/components.hpp
 \end{lstlisting}
-\caption{Khai báo các thành phần độc lập (\code{Citizen}, \code{ITransitOperator}, \code{ICitySubsidyPolicy}) trong \code{src/part2\_transit/composition/components.hpp}.}
+\caption{Trích đoạn khai báo các thành phần độc lập (\code{Citizen}, \code{ITransitOperator}, \code{ICitySubsidyPolicy}) trong \code{src/part2\_transit/composition/components.hpp}.}
 \label{lst:p2_comp_hpp}
 \end{codefloat}
 
 \begin{codefloat}[!htbp]
 \begin{lstlisting}
-// Ho ten: Tran Le Hung
-// MSSV: 25120332
-// Part 2 - Scenario 3: HCMC Public Transit Fare & Subsidy System (Composition-based Design)
-#pragma once
-
-#include "components.hpp"
-#include <memory>
-
-using namespace std;
-
 class TransitTrip {
     protected:
         shared_ptr<Citizen> citizen;
         shared_ptr<ITransitOperator> transitOperator;
         shared_ptr<ICitySubsidyPolicy> subsidyPolicy;
     public:
-        TransitTrip(
-            shared_ptr<Citizen> citizen,
-            shared_ptr<ITransitOperator> transit,
-            shared_ptr<ICitySubsidyPolicy> policy
-        ) :
-        citizen(citizen), transitOperator(transit), subsidyPolicy(policy) {}
-
+        TransitTrip(shared_ptr<Citizen> citizen,
+                    shared_ptr<ITransitOperator> transit,
+                    shared_ptr<ICitySubsidyPolicy> policy)
+            : citizen(citizen), transitOperator(transit), subsidyPolicy(policy) {}
         void setSubsidyPolicy(shared_ptr<ICitySubsidyPolicy> policy) {
             subsidyPolicy = policy;
         }
-
         FareResult calculateFare() {
             if (!citizen || !transitOperator || !subsidyPolicy) return {0, 0};
-
-            FareResult res;
-
             double baseFare = transitOperator->getBaseFare(*citizen);
-
-            res.citySubsidy = subsidyPolicy->calculateSubsidy(*citizen, baseFare);
-            res.passengerFare = baseFare - res.citySubsidy;
-
-            return res;
+            double subsidy = subsidyPolicy->calculateSubsidy(*citizen, baseFare);
+            return {baseFare - subsidy, subsidy};
         }
 };
 \end{lstlisting}
@@ -1078,7 +939,7 @@ Sau khi biên dịch và thực thi thực tế cả hai chương trình với t
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/console_p2_inheritance.png}{%
-    \includegraphics[width=0.92\textwidth]{assets/console_p2_inheritance.png}%
+    \includegraphics[width=0.90\textwidth, height=0.25\textheight, keepaspectratio]{assets/console_p2_inheritance.png}%
   }{%
     \placeholderbox{Hình 7 -- Console output thiết kế Inheritance}{Thiếu ảnh \tcode{assets/console\_p2\_inheritance.png}}%
   }
@@ -1089,7 +950,7 @@ Sau khi biên dịch và thực thi thực tế cả hai chương trình với t
 \begin{figure}[!htbp]
   \centering
   \IfFileExists{assets/console_p2_composition.png}{%
-    \includegraphics[width=0.92\textwidth]{assets/console_p2_composition.png}%
+    \includegraphics[width=0.90\textwidth, height=0.25\textheight, keepaspectratio]{assets/console_p2_composition.png}%
   }{%
     \placeholderbox{Hình 8 -- Console output thiết kế Composition}{Thiếu ảnh \tcode{assets/console\_p2\_composition.png}}%
   }
@@ -1103,22 +964,319 @@ Kết quả thực thi cho thấy cả hai thiết kế đều cho cùng tổng 
 \noindent Nhìn xuyên suốt cả 3 kịch bản trải trên 3 lĩnh vực khác nhau --- từ hành vi độc lập đổi liên tục (\code{Game Character}), bọc tính năng và tách hạ tầng kiểm thử (\code{File Storage}), đến 3 chủ thể tương tác chéo có kiểm chứng C++ (\code{HCMC Public Transit}) --- quyết định chọn \code{Composition} hay \code{Inheritance} phụ thuộc trực tiếp vào chiều biến thiên và mức độ thay đổi của nghiệp vụ.
 
 % ==============================================================================
-% PART 3 - DESIGN PROBLEMS AND REFACTORING (PLACEHOLDER)
+% PART 3 - DESIGN PROBLEMS AND REFACTORING
 % ==============================================================================
 \partsection{Design Problems and Refactoring}{sec:part3}
-\placeholderbox{Part 3 -- Design Problems and Refactoring (Đang triển khai)}{Thảo luận $\geq 3$ vấn đề của Inheritance; refactor $\geq 1$ thiết kế kèm bằng chứng lỗi, mã nguồn C++, sơ đồ lớp và nêu $\geq 1$ điểm phức tạp/dài dòng hơn sau khi dùng Composition.}
+
+% ------------------------------------------------------------------------------
+\subsection{Các vấn đề thiết kế thường gặp của \texorpdfstring{\code{Inheritance}}{Inheritance}}
+\label{sec:part3_problems}
+
+\subsubsection{Vi phạm nguyên lý thay thế Liskov (\texorpdfstring{\code{LSP}}{LSP} Violations)}
+
+\code{Liskov Substitution Principle (LSP)} là một trong những nguyên lý nền tảng để xây dựng thiết kế hướng đối tượng bền vững, do Barbara Liskov đề xuất (hình thức hóa cùng Jeannette Wing năm 1994)~\cite{liskov} và được Robert C. Martin tổng hợp, phổ biến trong bộ nguyên lý SOLID~\cite{martin}. Theo \code{LSP}, ta luôn có thể thay thế đối tượng của \textit{parent class} (\textit{base type}) bằng đối tượng của một trong các \textit{subclasses} (\textit{subtypes}) của nó mà không làm sai lệch tính đúng đắn của chương trình. Chẳng hạn, một đoạn mã được thiết kế để điều khiển mọi loại xe cơ giới tự lái sẽ vi phạm \code{LSP} nếu khi thay đối tượng \code{Vehicle} bằng đối tượng \code{Truck} kế thừa từ nó, chương trình không còn vận hành đúng hoặc phát sinh hành vi sai lệch.
+
+Một hệ thống phân cấp kế thừa chỉ đảm bảo \code{LSP} khi \textit{subclass} tuân thủ đồng thời hai ràng buộc hợp đồng hành vi đối với \textit{parent class}:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\tcode{Preconditions}:} là những điều kiện cần phải đúng trước khi các phương thức nghiệp vụ được thực thi. Theo \code{LSP}, \textit{subclass} không được đòi hỏi nhiều hơn những gì \textit{parent class} đã quy định --- tức không được đặt điều kiện đầu vào chặt hơn phạm vi mà lớp cha chấp nhận.
+  \item \textbf{\tcode{Postconditions}:} là những kết quả và trạng thái đầu ra mà đối tượng cam kết đảm bảo sau khi hoàn tất phương thức. Tuân thủ \code{LSP} đòi hỏi \textit{subclass} không được trả về hoặc đảm bảo ít hơn những gì \textit{parent class} đã hứa với \textit{client} (phải đáp ứng đủ hoặc chặt hơn cam kết đầu ra).
+\end{itemize}
+
+Quay lại ví dụ \code{Square : public Rectangle} đã đặt vấn đề ở Mục~\ref{sec:inheritance}~\cite{meyers,martin}: trong toán học, một hình vuông chắc chắn là hình chữ nhật, nhưng với đối tượng có trạng thái thay đổi được (\code{mutable}), phương thức \code{Rectangle::setWidth(w)} cam kết \code{Postcondition} là chỉ cập nhật chiều rộng và giữ nguyên chiều cao. Khi \code{Square} ghi đè \code{setWidth(w)} để thay đổi đồng thời cả chiều cao nhằm duy trì bất biến 4 cạnh bằng nhau, lớp con này đã phá vỡ \code{Postcondition} mà lớp cha hứa với \textit{client} (ví dụ, \textit{client} gọi \code{setWidth(5)} rồi \code{setHeight(4)} với kỳ vọng diện tích bằng \code{20}, nhưng đối với \code{Square} kết quả lại bằng \code{16}). Đây là bẫy nhầm lẫn phổ biến giữa quan hệ \code{IS-A} theo trực giác toán học và quan hệ \code{IS-A} theo hành vi trong \code{public inheritance}; hướng khắc phục là không ép \code{Square} kế thừa cài đặt từ \code{Rectangle}, thay vào đó tách chung một \textit{interface} (như \code{IShape}) hoặc thiết kế đối tượng bất biến (\code{immutable}).
+
+\subsubsection{Vấn đề lớp cơ sở dễ vỡ (\texorpdfstring{\code{Fragile Base Class Problem}}{Fragile Base Class Problem})}
+
+\code{Fragile Base Class Problem} là hiện tượng một thay đổi tưởng chừng an toàn và hợp lệ bên trong \textit{parent class} --- chẳng hạn như tối ưu hóa thuật toán hay tái cấu trúc mã nguồn mà không hề làm thay đổi \textit{public interface} --- lại vô tình làm hỏng hành vi của các \textit{subclasses} đã được biên dịch và kiểm thử trước đó, dù không sửa bất kỳ dòng mã nào ở lớp con~\cite{bloch,mikhajlov}. Hệ quả là \textit{subclass} bị buộc phải tiến hóa song song với \textit{parent class} qua từng phiên bản phát hành, trừ khi lớp cha được thiết kế và tài liệu hóa chuyên biệt cho mục đích mở rộng.
+
+Nguyên nhân gốc rễ của vấn đề này bắt nguồn từ cơ chế \textit{white-box reuse} và \textit{tight coupling} của \code{Inheritance}: khác với lời gọi phương thức thông thường qua giao diện công khai, \code{Inheritance} phá vỡ \code{Encapsulation} của lớp cha~\cite{gof}. Sự ``dễ vỡ'' này phát sinh chủ yếu qua ba cơ chế sau:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\tcode{Self-use}:} Xảy ra khi một phương thức \code{B()} của \textit{parent class} gọi nội bộ phương thức \code{virtual} (có thể ghi đè) \code{this-\textgreater{}A()} của chính nó~\cite{bloch}. Nếu \textit{subclass} ghi đè (\code{override}) cả \code{A()} lẫn \code{B()} (và trong \code{B()} gọi lại \code{Base::B()}), lời gọi \code{B()} trên lớp con sẽ vô tình kích hoạt cả logic của lớp con lẫn lời gọi ngầm \code{A()} đã bị ghi đè, làm sai lệch kết quả. Nguy hiểm hơn, nếu \textit{parent class} ban đầu không gọi \code{A()} nhưng đến phiên bản sau lại tái cấu trúc thành có gọi \code{A()} (hoặc ngược lại), lớp con sẽ lập tức phát sinh lỗi dù mã nguồn của nó không hề thay đổi.
+  \item \textbf{Rủi ro khi \textit{parent class} bổ sung phương thức mới:} Ở các bản cập nhật sau, lớp cha có thể thêm phương thức mới tác động trực tiếp lên dữ liệu nội bộ (ví dụ một phương thức mới để chèn phần tử)~\cite{bloch}. Nếu \textit{subclass} đang dựa vào việc ghi đè toàn bộ các phương thức hiện có để kiểm soát điều kiện hoặc bảo mật, phương thức mới bổ sung ở lớp cha sẽ trở thành lỗ hổng vì không bị lớp con chặn lại --- điển hình là sự cố từng xảy ra khi \code{Hashtable} và \code{Vector} được tích hợp vào Java Collections Framework.
+  \item \textbf{Xung đột chữ ký và thay đổi nội bộ:} Ngay cả khi \textit{subclass} không ghi đè mà chỉ định nghĩa thêm phương thức mới, rủi ro vẫn xảy ra nếu phiên bản mới của \textit{parent class} tình cờ bổ sung một phương thức trùng tên và danh sách tham số: nếu khác kiểu trả về thì lớp con gặp lỗi biên dịch; nếu trùng cả kiểu trả về thì lớp con vô tình ghi đè phương thức mới mà không đáp ứng đúng hợp đồng của nó~\cite{mikhajlov}. Ngoài ra, việc lớp cha thay đổi thứ tự gọi hàm nội bộ hoặc thay đổi trạng thái các biến \code{protected} cũng dễ dàng phá vỡ các giả định ngầm mà lớp con đang dựa vào.
+\end{itemize}
+
+\noindent\textbf{Rủi ro vượt ranh giới module/thư viện và hướng xử lý:} Kế thừa chỉ tương đối an toàn trong phạm vi nội bộ một \textit{package} hoặc \textit{module}, nơi cả \textit{parent class} lẫn \textit{subclass} đều do cùng một nhóm phát triển kiểm soát~\cite{bloch}. Khi kế thừa vượt qua ranh giới thư viện hoặc \textit{framework} (người viết lớp cha và người viết lớp con khác nhau), mọi bản cập nhật thư viện đều tiềm ẩn nguy cơ làm hỏng hệ thống phía người dùng. Hướng xử lý tổng quát là ưu tiên \code{Composition} kết hợp \code{Forwarding} thay cho \code{Inheritance}: đặt một thực thể của lớp nền làm thành phần \code{private} bên trong lớp mới và chỉ tương tác qua \textit{public interface} của nó, giúp lớp mới hoàn toàn miễn nhiễm trước mọi thay đổi cài đặt nội bộ của lớp gốc. Chi tiết kiểm chứng thực nghiệm và quá trình refactor cho vấn đề này được trình bày tại Mục~\ref{sec:part3_refactor}.
+
+\subsubsection{Bùng nổ lớp con (\texorpdfstring{\code{Subclass Explosion}}{Subclass Explosion})}
+
+\code{Subclass Explosion} xảy ra khi một đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng \code{class inheritance} để tổ hợp các biến thể~\cite{gof}. Theo cơ chế \code{class inheritance}, số lượng \textit{subclasses} cần thiết để bao phủ toàn bộ tổ hợp giữa các chiều biến thiên độc lập tăng theo tích Descartes, khiến cây phân cấp lớp phình to nhanh chóng mỗi khi bổ sung chiều thay đổi hoặc biến thể mới --- như đã quan sát ở hai ví dụ \code{Game Character} (12 lớp lá) và \code{HCMC Public Transit} (6 lớp lá) trong Part~2.
+
+Không chỉ làm gia tăng số lượng lớp, \code{Subclass Explosion} còn kéo theo nhiều hệ lụy dây chuyền lên khả năng bảo trì mã nguồn:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Trùng lặp mã nguồn chéo nhánh:} cùng một đoạn logic nghiệp vụ bị sao chép ở nhiều lớp lá thuộc các nhánh khác nhau; khi cần sửa lỗi hoặc cập nhật quy tắc, lập trình viên phải chỉnh sửa lặp lại ở nhiều nơi với nguy cơ bỏ sót cao (hiện tượng \textit{shotgun surgery}).
+  \item \textbf{Hệ lụy từ \tcode{multiple inheritance}:} để tránh cây kế thừa đơn phình to, người thiết kế thường có xu hướng chuyển sang \code{multiple inheritance}, nhưng cách làm này lại dễ kéo theo \textit{diamond problem} (mơ hồ thuộc tính hoặc phương thức, buộc phải xử lý phức tạp bằng \code{virtual inheritance}), làm cấu trúc phân cấp càng khó bảo trì.
+  \item \textbf{Cứng nhắc tại \textit{run-time}:} mọi biến thể và tổ hợp bị khóa cứng tại \textit{compile-time}, nên chỉ cần bổ sung thêm một tính năng tùy chọn phục vụ \textit{run-time} cũng có thể khiến tổng số lớp lá bị nhân đôi ngay lập tức.
+\end{itemize}
+
+Để phòng tránh \code{Subclass Explosion}, cần nhận diện sớm các trục thay đổi độc lập của bài toán, tách mỗi trục thành một \code{abstract interface} riêng biệt và lắp nối linh hoạt với nhau thông qua cơ chế \code{Composition}.
+
+% ------------------------------------------------------------------------------
+\subsection{Nghiên cứu tình huống Refactoring: \texorpdfstring{\code{Fragile Base Class Problem}}{Fragile Base Class Problem} (\texorpdfstring{\code{TransactionLedger}}{TransactionLedger})}
+\label{sec:part3_refactor}
+
+\subsubsection{Bối cảnh và thiết kế ban đầu theo hướng \texorpdfstring{\code{Inheritance}}{Inheritance}}
+
+Xét một phân hệ tài chính quản lý sổ cái giao dịch lưu trữ các bản ghi \code{Transaction} gồm mã định danh \code{id} và số tiền \code{amount}. Sổ cái gốc cung cấp 5 thao tác cơ bản gồm \code{addEntry}, \code{addBatch}, \code{getCount}, \code{getTotalAmount} và \code{clear}. Bộ phận kiểm toán cần bổ sung thành phần \code{AuditedLedger} giữ đầy đủ chức năng của sổ cái, đồng thời theo dõi độc lập hai chỉ số lũy kế là tổng số giao dịch (\code{auditedCount}) và tổng giá trị giao dịch (\code{auditedVolume}) đã được ghi nhận.
+
+Theo hướng tiếp cận \code{Inheritance}, thiết kế ban đầu cho \code{AuditedLedger} kế thừa công khai (\code{public inheritance}) từ lớp sổ cái gốc (\code{BaseLedger}) và ghi đè (\code{override}) hai phương thức thêm dữ liệu \code{addEntry} và \code{addBatch} để tự cộng dồn \code{auditedCount} và \code{auditedVolume} trước khi gọi lại phương thức tương ứng của lớp cha, như sơ đồ lớp giản lược tại Hình~\ref{fig:tx_inh}. Ở phiên bản \code{v1}, hệ thống hoạt động đúng như kỳ vọng.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig7_transaction_inheritance.png}{%
+    \includegraphics[width=0.78\textwidth, height=0.26\textheight, keepaspectratio]{assets/fig7_transaction_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 9 -- Sơ đồ lớp TransactionLedger (Inheritance)}{Xuất ảnh PNG từ \tcode{diagrams/fig7\_transaction\_inheritance.mmd} và đặt tại \tcode{assets/fig7\_transaction\_inheritance.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{TransactionLedger} theo hướng \code{Inheritance} minh họa hai phiên bản \code{BaseLedger}.}
+  \label{fig:tx_inh}
+\end{figure}
+
+\subsubsection{Bằng chứng lỗi khi lớp cơ sở thay đổi nội bộ}
+
+Sau một thời gian vận hành, sổ cái gốc được nâng cấp lên phiên bản \code{v2} mà không hề thay đổi \textit{public interface} cũng như không chỉnh sửa bất kỳ dòng mã nào trong \code{AuditedLedger}. Nhằm gom logic kiểm tra và lưu trữ giao dịch về một mối duy nhất, tác giả lớp cha sửa cài đặt nội bộ của \code{BaseLedgerV2::addBatch} thành vòng lặp gọi \code{this-\textgreater{}addEntry(tx)} (\textit{self-use}), thay vì tự đẩy phần tử trực tiếp vào \code{entries} như ở \code{BaseLedgerV1::addBatch} (Đoạn mã~\ref{lst:p3_inh_cpp}; mã nguồn đầy đủ tại \code{src/part3\_transaction/inheritance/}).
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+// BaseLedgerV1: chen truc tiep vao vector noi bo
+void BaseLedgerV1::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        if (tx.amount > 0)
+            this->entries.push_back(tx);
+    }
+}
+
+// BaseLedgerV2: tai su dung noi bo bang self-use this->addEntry(tx)
+void BaseLedgerV2::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        this->addEntry(tx);
+    }
+}
+
+// AuditedLedgerV2 giu nguyen logic nhu AuditedLedgerV1
+void AuditedLedgerV2::addEntry(const Transaction& tx) {
+    if (tx.amount > 0) {
+        auditedCount++;
+        auditedVolume += tx.amount;
+        BaseLedgerV2::addEntry(tx);
+    }
+}
+
+void AuditedLedgerV2::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        if (tx.amount > 0) {
+            auditedCount++;
+            auditedVolume += tx.amount;
+        }
+    }
+    BaseLedgerV2::addBatch(batch);
+}
+\end{lstlisting}
+\caption{So sánh cài đặt \code{addBatch} giữa \code{BaseLedgerV1} và \code{BaseLedgerV2} cùng phần ghi đè không đổi của \code{AuditedLedgerV2} trong \code{src/part3\_transaction/inheritance/transaction\_inheritance.cpp}.}
+\label{lst:p3_inh_cpp}
+\end{codefloat}
+
+Khi nạp một lô gồm 3 giao dịch hợp lệ (\code{TX01: 100.00}, \code{TX02: 200.00}, \code{TX03: 300.00}; kỳ vọng \code{Count = 3}, \code{Volume = 600.00}), thiết kế \code{Inheritance} đạt \code{[PASS]} với \code{BaseLedgerV1} nhưng lập tức \code{[FAIL]} với \code{BaseLedgerV2} do cơ chế \code{virtual} (\textit{dynamic dispatch}) khiến \code{BaseLedgerV2::addBatch} gọi ngược về \code{AuditedLedgerV2::addEntry}, dẫn tới lỗi ghi nhận kiểm toán gấp đôi (\code{Audited\# = 6}, \code{AuditedVol = 1200.00}, trong khi số phần tử thực lưu trong sổ cái vẫn là \code{Stored\# = 3}, \code{StoredVol = 600.00}). Kết quả thực thi thực tế của \code{inheritance\_ledger.exe} được ghi nhận tại Hình~\ref{fig:console_p3_inh}.
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/console_p3_inheritance.png}{%
+    \includegraphics[width=0.88\textwidth, height=0.25\textheight, keepaspectratio]{assets/console_p3_inheritance.png}%
+  }{%
+    \placeholderbox{Hình 10 -- Console output thiết kế Inheritance (Part 3)}{Thiếu ảnh \tcode{assets/console\_p3\_inheritance.png}}%
+  }
+  \caption{Kết quả thực thi thực tế chứng minh lỗi ghi nhận gấp đôi trên \code{BaseLedgerV2} của thiết kế \code{Inheritance} (\code{inheritance\_ledger.exe}).}
+  \label{fig:console_p3_inh}
+\end{figure}
+
+\subsubsection{Thiết kế Refactor theo hướng \texorpdfstring{\code{Composition}}{Composition}}
+
+Để loại bỏ phụ thuộc \textit{self-use}, thiết kế được tái cấu trúc bằng cách tách một \textit{interface} thuần ảo (\textit{pure abstract class}) là \code{ILedger} khai báo 5 thao tác chuẩn của sổ cái. Cả hai phiên bản sổ cái nền (\code{LedgerV1}, \code{LedgerV2}) lẫn \code{AuditedLedger} đều cài đặt \code{ILedger}, nhưng thay vì kế thừa triển khai, \code{AuditedLedger} chứa một thành phần \code{private} kiểu \code{std::unique\_ptr\textless{}ILedger\textgreater{} inner} và chuyển tiếp (\code{Forwarding}) mọi thao tác xuống đối tượng bên trong (Hình~\ref{fig:tx_comp}).
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/fig8_transaction_composition.png}{%
+    \includegraphics[width=0.90\textwidth, height=0.26\textheight, keepaspectratio]{assets/fig8_transaction_composition.png}%
+  }{%
+    \placeholderbox{Hình 11 -- Sơ đồ lớp TransactionLedger (Composition)}{Xuất ảnh PNG từ \tcode{diagrams/fig8\_transaction\_composition.mmd} và đặt tại \tcode{assets/fig8\_transaction\_composition.png}}%
+  }
+  \caption{Sơ đồ lớp thiết kế \code{TransactionLedger} sau khi refactor sang \code{Composition} và \code{Forwarding}.}
+  \label{fig:tx_comp}
+\end{figure}
+
+Trong thiết kế mới, khi \code{AuditedLedger::addBatch} cộng dồn \code{auditedCount}/\code{auditedVolume} rồi gọi \code{inner-\textgreater{}addBatch(batch)}, dù \code{LedgerV2::addBatch} bên trong có gọi \code{this-\textgreater{}addEntry(tx)} thì con trỏ \code{this} lúc này hoàn toàn thuộc về \code{LedgerV2}, không quay ngược lại \code{AuditedLedger::addEntry} (Đoạn mã~\ref{lst:p3_comp_cpp}; mã nguồn đầy đủ tại \code{src/part3\_transaction/composition/}).
+
+\begin{codefloat}[!htbp]
+\begin{lstlisting}
+AuditedLedger::AuditedLedger(unique_ptr<ILedger> ledger)
+    : inner(move(ledger)) {
+}
+
+void AuditedLedger::addEntry(const Transaction& tx) {
+    if (inner && tx.amount > 0) {
+        auditedCount++;
+        auditedVolume += tx.amount;
+        inner->addEntry(tx);
+    }
+}
+
+void AuditedLedger::addBatch(const vector<Transaction>& batch) {
+    if (inner) {
+        double total = 0;
+        for (const auto& tx : batch) {
+            if (tx.amount > 0) {
+                auditedCount++;
+                total += tx.amount;
+            }
+        }
+        auditedVolume += total;
+        inner->addBatch(batch);
+    }
+}
+
+size_t AuditedLedger::getCount() const {
+    return inner ? inner->getCount() : 0;
+}
+
+double AuditedLedger::getTotalAmount() const {
+    return inner ? inner->getTotalAmount() : 0.0;
+}
+
+void AuditedLedger::clear() {
+    if (inner) {
+        inner->clear();
+    }
+    auditedCount = 0;
+    auditedVolume = 0.0;
+}
+\end{lstlisting}
+\caption{Cài đặt \code{AuditedLedger} dựa trên \code{Composition} và các phương thức \code{Forwarding} trong \code{src/part3\_transaction/composition/transaction\_composition.cpp}.}
+\label{lst:p3_comp_cpp}
+\end{codefloat}
+
+Chạy lại đúng cùng bộ kiểm thử với lô 3 giao dịch (\code{100.00 + 200.00 + 300.00}), thiết kế \code{Composition} đạt \code{[PASS]} (\code{Stored\# = 3}, \code{StoredVol = 600.00}, \code{Audited\# = 3}, \code{AuditedVol = 600.00}) trên cả \code{LedgerV1} lẫn \code{LedgerV2} (Hình~\ref{fig:console_p3_comp}).
+
+\begin{figure}[!htbp]
+  \centering
+  \IfFileExists{assets/console_p3_composition.png}{%
+    \includegraphics[width=0.88\textwidth, height=0.25\textheight, keepaspectratio]{assets/console_p3_composition.png}%
+  }{%
+    \placeholderbox{Hình 12 -- Console output thiết kế Composition (Part 3)}{Thiếu ảnh \tcode{assets/console\_p3\_composition.png}}%
+  }
+  \caption{Kết quả thực thi thực tế xác nhận thiết kế \code{Composition} vượt qua kiểm thử trên cả \code{LedgerV1} lẫn \code{LedgerV2} (\code{composition\_ledger.exe}).}
+  \label{fig:console_p3_comp}
+\end{figure}
+
+\subsubsection{Đánh giá cải thiện và đánh đổi của thiết kế mới}
+
+\noindent\textbf{Những điểm cải thiện:} Thiết kế refactor giúp \code{AuditedLedger} hoàn toàn miễn nhiễm trước các thay đổi \textit{self-use} bên trong sổ cái nền, tách biệt rạch ròi trách nhiệm kiểm toán khỏi cơ chế lưu trữ. Đồng thời, nhờ phụ thuộc vào \textit{interface} \code{ILedger}, \code{AuditedLedger} có thể bọc thêm bất kỳ cài đặt \code{ILedger} nào bổ sung trong tương lai cũng như dễ dàng thay bằng \code{Test Doubles} phục vụ kiểm thử đơn vị~\cite{meszaros}.
+
+\noindent\textbf{Những điểm trở nên phức tạp và dài dòng hơn:} Đổi lại sự an toàn đó, quá trình cài đặt mã nguồn ban đầu trở nên dài dòng hơn do phải viết tay các phương thức chuyển tiếp (\code{Forwarding}) cho những thao tác nằm ngoài phạm vi nghiệp vụ kiểm toán như \code{getCount()}, \code{getTotalAmount()} và \code{clear()}. Bên cạnh đó, cấu trúc chương trình phải tách thêm \textit{abstract interface} \code{ILedger}, quản lý truyền quyền sở hữu đối tượng qua \code{std::unique\_ptr\textless{}ILedger\textgreater{}} kết hợp \code{std::move(...)}, và phải kiểm tra điều kiện \code{if (inner)} ở từng phương thức để phòng tránh lỗi truy cập \code{nullptr}.
 
 % ==============================================================================
-% PART 4 - CRITICAL THINKING AND TRADE-OFFS (PLACEHOLDER)
+% PART 4 - CRITICAL THINKING AND TRADE-OFFS
 % ==============================================================================
 \partsection{Critical Thinking and Trade-offs}{sec:part4}
-\placeholderbox{Part 4 -- Critical Thinking and Trade-offs (Đang triển khai)}{Thảo luận 6 câu hỏi tư duy phản biện \& trade-offs kèm ví dụ minh họa.}
+
+\subsection{\texorpdfstring{\code{Composition}}{Composition} có luôn tốt hơn \texorpdfstring{\code{Inheritance}}{Inheritance} không?}
+\label{sec:part4_1}
+
+Trong xuyên suốt báo cáo này, phần lớn các ví dụ đối chiếu giữa thiết kế \code{Inheritance-based} và \code{Composition-based} đều đi theo hướng dùng \code{Composition} để khắc phục các hạn chế của \code{Inheritance}. Tuy nhiên, sau mỗi lần tái cấu trúc thiết kế, dễ thấy việc giải quyết các nhược điểm của \code{Inheritance} luôn đòi hỏi \code{Composition} phải trả giá bằng những đánh đổi nhất định.
+
+Vì vậy, dù nguyên lý là \textit{Composition over Inheritance}, quan điểm cho rằng \textbf{\code{Composition} luôn tốt hơn \code{Inheritance}} là hoàn toàn sai lệch. Mọi phương pháp và nguyên lý thiết kế đều gắn với điều kiện áp dụng cụ thể; tùy vào ràng buộc bài toán, đặc thù dữ liệu đầu vào và mức độ biến động của logic nghiệp vụ mà một hướng tiếp cận sẽ phù hợp hơn hướng còn lại. Trong các hệ thống phần mềm thực tế gồm nhiều phân hệ nghiệp vụ độc lập, lập trình viên thường phối hợp đồng thời nhiều cơ chế và nguyên lý để đạt cân bằng tốt nhất. Chẳng hạn, với trò chơi nhập vai (RPG) nơi nhân vật thay đổi hành vi liên tục trong thời gian ngắn, \code{Composition} mang lại ưu thế rõ rệt; ngược lại, với các mini-game (như cờ caro, trò chơi bài) có quy tắc nhất quán và cố định, việc tổ chức qua một cây \code{Inheritance} nông lại thuận tiện, đơn giản và trực quan hơn.
+
+\subsection{Những nhược điểm của \texorpdfstring{\code{Composition}}{Composition}}
+\label{sec:part4_2}
+
+Khi lựa chọn thiết kế dựa trên \code{Composition}, hệ thống cần chấp nhận bốn nhóm hạn chế chính sau:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\tcode{Forwarding} boilerplate:} Đặc thù của \code{Composition} đòi hỏi phải dự trù và cài đặt các \code{interface} cùng nhiều phương thức chuyển tiếp không trực tiếp thuộc về logic nghiệp vụ chính, làm tăng chi phí thiết kế và độ dài mã nguồn ban đầu (ví dụ: lớp \code{AuditedLedger} ở Mục~\ref{sec:part3_refactor} phải viết tay các hàm chuyển tiếp \code{getCount()}, \code{getTotalAmount()} và \code{clear()} sang \code{inner}).
+  \item \textbf{Khó đọc luồng thực thi tĩnh:} Hệ thống gồm nhiều đối tượng nhỏ kết nối qua \code{interface}, nên hành vi thực tế chỉ được xác định tại \textit{run-time}, gây khó khăn khi truy vết mã nguồn tĩnh và làm \textit{call stack} sâu hơn lúc gỡ lỗi~\cite{gof}. Điều này thể hiện rõ khi truy vết chuỗi bọc \code{DocumentManager} $\rightarrow$ \code{CompressionStorage} $\rightarrow$ \code{EncryptionStorage} $\rightarrow$ \code{CloudStorage} ở Mục~\ref{sec:part2_storage}: trên mã nguồn tĩnh chỉ thấy lời gọi \code{IStorage::save()}, phải kiểm tra cách lắp ráp tại \textit{run-time} mới xác định được thứ tự bọc thực sự.
+  \item \textbf{Chi phí \textit{indirection} và quản lý vòng đời trong C++:} Việc tách thành phần kéo theo nhu cầu dùng con trỏ thông minh (\code{std::unique\_ptr}, \code{std::shared\_ptr}), truyền quyền sở hữu bằng \code{std::move}, kiểm tra \code{nullptr} (như \code{unique\_ptr\textless{}ILedger\textgreater{} inner} và điều kiện \code{if (inner)} trong \code{AuditedLedger} ở Mục~\ref{sec:part3_refactor}), cùng chi phí cấp phát bộ nhớ và gọi hàm gián tiếp.
+  \item \textbf{Vấn đề \tcode{self} (\textit{SELF problem} trong \tcode{Delegation}):} Khi đối tượng được bọc bên trong cần truyền chính đối tượng bao ngoài làm \textit{callback} hoặc tham chiếu ngược (\code{this}), cơ chế \textit{wrapper} thuần túy không tự nhận biết được lớp vỏ đang bọc nó~\cite{bloch}.
+\end{itemize}
+
+\subsection{Lạm dụng \texorpdfstring{\code{Composition}}{Composition} có làm thiết kế phức tạp không cần thiết?}
+\label{sec:part4_3}
+
+Việc lạm dụng \code{Composition} hoàn toàn có thể khiến kiến trúc trở nên cồng kềnh một cách không cần thiết --- hiện tượng thường được gọi là \textit{over-engineering} hoặc \textit{over-abstraction}. Dấu hiệu điển hình là áp dụng \code{Composition} một cách máy móc: tách \code{interface} cho những hành vi vốn cố định không bao giờ thay đổi, hoặc tạo ra các lớp con, lớp bọc gần như rỗng chỉ để chuyển tiếp lời gọi qua nhiều tầng. Cách làm này vừa đội chi phí xây dựng ban đầu, vừa cản trở việc bảo trì, sửa chữa và nâng cấp về sau --- đi ngược lại chính mục tiêu linh hoạt mà \code{Composition} hướng tới.
+
+Trong thực tế, một hệ thống phần mềm thường được phát triển, duy trì và nâng cấp qua nhiều nhóm kỹ sư khác nhau theo thời gian; một thiết kế trừu tượng hóa quá mức sẽ làm tăng chi phí đọc hiểu và nâng cao rủi ro phát sinh lỗi cho các đội ngũ kế thừa. Trong kịch bản \code{HCMC Public Transit} ở Mục~\ref{sec:part2_transit}, nếu tách thực thể \code{Citizen} thành một \code{abstract interface} \code{ICitizen} với 3 lớp con gần như rỗng chỉ để phân loại nhóm ưu tiên thay vì lưu bằng thuộc tính \code{enum class CitizenGroup}, thiết kế sẽ rơi đúng vào lỗi \textit{over-engineering} này. Do đó, cần dự trù đúng mức độ biến thiên thực tế trước khi quyết định tách lớp trừu tượng.
+
+\subsection{Khi nào \texorpdfstring{\code{Inheritance}}{Inheritance} là lựa chọn thiết kế phù hợp?}
+\label{sec:part4_4}
+
+Cần phân biệt hai vai trò của \code{Inheritance} để đánh giá đúng phạm vi áp dụng: thứ nhất, \textbf{\code{interface inheritance}} gần như luôn cần thiết nhằm hiện thực hóa \code{Polymorphism} và đóng vai trò nền tảng cho chính \code{Composition}~\cite{gof}. Thứ hai, \textbf{\code{class inheritance}} (\textit{implementation inheritance}) vẫn là lựa chọn hợp lý và gọn nhẹ khi bài toán thỏa đồng thời các điều kiện sau:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Quan hệ \tcode{IS-A} hành vi bền vững:} Tồn tại quan hệ \code{IS-A} thật sự về mặt hành vi và tuân thủ chặt chẽ \code{LSP}~\cite{martin}, tránh bẫy trực giác hình học như \code{Square : public Rectangle}.
+  \item \textbf{Phân cấp nông và nằm trong cùng phạm vi kiểm soát:} Cây kế thừa có độ sâu nhỏ, các lớp nằm trong cùng một \textit{module} hoặc cùng nhóm phát triển quản lý, và \textit{parent class} được thiết kế, tài liệu hóa chủ đích cho việc mở rộng~\cite{bloch}.
+  \item \textbf{Áp dụng cho mẫu \tcode{Template Method}:} Lớp cha cố định khung thuật toán tổng quát còn lớp con chỉ ghi đè 1--2 bước biến thiên nhỏ (ví dụ: trình phân tích tệp theo khung đọc \textit{header} $\rightarrow$ phân tích thân $\rightarrow$ đóng tệp, hoặc hệ thống phân cấp ngoại lệ \code{std::exception} trong C++)~\cite{gof}.
+\end{itemize}
+
+\subsection{Mối liên hệ giữa \texorpdfstring{\code{Composition}}{Composition} với \texorpdfstring{\code{Strategy}}{Strategy} và \texorpdfstring{\code{Decorator}}{Decorator}}
+\label{sec:part4_5}
+
+Theo Gamma et al.~\cite{gof}, \textbf{\code{Decorator}} (\textit{Wrapper}) có mục đích gắn thêm các trách nhiệm bổ trợ cho một đối tượng một cách linh động, đóng vai trò giải pháp thay thế linh hoạt cho việc tạo \textit{subclass} nhằm mở rộng tính năng. Trong khi đó, \textbf{\code{Strategy}} (\textit{Policy}) định nghĩa một họ các thuật toán, đóng gói từng thuật toán riêng biệt và cho phép chúng hoán đổi linh hoạt cho nhau (\textit{interchangeable}) một cách độc lập với \textit{client} sử dụng nó.
+
+Về mặt cấu trúc, cả hai \textit{design patterns} này đều kết hợp \textbf{\code{interface inheritance} và \code{object composition}} để tránh \code{Subclass Explosion} và cho phép thay đổi hành vi tại \textit{run-time}. Tuy nhiên, chúng khác nhau rõ rệt về mục đích tổ chức và đi kèm các đánh đổi riêng:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{\tcode{Strategy}:} Thiết lập quan hệ 1--1 giữa lớp ngữ cảnh (\textit{Context}) và \code{IStrategy} nhằm \textbf{thay thế trọn vẹn} một thuật toán hoặc hành vi bên trong (ví dụ: \code{Character} đổi \code{IMoveBehavior} hoặc \code{TransitTrip} đổi \code{ICitySubsidyPolicy} ở Part~2). Đánh đổi của mẫu này là làm tăng số lượng lớp chiến lược và buộc \textit{client} phải hiểu sự khác biệt giữa các chiến lược để chọn đúng đối tượng phù hợp~\cite{gof}.
+  \item \textbf{\tcode{Decorator}:} Áp dụng \textit{recursive composition} --- lớp bọc vừa cài đặt chung \code{interface} với đối tượng gốc, vừa giữ một tham chiếu tới chính \code{interface} đó để \textbf{cộng dồn trách nhiệm theo nhiều lớp} (ví dụ: \code{StorageDecorator} bọc nén và mã hóa quanh \code{CloudStorage} ở Mục~\ref{sec:part2_storage}, hoặc \code{AuditedLedger} bọc quanh \code{ILedger} ở Mục~\ref{sec:part3_refactor}). Đánh đổi đi kèm là phát sinh nhiều đối tượng nhỏ có hình thức tương tự nhau tại \textit{run-time} và hành vi hệ thống nhạy cảm với thứ tự bọc lớp~\cite{gof}.
+\end{itemize}
+
+\subsection{Vai trò của \texorpdfstring{\code{Composition}}{Composition} đối với \texorpdfstring{\code{OCP}}{OCP} và \texorpdfstring{\code{DIP}}{DIP}}
+\label{sec:part4_6}
+
+Theo Robert C. Martin~\cite{martin}, \textbf{\code{Open/Closed Principle (OCP)}} quy định các thực thể phần mềm (\textit{classes}, \textit{modules}, \textit{functions}\ldots{}) nên mở cho việc mở rộng (\textit{open for extension}) nhưng đóng đối với sửa đổi (\textit{closed for modification}), tức hạn chế chỉnh sửa mã nguồn nội tại đã ổn định. Còn \textbf{\code{Dependency Inversion Principle (DIP)}} nêu hai quy tắc: (1) các mô-đun cấp cao không nên phụ thuộc vào các mô-đun cấp thấp mà cả hai đều nên phụ thuộc vào \textit{abstractions}; (2) \textit{abstractions} không nên phụ thuộc vào chi tiết cài đặt (\textit{details}), mà chi tiết phải phụ thuộc vào \textit{abstractions}.
+
+Cơ chế \code{Composition} hỗ trợ trực tiếp cho việc tuân thủ cả hai nguyên lý này:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Đối với \tcode{OCP}:} Mô-đun điều phối trở nên đóng đối với sửa đổi vì các phần nghiệp vụ dễ biến thiên đã được tách rời sang các thành phần \textit{composed}; khi cần bổ sung biến thể mới, lập trình viên chỉ cần thêm lớp mới cài đặt đúng \code{interface} hiện có. Chẳng hạn, trong kịch bản \code{HCMC Public Transit} (Mục~\ref{sec:part2_transit}), việc bổ sung \code{WaterBusOperator} hay \code{HolidaySubsidyPolicy} hoàn toàn không đòi hỏi sửa đổi hàm \code{TransitTrip::calculateFare()}.
+  \item \textbf{Đối với \tcode{DIP}:} Cả mô-đun cấp cao lẫn mô-đun cấp thấp đều cùng phụ thuộc vào một tầng trừu tượng chung (\code{pure abstract class}), loại bỏ sự phụ thuộc trực tiếp vào lớp cài đặt cụ thể. Khi kết hợp \code{Composition} với tiêm phụ thuộc (\textit{Dependency Injection} thông qua \textit{constructor} hoặc \textit{setter}), nguyên lý \code{DIP} được chuyển hóa thành cấu trúc mã nguồn thực thi được --- như \code{DocumentManager} và \code{CloudStorage} cùng phụ thuộc vào \code{IStorage} (Mục~\ref{sec:part2_storage}), hay \code{AuditedLedger} và \code{LedgerV2} cùng phụ thuộc vào \code{ILedger} (Mục~\ref{sec:part3_refactor}).
+\end{itemize}
 
 % ==============================================================================
-% PART 5 - PERSONAL CONCLUSION (STUDENT ONLY - NO AI)
+% PART 5 - PERSONAL CONCLUSION (VERBATIM STUDENT WRITING - NO AI EDITING)
 % ==============================================================================
 \partsection{Personal Conclusion}{sec:part5}
-\placeholderbox{Part 5 -- Personal Conclusion (Sinh viên tự viết không sử dụng AI)}{Phần kết luận cá nhân do sinh viên trực tiếp viết hoàn toàn không dùng AI theo đúng quy định của đề bài.}
+
+\subsection*{What are the most important lessons you learned?}
+
+Qua quá trình research, xây dựng nội dung và biên tập bài báo cáo này, em học được thêm các kiến thức về hai cơ chế quan trọng của OOP là Inheritance và Composition, không chỉ về lý thuyết (các khái niệm, định nghĩa\ldots{}) mà còn là những dẫn chứng, minh họa và các cơ chế nhỏ bên trong mỗi hướng thiết kế (syntax, cấu trúc\ldots{}). Quá trình tìm hiểu để xây dựng nội dung cũng giúp em tiếp cận nhiều đầu sách hay mà nếu không có bài báo cáo này, có thể em đã không bao giờ tìm đọc đến; trong đó 2 nguồn mà em thích là cuốn Design Patterns của GoF và cuốn Working Effectively with Legacy Code của Michael Feathers, đồng thời em còn tìm hiểu được thêm các nội dung về quy trình kiểm thử phần mềm qua quyển xUnit Test Patterns của Gerard Meszaros.
+
+Trong đó, điều đắt giá nhất mà em đúc kết được là \textit{không một nguyên lý thiết kế nào là toàn diện}, đối với đặc thù của từng bài toán, việc chọn đúng nguyên lý thiết kế phù hợp chính là bước đầu để có thể xây dựng được một hệ thống không chỉ cho ra được kết quả mong đợi, mà còn đảm bảo tính bền vững, dễ bảo trì / cập nhật. Hiểu thêm về các nguyên lý, ưu và nhược điểm, các lợi ích và đánh đổi cần thiết của mỗi phương pháp là chìa khóa giúp em hiểu rõ hơn cách một chương trình được xây dựng từ một bài toán thực tiễn tổng quát.
+
+\subsection*{What signs would make you reconsider an inheritance-based design?}
+
+Em sẽ cân nhắc lại hoặc chuyển đổi một thiết kế hướng inheritance sang hướng khác khi nhận thấy các dấu hiệu cảnh báo sau:
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt, parsep=0pt]
+  \item \textbf{Bùng nổ lớp con (\textit{Class Explosion}):} Khi bài toán phát sinh nhiều chiều biến thiên độc lập cần kết hợp chéo, số lượng lớp con ở các tầng dưới của cây kế thừa tăng theo cấp số nhân, gây khó khăn cho việc mở rộng và bảo trì.
+  \item \textbf{Vi phạm nguyên lý LSP:} Khi lớp con buộc phải \textit{override} các phương thức kế thừa chỉ để để trống hoặc ném ra ngoại lệ vì không phù hợp. Đây là dấu hiệu rõ ràng nhất cho thấy các thành phần không thực sự có quan hệ \textit{IS-A} về mặt hành vi.
+  \item \textbf{Xuất hiện dấu hiệu \textit{Fragile Base Class}:} Khi một thay đổi nhỏ trong chi tiết cài đặt nội bộ của parent class (dù không đổi \textit{public signature}) lại vô tình làm sai lệch hành vi hoặc gây lỗi ở các lớp con dù mã nguồn của lớp con không hề bị đụng tới.
+  \item \textbf{Nhu cầu thay đổi hành vi linh hoạt tại \textit{run-time}:} Khi một đối tượng cần chuyển đổi vai trò hoặc trạng thái trong suốt vòng đời của nó. Vì kế thừa cố định mối quan hệ ngay từ \textit{compile-time}, thiết kế này sẽ trở nên cứng nhắc nếu bài toán đòi hỏi sự linh hoạt lúc chạy.
+  \item \textbf{Kế thừa chỉ để tận dụng mã nguồn hoặc sinh ra lớp con rỗng:} Khi việc kế thừa chỉ nhằm tái sử dụng lại một vài hàm tiện ích của lớp cha mà không có mối liên hệ bản chất, hoặc khi các lớp con được tách ra gần như không có hành vi đặc thù nào (chỉ đóng vai trò phân loại), dễ dẫn đến tình trạng \textit{over-engineering}.
+\end{itemize}
+
+\subsection*{What guidelines would you follow when deciding between inheritance and composition?}
+
+Một cách tổng quát, cả inheritance và composition đều bắt nguồn từ nhu cầu tái sử dụng mã nguồn. Do đó, bước đầu tiên và quan trọng nhất là xác định xem mục đích tái sử dụng là chia sẻ hay đa hình. Trong trường hợp để xử lý bài toán đề ra em chỉ cần tái sử dụng logic/code của một lớp khác mà không cần quan tâm quan hệ subtyping, lựa chọn composition sẽ được ưu tiên.
+
+Đối với những bài toán đòi hỏi đa hình, bước tiếp theo là phải kiểm tra quan hệ ngữ nghĩa giữa các thành phần của mã nguồn và nguyên lý LSP. Lựa chọn sử dụng inheritance chỉ xứng đáng khi quan hệ giữa các thành phần thực sự là IS-A về mặt hành vi và subclassing không vi phạm LSP, nếu ngược lại, composition vẫn là lựa chọn đáng triển khai hơn.
+
+Về ranh giới kiểm soát, nếu parent class và subclasses khác ranh giới hoặc do các nhóm phát triển khác nhau quản lý (kế thừa thư viện/framework), rủi ro dính Fragile Base Class Problem cao thì composition kết hợp với forwarding là lựa chọn an toàn hơn cho hệ thống.
+
+Nếu có thể xác định được rằng parent class được thiết kế và tài liệu hóa rõ ràng cho mục đích mở rộng thì có thể sử dụng inheritance, ngược lại nếu nó là một concrete class và không hề có cam kết về chi tiết cài đặt nội bộ (tức có thể thay đổi về sau) thì lựa chọn composition.
+
+Một tiêu chí quan trọng khác để lựa chọn chính là tính linh hoạt tại run-time. Nếu chương trình đòi hỏi việc thay đổi hành vi linh hoạt thì chọn composition. Ngược lại nếu quan hệ giữa các thành phần được xác định tĩnh, không cần thay đổi thì inheritance sẽ dễ triển khai và cũng trực quan hơn.
+
+Thực tế trong quá trình viết bài báo cáo này, em đã gặp phải một trường hợp cần so sánh các đánh đổi giữa việc nên lựa chọn inheritance hay composition tại kịch bản HCMC Public Transit Fare \& Subsidy System của Part 2. Cụ thể:
+
+\begin{notebox}
+Thực chất đối tượng Citizen có 2 cách triển khai khác nhau là (1) kết hợp class Citizen và enum class CitizenGroup để phân loại hoặc (2) dùng abstract class ICitizen làm interface với 3 subclasses tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
+
+Dù vẫn vận hành theo thời gian thực, song, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo giả định 3), không thể có chuyện 1 hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách (2) thể hiện rõ ràng sự phân nhóm của công dân.
+
+Thế nhưng hệ thống vẫn được triển khai theo cách (1) là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách (1) ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của (2) sẽ tạo ra 3 subclasses gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi over-engineering thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
+\end{notebox}
 
 % ==============================================================================
 % TAI LIEU THAM KHAO
@@ -1139,6 +1297,18 @@ G.~Meszaros, \textit{xUnit Test Patterns: Refactoring Test Code}, Addison-Wesley
 \bibitem{feathers}
 M.~C. Feathers, \textit{Working Effectively with Legacy Code}, Prentice Hall, 2004. ISBN-13: \code{978-0131177055}. \textit{(Part~I, Ch.~4, The Seam Model.)}
 
+\bibitem{martin}
+R.~C. Martin, \textit{Agile Software Development, Principles, Patterns, and Practices}, Prentice Hall, 2002. ISBN-13: \code{978-0135974445}. \textit{(LSP, OCP, DIP.)}
+
+\bibitem{bloch}
+J.~Bloch, \textit{Effective Java}, 3rd ed., Addison-Wesley, 2017/2018. ISBN-13: \code{978-0-13-468599-1}. \textit{(Item~18: Favor composition over inheritance.)}
+
+\bibitem{mikhajlov}
+L.~Mikhajlov and E.~Sekerinski, ``A Study of the Fragile Base Class Problem,'' \textit{ECOOP '98 --- Object-Oriented Programming}, Springer LNCS Vol.~1445, pp.~355--382, 1998. DOI: \code{10.1007/BFb0054099}.
+
+\bibitem{liskov}
+B.~H. Liskov and J.~M. Wing, ``A Behavioral Notion of Subtyping,'' \textit{ACM Transactions on Programming Languages and Systems (TOPLAS)}, Vol.~16, No.~6, pp.~1811--1841, 1994. DOI: \code{10.1145/197320.197383}.
+
 \end{thebibliography}
 }
 
@@ -1150,21 +1320,31 @@ M.~C. Feathers, \textit{Working Effectively with Legacy Code}, Prentice Hall, 20
 
 \begin{table}[!htbp]
   \centering
-  \caption{Danh mục thuật ngữ và từ viết tắt (đang tiếp tục bổ sung qua các phần tiếp theo).}
+  \caption{Danh mục thuật ngữ và từ viết tắt dùng trong báo cáo.}
   \label{tab:glossary}
-  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.18}
-  \begin{tabularx}{\textwidth}{P{3.6cm} Y}
+  {\footnotesize\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.15}
+  \begin{tabularx}{\textwidth}{P{4.1cm} Y}
     \toprule
     \rowcolor{TableHeader}
     \textbf{Thuật ngữ / Viết tắt} & \textbf{Nghĩa đầy đủ / Giải thích ngắn} \\
     \midrule
     \tcode{OOP} & Object-Oriented Programming (Lập trình hướng đối tượng) \\
-    \midrule
-    \tcode{OCP} & Open/Closed Principle \\
-    \midrule
-    \tcode{DIP} & Dependency Inversion Principle \\
-    \midrule
-    \tcode{LSP} & Liskov Substitution Principle \\
+    \tcode{LSP} & Liskov Substitution Principle (Đối tượng lớp con thay thế được lớp cha mà không làm sai lệch tính đúng đắn) \\
+    \tcode{OCP} & Open/Closed Principle (Mở cho việc mở rộng, đóng đối với sửa đổi mã nguồn ổn định) \\
+    \tcode{DIP} & Dependency Inversion Principle (Mô-đun cấp cao và cấp thấp cùng phụ thuộc vào abstraction) \\
+    \tcode{Inheritance} & Cơ chế kế thừa giữa lớp cha và lớp con, gồm \textit{class inheritance} và \textit{interface inheritance} \\
+    \tcode{Composition} & Cơ chế lắp ghép đối tượng (\textit{object composition}, quan hệ \tcode{HAS-A}) qua tham chiếu/đối tượng thành phần \\
+    \tcode{Encapsulation} & Tính đóng gói: che giấu trạng thái nội bộ, chỉ giao tiếp qua \textit{public interface} \\
+    \tcode{Polymorphism} & Tính đa hình: tương tác đồng nhất nhiều kiểu cụ thể qua một \textit{interface} hoặc \textit{abstract class} chung \\
+    \tcode{Delegation} & Cơ chế ủy quyền: đối tượng nhận yêu cầu chuyển giao việc thực thi sang đối tượng thành phần \\
+    \tcode{Forwarding} & Kỹ thuật chuyển tiếp lời gọi từ lớp bao ngoài xuống đối tượng được bọc bên trong (\tcode{inner}) \\
+    \tcode{Tight coupling} & Phụ thuộc chặt khiến thay đổi nội bộ ở một lớp dễ gây lỗi hoặc kéo theo sửa đổi dây chuyền \\
+    \tcode{White-box / Black-box reuse} & Tái sử dụng hộp trắng (kế thừa thấy cài đặt lớp cha) vs.\ tái sử dụng hộp đen (chỉ dùng qua \textit{interface}) \\
+    \tcode{Fragile Base Class Problem} & Sửa đổi nội bộ lớp cha (không đổi chữ ký công khai) làm hỏng hành vi lớp con đã kiểm thử \\
+    \tcode{Self-use} & Phương thức trong lớp cha gọi nội bộ phương thức \tcode{virtual} của chính nó (\tcode{this-\textgreater{}method()}) \\
+    \tcode{Subclass Explosion} & Bùng nổ số lượng lớp con theo tích Descartes khi tổ hợp nhiều chiều biến thiên độc lập \\
+    \tcode{Test Double} \& \tcode{Object Seam} & Đối tượng giả lập (\tcode{Stub}, \tcode{Fake}, \tcode{Mock}) thay thế phụ thuộc thật tại điểm nối hoán đổi được \\
+    \tcode{Over-engineering} & Thiết kế phức tạp hoặc trừu tượng hóa quá mức so với nhu cầu biến thiên thực tế của bài toán \\
     \bottomrule
   \end{tabularx}}
 \end{table}
@@ -1188,10 +1368,10 @@ M.~C. Feathers, \textit{Working Effectively with Legacy Code}, Prentice Hall, 20
     font=\small
   ]{%
     I used AI tools for this assignment.\\[3pt]
-    \textbf{Tools used:} \underline{\hspace{6.5cm}}\\[3pt]
-    \textbf{How I used them (1--3 sentences):} \underline{\hspace{7.8cm}}\\[3pt]
+    \textbf{Tools used:} Antigravity\\[3pt]
+    \textbf{How I used them (1--3 sentences):} I used Antigravity to suggest academic references, critique my Notion drafts and C++ designs, generate minimal boilerplate/test drivers for Part~3, and format my own notes into Markdown and LaTeX. I verified all cited sources, implemented the core C++ logic myself, and compiled and ran all submitted programs.\\[3pt]
     I checked all references and ran all submitted code. Part 5 is my own writing.\\[3pt]
-    \textbf{Name / Student ID / Date:} Trần Lê Hưng / \code{25120332} / \code{[YYYY-MM-DD]}
+    \textbf{Name / Student ID / Date:} Trần Lê Hưng / \code{25120332} / \code{2026-12-11}
   };
 \end{tikzpicture}
 \end{center}

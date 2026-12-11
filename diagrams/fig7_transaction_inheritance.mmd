@@ -1,0 +1,32 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Transaction {
+        <<struct>>
+        +id : string
+        +amount : double
+    }
+
+    class BaseLedger {
+        #entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class AuditedLedger {
+        -auditedCount : size_t
+        -auditedVolume : double
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getAuditedCount() size_t
+        +getAuditedVolume() double
+    }
+
+    BaseLedger <|-- AuditedLedger
+    BaseLedger ..> Transaction : stores
+    note for BaseLedger "V1: addBatch() inserts directly | V2: addBatch() calls this->addEntry(tx)"

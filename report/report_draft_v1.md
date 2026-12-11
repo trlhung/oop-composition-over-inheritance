@@ -37,11 +37,19 @@
   - [2.1. Kịch bản 1: Game Character](#part-2-1)
   - [2.2. Kịch bản 2: File Storage](#part-2-2)
   - [2.3. Kịch bản 3: HCMC Public Transit Fare & Subsidy System](#part-2-3)
-- [Part 3 – Design Problems and Refactoring](#part-3) *(chưa biên soạn)*
-- [Part 4 – Critical Thinking and Trade-offs](#part-4) *(chưa biên soạn)*
-- [Part 5 – Personal Conclusion](#part-5) *(sinh viên tự viết không dùng AI)*
+- [Part 3 – Design Problems and Refactoring](#part-3)
+  - [3.1. Các vấn đề thiết kế thường gặp của Inheritance](#part-3-1)
+  - [3.2. Nghiên cứu tình huống Refactoring: Fragile Base Class Problem (TransactionLedger)](#part-3-2)
+- [Part 4 – Critical Thinking and Trade-offs](#part-4)
+  - [4.1. Composition có luôn tốt hơn Inheritance không?](#part-4-1)
+  - [4.2. Những nhược điểm của Composition](#part-4-2)
+  - [4.3. Lạm dụng Composition có làm thiết kế phức tạp không cần thiết?](#part-4-3)
+  - [4.4. Khi nào Inheritance là lựa chọn thiết kế phù hợp?](#part-4-4)
+  - [4.5. Mối liên hệ giữa Composition với Strategy và Decorator](#part-4-5)
+  - [4.6. Vai trò của Composition đối với OCP và DIP](#part-4-6)
+- [Part 5 – Personal Conclusion](#part-5)
 - [Tài liệu Tham khảo](#tai-lieu-tham-khao)
-- [Phụ lục – Danh mục Thuật ngữ & Từ viết tắt (Glossary)](#glossary) *(chưa biên soạn)*
+- [Phụ lục – Danh mục Thuật ngữ & Từ viết tắt (Glossary)](#glossary)
 - [AI Use Statement](#ai-use-statement)
 
 ---
@@ -798,12 +806,6 @@ Một cách trực quan, sơ đồ thiết kế của `Composition-based` có v�
 
 Tuy vậy, sự phức tạp ban đầu đó đổi lại cho hệ thống sự linh hoạt vượt trội. Một công dân bây giờ chỉ cần định danh (được xác định dưới 1 đối tượng) một lần duy nhất trong hệ thống là có thể linh hoạt sử dụng cả hai loại phương tiện với chính sách tương ứng quy định theo thời gian thực (giả định hệ thống luôn được cập nhật đồng bộ với thực tế). Hơn nữa, giả sử thành phố phát triển thêm các loại hình giao thông công cộng khác bổ sung vào hệ thống hoặc có sự thay đổi trong chính sách, quá trình cập nhật, sửa đổi hệ thống diễn ra đơn giản hơn đáng kể nhờ mã nguồn xử lý một nghiệp vụ cụ thể được gom nhóm chuyên biệt chứ không nằm rải rác trùng lặp như `Inheritance-based design`.
 
-> **Mở rộng — Đánh đổi khi thiết kế thực thể `Citizen`:** Thực chất đối tượng `citizen` có hai cách triển khai khác nhau là `(1)` kết hợp class `Citizen` và `enum class CitizenGroup` để phân loại, hoặc `(2)` dùng `abstract class` `ICitizen` làm *interface* với 3 *subclasses* tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
->
-> Dù vẫn vận hành theo thời gian thực, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo Giả định 3), không thể có chuyện một hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách `(2)` thể hiện rõ ràng sự phân nhóm của công dân.
->
-> Thế nhưng hệ thống vẫn được triển khai theo cách `(1)` là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn, và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách `(1)` ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của `(2)` sẽ tạo ra 3 *subclasses* gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi *over-engineering* thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
-
 Bảng 5 tổng hợp so sánh hai thiết kế cho kịch bản `HCMC Public Transit Fare & Subsidy System`.
 
 **Bảng 5.** So sánh thiết kế `Inheritance-based` và `Composition-based` cho kịch bản `HCMC Public Transit Fare & Subsidy System`.
@@ -1055,21 +1057,363 @@ Nhìn xuyên suốt cả 3 kịch bản trải trên 3 lĩnh vực khác nhau �
 <a id="part-3"></a>
 ## Part 3 – Design Problems and Refactoring
 
-<!-- TODO: Thảo luận ≥ 3 vấn đề của Inheritance; refactor ≥ 1 thiết kế kèm bằng chứng lỗi, mã nguồn C++, sơ đồ lớp và nêu ≥ 1 điểm trở nên phức tạp/dài dòng hơn sau khi dùng Composition. -->
+<a id="part-3-1"></a>
+### 3.1. Các vấn đề thiết kế thường gặp của `Inheritance`
+
+#### 3.1.1. Vi phạm nguyên lý thay thế Liskov (`LSP` Violations)
+
+`Liskov Substitution Principle (LSP)` là một trong những nguyên lý nền tảng để xây dựng thiết kế hướng đối tượng bền vững, do Barbara Liskov đề xuất (hình thức hóa cùng Jeannette Wing năm 1994) [[8]](#ref-8) và được Robert C. Martin tổng hợp, phổ biến trong bộ nguyên lý SOLID [[5]](#ref-5). Theo `LSP`, ta luôn có thể thay thế đối tượng của `parent class` (`base type`) bằng đối tượng của một trong các `subclasses` (`subtypes`) của nó mà không làm sai lệch tính đúng đắn của chương trình. Chẳng hạn, một đoạn mã được thiết kế để điều khiển mọi loại xe cơ giới tự lái sẽ vi phạm `LSP` nếu khi thay đối tượng `Vehicle` bằng đối tượng `Truck` kế thừa từ nó, chương trình không còn vận hành đúng hoặc phát sinh hành vi sai lệch.
+
+Một hệ thống phân cấp kế thừa chỉ đảm bảo `LSP` khi `subclass` tuân thủ đồng thời hai ràng buộc hợp đồng hành vi đối với `parent class`:
+
+- **`Preconditions`:** là những điều kiện cần phải đúng trước khi các phương thức nghiệp vụ được thực thi. Theo `LSP`, `subclass` không được đòi hỏi nhiều hơn những gì `parent class` đã quy định — tức không được đặt điều kiện đầu vào chặt hơn phạm vi mà lớp cha chấp nhận.
+- **`Postconditions`:** là những kết quả và trạng thái đầu ra mà đối tượng cam kết đảm bảo sau khi hoàn tất phương thức. Tuân thủ `LSP` đòi hỏi `subclass` không được trả về hoặc đảm bảo ít hơn những gì `parent class` đã hứa với *client* (phải đáp ứng đủ hoặc chặt hơn cam kết đầu ra).
+
+Quay lại ví dụ `Square : public Rectangle` đã đặt vấn đề ở mục 1.1.4 [[2]](#ref-2), [[5]](#ref-5): trong toán học, một hình vuông chắc chắn là hình chữ nhật, nhưng với đối tượng có trạng thái thay đổi được (`mutable`), phương thức `Rectangle::setWidth(w)` cam kết `Postcondition` là chỉ cập nhật chiều rộng và giữ nguyên chiều cao. Khi `Square` ghi đè `setWidth(w)` để thay đổi đồng thời cả chiều cao nhằm duy trì bất biến 4 cạnh bằng nhau, lớp con này đã phá vỡ `Postcondition` mà lớp cha hứa với *client* (ví dụ, *client* gọi `setWidth(5)` rồi `setHeight(4)` với kỳ vọng diện tích bằng `20`, nhưng đối với `Square` kết quả lại bằng `16`). Đây là bẫy nhầm lẫn phổ biến giữa quan hệ `IS-A` theo trực giác toán học và quan hệ `IS-A` theo hành vi trong `public inheritance`; hướng khắc phục là không ép `Square` kế thừa cài đặt từ `Rectangle`, thay vào đó tách chung một `interface` (như `IShape`) hoặc thiết kế đối tượng bất biến (`immutable`).
+
+#### 3.1.2. Vấn đề lớp cơ sở dễ vỡ (`Fragile Base Class Problem`)
+
+`Fragile Base Class Problem` là hiện tượng một thay đổi tưởng chừng an toàn và hợp lệ bên trong `parent class` — chẳng hạn như tối ưu hóa thuật toán hay tái cấu trúc mã nguồn mà không hề làm thay đổi `public interface` — lại vô tình làm hỏng hành vi của các `subclasses` đã được biên dịch và kiểm thử trước đó, dù không sửa bất kỳ dòng mã nào ở lớp con [[6]](#ref-6)], [[7]](#ref-7). Hệ quả là `subclass` bị buộc phải tiến hóa song song với `parent class` qua từng phiên bản phát hành, trừ khi lớp cha được thiết kế và tài liệu hóa chuyên biệt cho mục đích mở rộng.
+
+Nguyên nhân gốc rễ của vấn đề này bắt nguồn từ cơ chế `white-box reuse` và `tight coupling` của `Inheritance`: khác với lời gọi phương thức thông thường qua giao diện công khai, `Inheritance` phá vỡ `Encapsulation` của lớp cha [[1]](#ref-1). Sự "dễ vỡ" này phát sinh chủ yếu qua ba cơ chế sau:
+
+- **`Self-use`:** Xảy ra khi một phương thức `B()` của `parent class` gọi nội bộ phương thức `virtual` (có thể ghi đè) `this->A()` của chính nó [[6]](#ref-6). Nếu `subclass` ghi đè (`override`) cả `A()` lẫn `B()` (và trong `B()` gọi lại `Base::B()`), lời gọi `B()` trên lớp con sẽ vô tình kích hoạt cả logic của lớp con lẫn lời gọi ngầm `A()` đã bị ghi đè, làm sai lệch kết quả. Nguy hiểm hơn, nếu `parent class` ban đầu không gọi `A()` nhưng đến phiên bản sau lại tái cấu trúc thành có gọi `A()` (hoặc ngược lại), lớp con sẽ lập tức phát sinh lỗi dù mã nguồn của nó không hề thay đổi.
+- **Rủi ro khi `parent class` bổ sung phương thức mới:** Ở các bản cập nhật sau, lớp cha có thể thêm phương thức mới tác động trực tiếp lên dữ liệu nội bộ (ví dụ một phương thức mới để chèn phần tử) [[6]](#ref-6). Nếu `subclass` đang dựa vào việc ghi đè toàn bộ các phương thức hiện có để kiểm soát điều kiện hoặc bảo mật, phương thức mới bổ sung ở lớp cha sẽ trở thành lỗ hổng vì không bị lớp con chặn lại — điển hình là sự cố từng xảy ra khi `Hashtable` và `Vector` được tích hợp vào Java Collections Framework.
+- **Xung đột chữ ký và thay đổi nội bộ:** Ngay cả khi `subclass` không ghi đè mà chỉ định nghĩa thêm phương thức mới, rủi ro vẫn xảy ra nếu phiên bản mới của `parent class` tình cờ bổ sung một phương thức trùng tên và danh sách tham số: nếu khác kiểu trả về thì lớp con gặp lỗi biên dịch; nếu trùng cả kiểu trả về thì lớp con vô tình ghi đè phương thức mới mà không đáp ứng đúng hợp đồng của nó [[7]](#ref-7). Ngoài ra, việc lớp cha thay đổi thứ tự gọi hàm nội bộ hoặc thay đổi trạng thái các biến `protected` cũng dễ dàng phá vỡ các giả định ngầm mà lớp con đang dựa vào.
+
+**Rủi ro vượt ranh giới module/thư viện và hướng xử lý:** Kế thừa chỉ tương đối an toàn trong phạm vi nội bộ một *package* hoặc *module*, nơi cả `parent class` lẫn `subclass` đều do cùng một nhóm phát triển kiểm soát [[6]](#ref-6). Khi kế thừa vượt qua ranh giới thư viện hoặc *framework* (người viết lớp cha và người viết lớp con khác nhau), mọi bản cập nhật thư viện đều tiềm ẩn nguy cơ làm hỏng hệ thống phía người dùng. Hướng xử lý tổng quát là ưu tiên `Composition` kết hợp `Forwarding` thay cho `Inheritance`: đặt một thực thể của lớp nền làm thành phần `private` bên trong lớp mới và chỉ tương tác qua `public interface` của nó, giúp lớp mới hoàn toàn miễn nhiễm trước mọi thay đổi cài đặt nội bộ của lớp gốc. Chi tiết kiểm chứng thực nghiệm và quá trình refactor cho vấn đề này được trình bày tại mục 3.2.
+
+#### 3.1.3. Bùng nổ lớp con (`Subclass Explosion`)
+
+`Subclass Explosion` xảy ra khi một đối tượng có nhiều chiều biến thiên độc lập nhưng lại dùng `class inheritance` để tổ hợp các biến thể [[1]](#ref-1). Theo cơ chế `class inheritance`, số lượng `subclasses` cần thiết để bao phủ toàn bộ tổ hợp giữa các chiều biến thiên độc lập tăng theo tích Descartes, khiến cây phân cấp lớp phình to nhanh chóng mỗi khi bổ sung chiều thay đổi hoặc biến thể mới — như đã quan sát ở hai ví dụ `Game Character` (12 lớp lá) và `HCMC Public Transit` (6 lớp lá) trong Part 2.
+
+Không chỉ làm gia tăng số lượng lớp, `Subclass Explosion` còn kéo theo nhiều hệ lụy dây chuyền lên khả năng bảo trì mã nguồn:
+
+- **Trùng lặp mã nguồn chéo nhánh:** cùng một đoạn logic nghiệp vụ bị sao chép ở nhiều lớp lá thuộc các nhánh khác nhau; khi cần sửa lỗi hoặc cập nhật quy tắc, lập trình viên phải chỉnh sửa lặp lại ở nhiều nơi với nguy cơ bỏ sót cao (hiện tượng *shotgun surgery*).
+- **Hệ lụy từ `multiple inheritance`:** để tránh cây kế thừa đơn phình to, người thiết kế thường có xu hướng chuyển sang `multiple inheritance`, nhưng cách làm này lại dễ kéo theo *diamond problem* (mơ hồ thuộc tính hoặc phương thức, buộc phải xử lý phức tạp bằng `virtual inheritance`), làm cấu trúc phân cấp càng khó bảo trì.
+- **Cứng nhắc tại *run-time*:** mọi biến thể và tổ hợp bị khóa cứng tại *compile-time*, nên chỉ cần bổ sung thêm một tính năng tùy chọn phục vụ *run-time* cũng có thể khiến tổng số lớp lá bị nhân đôi ngay lập tức.
+
+Để phòng tránh `Subclass Explosion`, cần nhận diện sớm các trục thay đổi độc lập của bài toán, tách mỗi trục thành một `abstract interface` riêng biệt và lắp nối linh hoạt với nhau thông qua cơ chế `Composition`.
+
+<a id="part-3-2"></a>
+### 3.2. Nghiên cứu tình huống Refactoring: `Fragile Base Class Problem` (`TransactionLedger`)
+
+#### 3.2.1. Bối cảnh và thiết kế ban đầu theo hướng `Inheritance`
+
+Xét một phân hệ tài chính quản lý sổ cái giao dịch lưu trữ các bản ghi `Transaction` gồm mã định danh `id` và số tiền `amount`. Sổ cái gốc cung cấp 5 thao tác cơ bản gồm `addEntry`, `addBatch`, `getCount`, `getTotalAmount` và `clear`. Bộ phận kiểm toán cần bổ sung thành phần `AuditedLedger` giữ đầy đủ chức năng của sổ cái, đồng thời theo dõi độc lập hai chỉ số lũy kế là tổng số giao dịch (`auditedCount`) và tổng giá trị giao dịch (`auditedVolume`) đã được ghi nhận.
+
+Theo hướng tiếp cận `Inheritance`, thiết kế ban đầu cho `AuditedLedger` kế thừa công khai (`public inheritance`) từ lớp sổ cái gốc (`BaseLedger`) và ghi đè (`override`) hai phương thức thêm dữ liệu `addEntry` và `addBatch` để tự cộng dồn `auditedCount` và `auditedVolume` trước khi gọi lại phương thức tương ứng của lớp cha, như sơ đồ lớp giản lược tại Hình 9. Ở phiên bản `v1`, hệ thống hoạt động đúng như kỳ vọng.
+
+```mermaid
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Transaction {
+        <<struct>>
+        +id : string
+        +amount : double
+    }
+
+    class BaseLedger {
+        #entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class AuditedLedger {
+        -auditedCount : size_t
+        -auditedVolume : double
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getAuditedCount() size_t
+        +getAuditedVolume() double
+    }
+
+    BaseLedger <|-- AuditedLedger
+    BaseLedger ..> Transaction : stores
+    note for BaseLedger "V1: addBatch() inserts directly | V2: addBatch() calls this->addEntry(tx)"
+```
+
+*Hình 9. Sơ đồ lớp thiết kế `TransactionLedger` theo hướng `Inheritance` minh họa hai phiên bản `BaseLedger`.*
+
+#### 3.2.2. Bằng chứng lỗi khi lớp cơ sở thay đổi nội bộ
+
+Sau một thời gian vận hành, sổ cái gốc được nâng cấp lên phiên bản `v2` mà không hề thay đổi `public interface` cũng như không chỉnh sửa bất kỳ dòng mã nào trong `AuditedLedger`. Nhằm gom logic kiểm tra và lưu trữ giao dịch về một mối duy nhất, tác giả lớp cha sửa cài đặt nội bộ của `BaseLedgerV2::addBatch` thành vòng lặp gọi `this->addEntry(tx)` (*self-use*), thay vì tự đẩy phần tử trực tiếp vào `entries` như ở `BaseLedgerV1::addBatch` (Đoạn mã 7; mã nguồn đầy đủ tại `src/part3_transaction/inheritance/`).
+
+```cpp
+// BaseLedgerV1: chen truc tiep vao vector noi bo
+void BaseLedgerV1::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        if (tx.amount > 0)
+            this->entries.push_back(tx);
+    }
+}
+
+// BaseLedgerV2: tai su dung noi bo bang self-use this->addEntry(tx)
+void BaseLedgerV2::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        this->addEntry(tx);
+    }
+}
+
+// AuditedLedgerV2 giu nguyen logic nhu AuditedLedgerV1
+void AuditedLedgerV2::addEntry(const Transaction& tx) {
+    if (tx.amount > 0) {
+        auditedCount++;
+        auditedVolume += tx.amount;
+        BaseLedgerV2::addEntry(tx);
+    }
+}
+
+void AuditedLedgerV2::addBatch(const vector<Transaction>& batch) {
+    for (const auto& tx : batch) {
+        if (tx.amount > 0) {
+            auditedCount++;
+            auditedVolume += tx.amount;
+        }
+    }
+    BaseLedgerV2::addBatch(batch);
+}
+```
+
+*Đoạn mã 7: So sánh cài đặt `addBatch` giữa `BaseLedgerV1` và `BaseLedgerV2` cùng phần ghi đè không đổi của `AuditedLedgerV2` trong `src/part3_transaction/inheritance/transaction_inheritance.cpp`.*
+
+Khi nạp một lô gồm 3 giao dịch hợp lệ (`TX01: 100.00`, `TX02: 200.00`, `TX03: 300.00`; kỳ vọng `Count = 3`, `Volume = 600.00`), thiết kế `Inheritance` đạt `[PASS]` với `BaseLedgerV1` nhưng lập tức `[FAIL]` với `BaseLedgerV2` do cơ chế `virtual` (*dynamic dispatch*) khiến `BaseLedgerV2::addBatch` gọi ngược về `AuditedLedgerV2::addEntry`, dẫn tới lỗi ghi nhận kiểm toán gấp đôi (`Audited# = 6`, `AuditedVol = 1200.00`, trong khi số phần tử thực lưu trong sổ cái vẫn là `Stored# = 3`, `StoredVol = 600.00`). Kết quả thực thi thực tế của `inheritance_ledger.exe` được ghi nhận tại Hình 10.
+
+![Console output thật của thiết kế Inheritance cho TransactionLedger](./Ảnh/Console_output_P3_Inheritance.png)
+
+*Hình 10. Kết quả thực thi thực tế chứng minh lỗi ghi nhận gấp đôi trên `BaseLedgerV2` của thiết kế `Inheritance` (`inheritance_ledger.exe`).*
+
+#### 3.2.3. Thiết kế Refactor theo hướng `Composition`
+
+Để loại bỏ phụ thuộc *self-use*, thiết kế được tái cấu trúc bằng cách tách một *interface* thuần ảo (`pure abstract class`) là `ILedger` khai báo 5 thao tác chuẩn của sổ cái. Cả hai phiên bản sổ cái nền (`LedgerV1`, `LedgerV2`) lẫn `AuditedLedger` đều cài đặt `ILedger`, nhưng thay vì kế thừa triển khai, `AuditedLedger` chứa một thành phần `private` kiểu `std::unique_ptr<ILedger> inner` và chuyển tiếp (`Forwarding`) mọi thao tác xuống đối tượng bên trong (Hình 11).
+
+```mermaid
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Transaction {
+        <<struct>>
+        +id : string
+        +amount : double
+    }
+
+    class ILedger {
+        <<interface>>
+        +addEntry(tx : Transaction)*
+        +addBatch(batch : vector~Transaction~)*
+        +getCount()* size_t
+        +getTotalAmount()* double
+        +clear()*
+    }
+
+    class LedgerV1 {
+        -entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class LedgerV2 {
+        -entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class AuditedLedger {
+        -inner : unique_ptr~ILedger~
+        -auditedCount : size_t
+        -auditedVolume : double
+        +AuditedLedger(ledger : unique_ptr~ILedger~)
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+        +getAuditedCount() size_t
+        +getAuditedVolume() double
+    }
+
+    ILedger <|.. LedgerV1
+    ILedger <|.. LedgerV2
+    ILedger <|.. AuditedLedger
+    AuditedLedger *-- ILedger : forwards
+    ILedger ..> Transaction : stores
+```
+
+*Hình 11. Sơ đồ lớp thiết kế `TransactionLedger` sau khi refactor sang `Composition` và `Forwarding`.*
+
+Trong thiết kế mới, khi `AuditedLedger::addBatch` cộng dồn `auditedCount`/`auditedVolume` rồi gọi `inner->addBatch(batch)`, dù `LedgerV2::addBatch` bên trong có gọi `this->addEntry(tx)` thì con trỏ `this` lúc này hoàn toàn thuộc về `LedgerV2`, không quay ngược lại `AuditedLedger::addEntry` (Đoạn mã 8; mã nguồn đầy đủ tại `src/part3_transaction/composition/`).
+
+```cpp
+AuditedLedger::AuditedLedger(unique_ptr<ILedger> ledger)
+    : inner(move(ledger)) {
+}
+
+void AuditedLedger::addEntry(const Transaction& tx) {
+    if (inner && tx.amount > 0) {
+        auditedCount++;
+        auditedVolume += tx.amount;
+        inner->addEntry(tx);
+    }
+}
+
+void AuditedLedger::addBatch(const vector<Transaction>& batch) {
+    if (inner) {
+        double total = 0;
+        for (const auto& tx : batch) {
+            if (tx.amount > 0) {
+                auditedCount++;
+                total += tx.amount;
+            }
+        }
+        auditedVolume += total;
+        inner->addBatch(batch);
+    }
+}
+
+size_t AuditedLedger::getCount() const {
+    return inner ? inner->getCount() : 0;
+}
+
+double AuditedLedger::getTotalAmount() const {
+    return inner ? inner->getTotalAmount() : 0.0;
+}
+
+void AuditedLedger::clear() {
+    if (inner) {
+        inner->clear();
+    }
+    auditedCount = 0;
+    auditedVolume = 0.0;
+}
+```
+
+*Đoạn mã 8: Cài đặt `AuditedLedger` dựa trên `Composition` và các phương thức `Forwarding` trong `src/part3_transaction/composition/transaction_composition.cpp`.*
+
+Chạy lại đúng cùng bộ kiểm thử với lô 3 giao dịch (`100.00 + 200.00 + 300.00`), thiết kế `Composition` đạt `[PASS]` (`Stored# = 3`, `StoredVol = 600.00`, `Audited# = 3`, `AuditedVol = 600.00`) trên cả `LedgerV1` lẫn `LedgerV2` (Hình 12).
+
+![Console output thật của thiết kế Composition cho TransactionLedger](./Ảnh/Console_output_P3_Composition.png)
+
+*Hình 12. Kết quả thực thi thực tế xác nhận thiết kế `Composition` vượt qua kiểm thử trên cả `LedgerV1` lẫn `LedgerV2` (`composition_ledger.exe`).*
+
+#### 3.2.4. Đánh giá cải thiện và đánh đổi của thiết kế mới
+
+**Những điểm cải thiện:** Thiết kế refactor giúp `AuditedLedger` hoàn toàn miễn nhiễm trước các thay đổi *self-use* bên trong sổ cái nền, tách biệt rạch ròi trách nhiệm kiểm toán khỏi cơ chế lưu trữ. Đồng thời, nhờ phụ thuộc vào *interface* `ILedger`, `AuditedLedger` có thể bọc thêm bất kỳ cài đặt `ILedger` nào bổ sung trong tương lai cũng như dễ dàng thay bằng `Test Doubles` phục vụ kiểm thử đơn vị [[3]](#ref-3).
+
+**Những điểm trở nên phức tạp và dài dòng hơn:** Đổi lại sự an toàn đó, quá trình cài đặt mã nguồn ban đầu trở nên dài dòng hơn do phải viết tay các phương thức chuyển tiếp (`Forwarding`) cho những thao tác nằm ngoài phạm vi nghiệp vụ kiểm toán như `getCount()`, `getTotalAmount()` và `clear()`. Bên cạnh đó, cấu trúc chương trình phải tách thêm *abstract interface* `ILedger`, quản lý truyền quyền sở hữu đối tượng qua `std::unique_ptr<ILedger>` kết hợp `std::move(...)`, và phải kiểm tra điều kiện `if (inner)` ở từng phương thức để phòng tránh lỗi truy cập `nullptr`.
 
 ---
 
 <a id="part-4"></a>
 ## Part 4 – Critical Thinking and Trade-offs
 
-<!-- TODO: Thảo luận 6 câu hỏi tư duy phản biện & trade-offs kèm ví dụ minh họa. -->
+<a id="part-4-1"></a>
+### 4.1. `Composition` có luôn tốt hơn `Inheritance` không?
+
+Trong xuyên suốt báo cáo này, phần lớn các ví dụ đối chiếu giữa thiết kế `Inheritance-based` và `Composition-based` đều đi theo hướng dùng `Composition` để khắc phục các hạn chế của `Inheritance`. Tuy nhiên, sau mỗi lần tái cấu trúc thiết kế, dễ thấy việc giải quyết các nhược điểm của `Inheritance` luôn đòi hỏi `Composition` phải trả giá bằng những đánh đổi nhất định.
+
+Vì vậy, dù nguyên lý là *Composition over Inheritance*, quan điểm cho rằng **`Composition` luôn tốt hơn `Inheritance`** là hoàn toàn sai lệch. Mọi phương pháp và nguyên lý thiết kế đều gắn với điều kiện áp dụng cụ thể; tùy vào ràng buộc bài toán, đặc thù dữ liệu đầu vào và mức độ biến động của logic nghiệp vụ mà một hướng tiếp cận sẽ phù hợp hơn hướng còn lại. Trong các hệ thống phần mềm thực tế gồm nhiều phân hệ nghiệp vụ độc lập, lập trình viên thường phối hợp đồng thời nhiều cơ chế và nguyên lý để đạt cân bằng tốt nhất. Chẳng hạn, với trò chơi nhập vai (RPG) nơi nhân vật thay đổi hành vi liên tục trong thời gian ngắn, `Composition` mang lại ưu thế rõ rệt; ngược lại, với các mini-game (như cờ caro, trò chơi bài) có quy tắc nhất quán và cố định, việc tổ chức qua một cây `Inheritance` nông lại thuận tiện, đơn giản và trực quan hơn.
+
+<a id="part-4-2"></a>
+### 4.2. Những nhược điểm của `Composition`
+
+Khi lựa chọn thiết kế dựa trên `Composition`, hệ thống cần chấp nhận bốn nhóm hạn chế chính sau:
+
+- **`Forwarding` boilerplate:** Đặc thù của `Composition` đòi hỏi phải dự trù và cài đặt các `interface` cùng nhiều phương thức chuyển tiếp không trực tiếp thuộc về logic nghiệp vụ chính, làm tăng chi phí thiết kế và độ dài mã nguồn ban đầu (ví dụ: lớp `AuditedLedger` ở mục 3.2 phải viết tay các hàm chuyển tiếp `getCount()`, `getTotalAmount()` và `clear()` sang `inner`).
+- **Khó đọc luồng thực thi tĩnh:** Hệ thống gồm nhiều đối tượng nhỏ kết nối qua `interface`, nên hành vi thực tế chỉ được xác định tại *run-time*, gây khó khăn khi truy vết mã nguồn tĩnh và làm *call stack* sâu hơn lúc gỡ lỗi [[1]](#ref-1). Điều này thể hiện rõ khi truy vết chuỗi bọc `DocumentManager` → `CompressionStorage` → `EncryptionStorage` → `CloudStorage` ở mục 2.2: trên mã nguồn tĩnh chỉ thấy lời gọi `IStorage::save()`, phải kiểm tra cách lắp ráp tại *run-time* mới xác định được thứ tự bọc thực sự.
+- **Chi phí *indirection* và quản lý vòng đời trong C++:** Việc tách thành phần kéo theo nhu cầu dùng con trỏ thông minh (`std::unique_ptr`, `std::shared_ptr`), truyền quyền sở hữu bằng `std::move`, kiểm tra `nullptr` (như `unique_ptr<ILedger> inner` và điều kiện `if (inner)` trong `AuditedLedger` ở mục 3.2), cùng chi phí cấp phát bộ nhớ và gọi hàm gián tiếp.
+- **Vấn đề `self` (*SELF problem* trong `Delegation`):** Khi đối tượng được bọc bên trong cần truyền chính đối tượng bao ngoài làm *callback* hoặc tham chiếu ngược (`this`), cơ chế *wrapper* thuần túy không tự nhận biết được lớp vỏ đang bọc nó [[6]](#ref-6)].
+
+<a id="part-4-3"></a>
+### 4.3. Lạm dụng `Composition` có làm thiết kế phức tạp không cần thiết?
+
+Việc lạm dụng `Composition` hoàn toàn có thể khiến kiến trúc trở nên cồng kềnh một cách không cần thiết — hiện tượng thường được gọi là *over-engineering* hoặc *over-abstraction*. Dấu hiệu điển hình là áp dụng `Composition` một cách máy móc: tách `interface` cho những hành vi vốn cố định không bao giờ thay đổi, hoặc tạo ra các lớp con, lớp bọc gần như rỗng chỉ để chuyển tiếp lời gọi qua nhiều tầng. Cách làm này vừa đội chi phí xây dựng ban đầu, vừa cản trở việc bảo trì, sửa chữa và nâng cấp về sau — đi ngược lại chính mục tiêu linh hoạt mà `Composition` hướng tới.
+
+Trong thực tế, một hệ thống phần mềm thường được phát triển, duy trì và nâng cấp qua nhiều nhóm kỹ sư khác nhau theo thời gian; một thiết kế trừu tượng hóa quá mức sẽ làm tăng chi phí đọc hiểu và nâng cao rủi ro phát sinh lỗi cho các đội ngũ kế thừa. Trong kịch bản `HCMC Public Transit` ở mục 2.3, nếu tách thực thể `Citizen` thành một `abstract interface` `ICitizen` với 3 lớp con gần như rỗng chỉ để phân loại nhóm ưu tiên thay vì lưu bằng thuộc tính `enum class CitizenGroup`, thiết kế sẽ rơi đúng vào lỗi *over-engineering* này. Do đó, cần dự trù đúng mức độ biến thiên thực tế trước khi quyết định tách lớp trừu tượng.
+
+<a id="part-4-4"></a>
+### 4.4. Khi nào `Inheritance` là lựa chọn thiết kế phù hợp?
+
+Cần phân biệt hai vai trò của `Inheritance` để đánh giá đúng phạm vi áp dụng: thứ nhất, **`interface inheritance`** gần như luôn cần thiết nhằm hiện thực hóa `Polymorphism` và đóng vai trò nền tảng cho chính `Composition` [[1]](#ref-1)]. Thứ hai, **`class inheritance`** (`implementation inheritance`) vẫn là lựa chọn hợp lý và gọn nhẹ khi bài toán thỏa đồng thời các điều kiện sau:
+
+- **Quan hệ `IS-A` hành vi bền vững:** Tồn tại quan hệ `IS-A` thật sự về mặt hành vi và tuân thủ chặt chẽ `LSP` [[5]](#ref-5)], tránh bẫy trực giác hình học như `Square : public Rectangle`.
+- **Phân cấp nông và nằm trong cùng phạm vi kiểm soát:** Cây kế thừa có độ sâu nhỏ, các lớp nằm trong cùng một *module* hoặc cùng nhóm phát triển quản lý, và `parent class` được thiết kế, tài liệu hóa chủ đích cho việc mở rộng [[6]](#ref-6)].
+- **Áp dụng cho mẫu `Template Method`:** Lớp cha cố định khung thuật toán tổng quát còn lớp con chỉ ghi đè 1–2 bước biến thiên nhỏ (ví dụ: trình phân tích tệp theo khung đọc *header* → phân tích thân → đóng tệp, hoặc hệ thống phân cấp ngoại lệ `std::exception` trong C++) [[1]](#ref-1)].
+
+<a id="part-4-5"></a>
+### 4.5. Mối liên hệ giữa `Composition` với `Strategy` và `Decorator`
+
+Theo Gamma et al. [[1]](#ref-1)], **`Decorator`** (*Wrapper*) có mục đích gắn thêm các trách nhiệm bổ trợ cho một đối tượng một cách linh động, đóng vai trò giải pháp thay thế linh hoạt cho việc tạo `subclass` nhằm mở rộng tính năng. Trong khi đó, **`Strategy`** (*Policy*) định nghĩa một họ các thuật toán, đóng gói từng thuật toán riêng biệt và cho phép chúng hoán đổi linh hoạt cho nhau (*interchangeable*) một cách độc lập với *client* sử dụng nó.
+
+Về mặt cấu trúc, cả hai *design patterns* này đều kết hợp **`interface inheritance` và `object composition`** để tránh `Subclass Explosion` và cho phép thay đổi hành vi tại *run-time*. Tuy nhiên, chúng khác nhau rõ rệt về mục đích tổ chức và đi kèm các đánh đổi riêng:
+
+- **`Strategy`:** Thiết lập quan hệ 1–1 giữa lớp ngữ cảnh (*Context*) và `IStrategy` nhằm **thay thế trọn vẹn** một thuật toán hoặc hành vi bên trong (ví dụ: `Character` đổi `IMoveBehavior` hoặc `TransitTrip` đổi `ICitySubsidyPolicy` ở Part 2). Đánh đổi của mẫu này là làm tăng số lượng lớp chiến lược và buộc *client* phải hiểu sự khác biệt giữa các chiến lược để chọn đúng đối tượng phù hợp [[1]](#ref-1)].
+- **`Decorator`:** Áp dụng *recursive composition* — lớp bọc vừa cài đặt chung `interface` với đối tượng gốc, vừa giữ một tham chiếu tới chính `interface` đó để **cộng dồn trách nhiệm theo nhiều lớp** (ví dụ: `StorageDecorator` bọc nén và mã hóa quanh `CloudStorage` ở mục 2.2, hoặc `AuditedLedger` bọc quanh `ILedger` ở mục 3.2). Đánh đổi đi kèm là phát sinh nhiều đối tượng nhỏ có hình thức tương tự nhau tại *run-time* và hành vi hệ thống nhạy cảm với thứ tự bọc lớp [[1]](#ref-1)].
+
+<a id="part-4-6"></a>
+### 4.6. Vai trò của `Composition` đối với `OCP` và `DIP`
+
+Theo Robert C. Martin [[5]](#ref-5)], **`Open/Closed Principle (OCP)`** quy định các thực thể phần mềm (*classes*, *modules*, *functions*...) nên mở cho việc mở rộng (*open for extension*) nhưng đóng đối với sửa đổi (*closed for modification*), tức hạn chế chỉnh sửa mã nguồn nội tại đã ổn định. Còn **`Dependency Inversion Principle (DIP)`** nêu hai quy tắc: (1) các mô-đun cấp cao không nên phụ thuộc vào các mô-đun cấp thấp mà cả hai đều nên phụ thuộc vào *abstractions*; (2) *abstractions* không nên phụ thuộc vào chi tiết cài đặt (*details*), mà chi tiết phải phụ thuộc vào *abstractions*.
+
+Cơ chế `Composition` hỗ trợ trực tiếp cho việc tuân thủ cả hai nguyên lý này:
+
+- **Đối với `OCP`:** Mô-đun điều phối trở nên đóng đối với sửa đổi vì các phần nghiệp vụ dễ biến thiên đã được tách rời sang các thành phần *composed*; khi cần bổ sung biến thể mới, lập trình viên chỉ cần thêm lớp mới cài đặt đúng `interface` hiện có. Chẳng hạn, trong kịch bản `HCMC Public Transit` (mục 2.3), việc bổ sung `WaterBusOperator` hay `HolidaySubsidyPolicy` hoàn toàn không đòi hỏi sửa đổi hàm `TransitTrip::calculateFare()`.
+- **Đối với `DIP`:** Cả mô-đun cấp cao lẫn mô-đun cấp thấp đều cùng phụ thuộc vào một tầng trừu tượng chung (`pure abstract class`), loại bỏ sự phụ thuộc trực tiếp vào lớp cài đặt cụ thể. Khi kết hợp `Composition` với tiêm phụ thuộc (*Dependency Injection* thông qua *constructor* hoặc *setter*), nguyên lý `DIP` được chuyển hóa thành cấu trúc mã nguồn thực thi được — như `DocumentManager` và `CloudStorage` cùng phụ thuộc vào `IStorage` (mục 2.2), hay `AuditedLedger` và `LedgerV2` cùng phụ thuộc vào `ILedger` (mục 3.2).
 
 ---
 
+<!-- Part 5 được sao chép nguyên văn 100% từ bài viết của sinh viên trên Notion, không biên tập bằng AI -->
 <a id="part-5"></a>
 ## Part 5 – Personal Conclusion
 
-<!-- Sinh viên tự viết hoàn toàn không sử dụng AI theo quy định đề bài. -->
+### What are the most important lessons you learned?
+
+Qua quá trình research, xây dựng nội dung và biên tập bài báo cáo này, em học được thêm các kiến thức về hai cơ chế quan trọng của OOP là Inheritance và Composition, không chỉ về lý thuyết (các khái niệm, định nghĩa…) mà còn là những dẫn chứng, minh họa và các cơ chế nhỏ bên trong mỗi hướng thiết kế (syntax, cấu trúc…). Quá trình tìm hiểu để xây dựng nội dung cũng giúp em tiếp cận nhiều đầu sách hay mà nếu không có bài báo cáo này, có thể em đã không bao giờ tìm đọc đến; trong đó 2 nguồn mà em thích là cuốn Design Patterns của GoF và cuốn Working Effectively with Legacy Code của Michael Feathers, đồng thời em còn tìm hiểu được thêm các nội dung về quy trình kiểm thử phần mềm qua quyển xUnit Test Patterns của Gerard Meszaros.
+
+Trong đó, điều đắt giá nhất mà em đúc kết được là *không một nguyên lý thiết kế nào là toàn diện*, đối với đặc thù của từng bài toán, việc chọn đúng nguyên lý thiết kế phù hợp chính là bước đầu để có thể xây dựng được một hệ thống không chỉ cho ra được kết quả mong đợi, mà còn đảm bảo tính bền vững, dễ bảo trì / cập nhật. Hiểu thêm về các nguyên lý, ưu và nhược điểm, các lợi ích và đánh đổi cần thiết của mỗi phương pháp là chìa khóa giúp em hiểu rõ hơn cách một chương trình được xây dựng từ một bài toán thực tiễn tổng quát.
+
+### What signs would make you reconsider an inheritance-based design?
+
+Em sẽ cân nhắc lại hoặc chuyển đổi một thiết kế hướng inheritance sang hướng khác khi nhận thấy các dấu hiệu cảnh báo sau:
+
+- **Bùng nổ lớp con (*Class Explosion*):** Khi bài toán phát sinh nhiều chiều biến thiên độc lập cần kết hợp chéo, số lượng lớp con ở các tầng dưới của cây kế thừa tăng theo cấp số nhân, gây khó khăn cho việc mở rộng và bảo trì.
+- **Vi phạm nguyên lý LSP:** Khi lớp con buộc phải *override* các phương thức kế thừa chỉ để để trống hoặc ném ra ngoại lệ vì không phù hợp. Đây là dấu hiệu rõ ràng nhất cho thấy các thành phần không thực sự có quan hệ *IS-A* về mặt hành vi.
+- **Xuất hiện dấu hiệu *Fragile Base Class*:** Khi một thay đổi nhỏ trong chi tiết cài đặt nội bộ của parent class (dù không đổi *public signature*) lại vô tình làm sai lệch hành vi hoặc gây lỗi ở các lớp con dù mã nguồn của lớp con không hề bị đụng tới.
+- **Nhu cầu thay đổi hành vi linh hoạt tại *run-time*:** Khi một đối tượng cần chuyển đổi vai trò hoặc trạng thái trong suốt vòng đời của nó. Vì kế thừa cố định mối quan hệ ngay từ *compile-time*, thiết kế này sẽ trở nên cứng nhắc nếu bài toán đòi hỏi sự linh hoạt lúc chạy.
+- **Kế thừa chỉ để tận dụng mã nguồn hoặc sinh ra lớp con rỗng:** Khi việc kế thừa chỉ nhằm tái sử dụng lại một vài hàm tiện ích của lớp cha mà không có mối liên hệ bản chất, hoặc khi các lớp con được tách ra gần như không có hành vi đặc thù nào (chỉ đóng vai trò phân loại), dễ dẫn đến tình trạng *over-engineering*.
+
+### What guidelines would you follow when deciding between inheritance and composition?
+
+Một cách tổng quát, cả inheritance và composition đều bắt nguồn từ nhu cầu tái sử dụng mã nguồn. Do đó, bước đầu tiên và quan trọng nhất là xác định xem mục đích tái sử dụng là chia sẻ hay đa hình. Trong trường hợp để xử lý bài toán đề ra em chỉ cần tái sử dụng logic/code của một lớp khác mà không cần quan tâm quan hệ subtyping, lựa chọn composition sẽ được ưu tiên.
+
+Đối với những bài toán đòi hỏi đa hình, bước tiếp theo là phải kiểm tra quan hệ ngữ nghĩa giữa các thành phần của mã nguồn và nguyên lý LSP. Lựa chọn sử dụng inheritance chỉ xứng đáng khi quan hệ giữa các thành phần thực sự là IS-A về mặt hành vi và subclassing không vi phạm LSP, nếu ngược lại, composition vẫn là lựa chọn đáng triển khai hơn.
+
+Về ranh giới kiểm soát, nếu parent class và subclasses khác ranh giới hoặc do các nhóm phát triển khác nhau quản lý (kế thừa thư viện/framework), rủi ro dính Fragile Base Class Problem cao thì composition kết hợp với forwarding là lựa chọn an toàn hơn cho hệ thống.
+
+Nếu có thể xác định được rằng parent class được thiết kế và tài liệu hóa rõ ràng cho mục đích mở rộng thì có thể sử dụng inheritance, ngược lại nếu nó là một concrete class và không hề có cam kết về chi tiết cài đặt nội bộ (tức có thể thay đổi về sau) thì lựa chọn composition.
+
+Một tiêu chí quan trọng khác để lựa chọn chính là tính linh hoạt tại run-time. Nếu chương trình đòi hỏi việc thay đổi hành vi linh hoạt thì chọn composition. Ngược lại nếu quan hệ giữa các thành phần được xác định tĩnh, không cần thay đổi thì inheritance sẽ dễ triển khai và cũng trực quan hơn.
+
+Thực tế trong quá trình viết bài báo cáo này, em đã gặp phải một trường hợp cần so sánh các đánh đổi giữa việc nên lựa chọn inheritance hay composition tại kịch bản HCMC Public Transit Fare & Subsidy System của Part 2. Cụ thể:
+
+> Thực chất đối tượng Citizen có 2 cách triển khai khác nhau là (1) kết hợp class Citizen và enum class CitizenGroup để phân loại hoặc (2) dùng abstract class ICitizen làm interface với 3 subclasses tương ứng phân nhóm ưu tiên. Việc hệ thống được triển khai theo hướng nào dựa trên suy luận về đánh đổi thực tế như sau.
+>
+> Dù vẫn vận hành theo thời gian thực, song, đặc thù hệ thống công không thường tiếp nhận các thay đổi trạng thái diễn ra liên tục theo từng mili-giây như game; trong bài toán này, phạm vi ta xét là từng lượt đi đã được xác định danh tính từ trước (theo giả định 3), không thể có chuyện 1 hành khách vừa lên xe buýt là sinh viên, 20 phút sau lên metro đã trở thành người lớn tuổi. Theo hướng suy luận đó, triển khai cách (2) thể hiện rõ ràng sự phân nhóm của công dân.
+>
+> Thế nhưng hệ thống vẫn được triển khai theo cách (1) là bởi hệ thống công là một hệ thống vận hành liên tục dài hạn và với khoảng thời gian đủ dài, một công dân sẽ dần thay đổi nhóm ưu tiên mà người đó thuộc về. Việc lưu nhóm ưu tiên thành một thuộc tính như cách (1) ngược lại giúp bảo toàn tối đa danh tính của công dân, giảm thiểu chi phí quản lý. Hơn nữa, cách tách lớp của (2) sẽ tạo ra 3 subclasses gần như rỗng, chỉ đóng vai trò xác định đối tượng ưu tiên, phạm phải lỗi over-engineering thường thấy khi ta cố gắng tối ưu hóa một hệ thống quá mức.
 
 ---
 
@@ -1080,22 +1424,35 @@ Nhìn xuyên suốt cả 3 kịch bản trải trên 3 lĩnh vực khác nhau �
 - <a id="ref-2"></a>**[2]** S. Meyers, *Effective C++: 55 Specific Ways to Improve Your Programs and Designs*, 3rd ed., Addison-Wesley, 2005. ISBN: `0-321-33487-6`. *(Ch. 6, Item 32, p. 150; Item 38.)*
 - <a id="ref-3"></a>**[3]** G. Meszaros, *xUnit Test Patterns: Refactoring Test Code*, Addison-Wesley Professional, 2007. ISBN-13: `978-0131495050`. *(Ch. 23, Test Double Patterns.)*
 - <a id="ref-4"></a>**[4]** M. C. Feathers, *Working Effectively with Legacy Code*, Prentice Hall, 2004. ISBN-13: `978-0131177055`. *(Part I, Ch. 4, The Seam Model.)*
-
-<!-- TODO: Bổ sung đủ tối thiểu 6 nguồn tham khảo (≥ 2 nguồn uy tín) và xác nhận đã tự mở đọc trong AI_using_log.md. -->
+- <a id="ref-5"></a>**[5]** R. C. Martin, *Agile Software Development, Principles, Patterns, and Practices*, Prentice Hall, 2002. ISBN-13: `978-0135974445`. *(LSP, OCP, DIP.)*
+- <a id="ref-6"></a>**[6]** J. Bloch, *Effective Java*, 3rd ed., Addison-Wesley, 2017/2018. ISBN-13: `978-0-13-468599-1`. *(Item 18: Favor composition over inheritance.)*
+- <a id="ref-7"></a>**[7]** L. Mikhajlov and E. Sekerinski, "A Study of the Fragile Base Class Problem," *ECOOP '98 — Object-Oriented Programming*, Springer LNCS Vol. 1445, pp. 355–382, 1998. DOI: `10.1007/BFb0054099`.
+- <a id="ref-8"></a>**[8]** B. H. Liskov and J. M. Wing, "A Behavioral Notion of Subtyping," *ACM Transactions on Programming Languages and Systems (TOPLAS)*, Vol. 16, No. 6, pp. 1811–1841, 1994. DOI: `10.1145/197320.197383`.
 
 ---
 
 <a id="glossary"></a>
 ## Phụ lục – Danh mục Thuật ngữ & Từ viết tắt (Glossary)
 
-<!-- TODO: Hoàn thiện bảng thuật ngữ (~0.5–1 trang) gồm các thuật ngữ tiếng Anh và từ viết tắt dùng xuyên suốt báo cáo. -->
-
 | Thuật ngữ / Viết tắt | Nghĩa đầy đủ / Giải thích ngắn |
 |---|---|
 | `OOP` | Object-Oriented Programming (Lập trình hướng đối tượng) |
-| `OCP` | Open/Closed Principle |
-| `DIP` | Dependency Inversion Principle |
-| `LSP` | Liskov Substitution Principle |
+| `LSP` | Liskov Substitution Principle (Nguyên lý thay thế Liskov: đối tượng lớp con thay thế được lớp cha mà không làm sai lệch chương trình) |
+| `OCP` | Open/Closed Principle (Nguyên lý đóng/mở: mở cho mở rộng, đóng với sửa đổi) |
+| `DIP` | Dependency Inversion Principle (Nguyên lý đảo ngược phụ thuộc: mô-đun cấp cao và cấp thấp cùng phụ thuộc vào abstraction) |
+| `Inheritance` | Cơ chế kế thừa giữa lớp cha và lớp con, gồm `class inheritance` (kế thừa cài đặt) và `interface inheritance` (kế thừa giao diện/subtyping) |
+| `Composition` | Cơ chế lắp ghép đối tượng (`object composition`, quan hệ `HAS-A`) bằng cách chứa tham chiếu/đối tượng thành phần |
+| `Encapsulation` | Tính đóng gói: che giấu trạng thái và chi tiết cài đặt nội bộ, chỉ giao tiếp qua `public interface` |
+| `Polymorphism` | Tính đa hình: cho phép tương tác đồng nhất nhiều kiểu cụ thể qua một `interface` hoặc `abstract class` chung |
+| `Delegation` | Cơ chế ủy quyền: đối tượng nhận yêu cầu chuyển giao việc thực thi sang một đối tượng thành phần (`helper`/`delegate`) |
+| `Forwarding` | Kỹ thuật chuyển tiếp lời gọi phương thức của lớp bao ngoài sang đối tượng được bọc bên trong (`inner`) |
+| `Tight coupling` | Sự phụ thuộc chặt giữa các thành phần/lớp, khiến thay đổi nội bộ ở một nơi dễ kéo theo lỗi hoặc phải sửa nhiều nơi khác |
+| `White-box / Black-box reuse` | Tái sử dụng hộp trắng (kế thừa thấy chi tiết bên trong lớp cha) vs. tái sử dụng hộp đen (kết hợp chỉ giao tiếp qua `public interface`) |
+| `Fragile Base Class Problem` | Hiện tượng sửa đổi nội bộ lớp cha (không đổi chữ ký công khai) làm hỏng hành vi lớp con đã kiểm thử |
+| `Self-use` | Việc một phương thức trong lớp cha gọi nội bộ phương thức `virtual` khác của chính nó (`this->method()`), dễ gây lỗi khi lớp con ghi đè |
+| `Subclass Explosion` | Sự bùng nổ số lượng lớp con theo tích Descartes khi tổ hợp nhiều chiều biến thiên độc lập bằng `class inheritance` |
+| `Test Double` & `Object Seam` | Đối tượng giả lập dùng thay thế phụ thuộc thật khi kiểm thử (`Stub`, `Fake`, `Mock`) tại điểm nối hoán đổi được bằng `Composition` |
+| `Over-engineering` | Thiết kế phức tạp hoặc trừu tượng hóa quá mức cần thiết so với độ biến thiên thực tế của bài toán |
 
 ---
 
@@ -1104,8 +1461,8 @@ Nhìn xuyên suốt cả 3 kịch bản trải trên 3 lĩnh vực khác nhau �
 
 ```text
 I used AI tools for this assignment.
-Tools used: ____________________
-How I used them (1-3 sentences): ____________________
+Tools used: Antigravity
+How I used them (1-3 sentences): I used Antigravity to suggest academic references, critique my Notion drafts and C++ designs, generate minimal boilerplate/test drivers for Part 3, and format my own notes into Markdown and LaTeX. I verified all cited sources, implemented the core C++ logic myself, and compiled and ran all submitted programs.
 I checked all references and ran all submitted code. Part 5 is my own writing.
-Name / Student ID / Date: Trần Lê Hưng / 25120332 / [YYYY-MM-DD]
+Name / Student ID / Date: Trần Lê Hưng / 25120332 / 2026-12-11
 ```

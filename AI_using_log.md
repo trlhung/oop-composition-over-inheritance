@@ -17,8 +17,11 @@
 | 2 | S. Meyers — *Effective C++: 55 Specific Ways to Improve Your Programs and Designs*, 3rd ed. (2005) | ISBN: `0-321-33487-6` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Ch. 6: Item 32 p. 150; Item 38)* |
 | 3 | G. Meszaros — *xUnit Test Patterns: Refactoring Test Code* (2007) | ISBN-13: `978-0131495050` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Ch. 23, Test Double Patterns)* |
 | 4 | M. C. Feathers — *Working Effectively with Legacy Code* (2004) | ISBN-13: `978-0131177055` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Part I, Ch. 4, The Seam Model)* |
-| 5 | J. Bloch — *Effective Java*, 3rd ed. (2017 / copyright 2018) | ISBN-13: `978-0-13-468599-1` | Book (Authoritative) | `[ ]` Chưa mở đọc *(AI gợi ý cho mục 1.2 / 1.4 / Part 3 — Item 18)* |
-| 6 | B. Stroustrup and H. Sutter — *C++ Core Guidelines* | https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines | Official Language Docs | `[ ]` Chưa mở đọc *(đã lưu trong Notion Resources; AI gợi ý C.120, C.121, C.129)* |
+| 5 | R. C. Martin — *Agile Software Development, Principles, Patterns, and Practices* (2002) | ISBN-13: `978-0135974445` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Sinh viên xác nhận đã đọc ở báo cáo trước; dùng cho LSP, OCP, DIP)* |
+| 6 | J. Bloch — *Effective Java*, 3rd ed. (2017 / copyright 2018) | ISBN-13: `978-0-13-468599-1` | Book (Authoritative) | `[x]` Đã tự mở đọc & xác nhận *(Part 3 & Part 4 — Item 18)* |
+| 7 | L. Mikhajlov & E. Sekerinski — *"A Study of the Fragile Base Class Problem"* (1998) | DOI: `10.1007/BFb0054099` | Peer-reviewed Paper (ECOOP '98) | `[x]` Đã tự mở đọc & xác nhận *(Mục 3.1.2 — Fragile Base Class Problem)* |
+| 8 | B. H. Liskov & J. M. Wing — *"A Behavioral Notion of Subtyping"* (1994) | DOI: `10.1145/197320.197383` | Peer-reviewed Paper (ACM TOPLAS) | `[x]` Đã tự mở đọc & xác nhận *(Mục 3.1.1 — LSP)* |
+| 9 | B. Stroustrup and H. Sutter — *C++ Core Guidelines* | https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines | Official Language Docs | `[ ]` Chưa mở đọc *(tùy chọn bổ sung; chưa trích dẫn trong bản báo cáo hiện tại)* |
 
 ---
 
@@ -120,6 +123,27 @@
   - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
   - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion).
 
+### Phiên #07 — `2026-12-11`
+- **Phạm vi / Mục đề bài:** Part 3 (`Design Problems and Refactoring`), Part 4 (`Critical Thinking and Trade-offs`), Part 5 (`Personal Conclusion` — sao chép nguyên văn), hoàn thiện Glossary, README & rút gọn bố cục LaTeX
+- **Phần sinh viên tự thực hiện:**
+  - Tự nghiên cứu và viết toàn bộ nội dung lý thuyết **Part 3** (`LSP Violations`, `Fragile Base Class Problem`, `Subclass Explosion`), kịch bản Refactoring `TransactionLedger` và toàn bộ 6 câu trả lời **Part 4** trên Notion.
+  - Tự cài đặt toàn bộ logic nghiệp vụ C++ cho `TransactionLedger` (`BaseLedgerV1/V2`, `AuditedLedgerV1/V2`, `ILedger`, `LedgerV1/V2`, `AuditedLedger` với *forwarding*), tự biên dịch và chạy thực tế bằng `g++` để thu được 2 ảnh console output thật (`Console_output_P3_Inheritance.png`, `Console_output_P3_Composition.png`).
+  - Tự viết hoàn toàn **Part 5** không sử dụng AI theo đúng quy định đề bài, đồng thời tự quyết định chuyển phần lập luận đánh đổi thực thể `Citizen` từ Part 2 xuống Part 5.
+- **Phần AI hỗ trợ:**
+  - Phản biện kỹ thuật và sửa các lỗi chính tả/thuật ngữ nhỏ trên Notion cho Part 3 & Part 4 (`LSP` do Barbara Liskov đề xuất, thay nguồn LogRocket sang R. C. Martin 2002, `self-use`, `Base::B()`, bổ sung 2 liên kết ví dụ sẵn có cho mục `4.2`).
+  - Tạo khung boilerplate chữ ký hàm (`// TODO` rỗng) và 2 driver kiểm thử `main.cpp` trong `src/part3_transaction/`, vẽ 2 sơ đồ lớp Mermaid (`fig7`, `fig8`).
+  - Chuẩn hóa Part 3 (`notes/3_design_problems_and_refactoring.md`) và Part 4 (`notes/4_and_5_critical_thinking_and_conclusion.md`), sao chép **nguyên văn 100% Part 5** từ Notion (không chỉnh sửa câu chữ hay ngữ pháp), gỡ phần lập luận `Citizen` trùng lặp khỏi Part 2, tích hợp toàn bộ vào `report/report_draft_v1.md` và `report/latex/main.tex` (kèm rút gọn đoạn mã Part 2.3 & kích thước hình để vừa mốc 25 trang), hoàn thiện bảng Glossary và tạo `README.md`.
+- **File workspace bị tác động (theo yêu cầu cụ thể):** `src/part3_transaction/*`, `diagrams/fig7_transaction_inheritance.mmd`, `diagrams/fig8_transaction_composition.mmd`, `notes/2_practical_examples.md`, `notes/3_design_problems_and_refactoring.md`, `notes/4_and_5_critical_thinking_and_conclusion.md`, `report/report_draft_v1.md`, `report/latex/main.tex`, `report/latex/assets/console_p3_*.png`, `README.md`, `AI_using_log.md`
+- **Nguồn AI gợi ý trong phiên:**
+  - `[x]` R. C. Martin, *Agile Software Development, Principles, Patterns, and Practices*, 2002, ISBN-13 `978-0135974445` — *(sinh viên xác nhận đã đọc ở báo cáo trước)*.
+  - `[x]` L. Mikhajlov & E. Sekerinski, *"A Study of the Fragile Base Class Problem"*, 1998, DOI `10.1007/BFb0054099` — *(đã tự mở đọc & xác nhận)*.
+  - `[x]` B. H. Liskov & J. M. Wing, *"A Behavioral Notion of Subtyping"*, 1994, DOI `10.1145/197320.197383` — *(đã tự mở đọc & xác nhận)*.
+  - `[x]` J. Bloch, *Effective Java*, 3rd ed., Item 18 — *(đã tự mở đọc & xác nhận)*.
+- **Xác nhận tuân thủ quy tắc:**
+  - `[x]` Không tự ý chỉnh sửa file workspace khi chưa có yêu cầu.
+  - `[x]` Không viết hộ bài phân tích (Part 1–4) hay toàn bộ mã nguồn; không giả lập console output.
+  - `[x]` Không sử dụng AI cho Part 5 (Personal Conclusion — chỉ sao chép nguyên văn từ bài sinh viên tự viết trên Notion).
+
 ---
 
 ## Nháp tổng hợp AI Use Statement (dùng khi hoàn thành báo cáo)
@@ -129,7 +153,7 @@
 ```text
 I used AI tools for this assignment.
 Tools used: Antigravity
-How I used them (1-3 sentences): ____________________
+How I used them (1-3 sentences): I used Antigravity to suggest academic references, critique my Notion drafts and C++ designs, generate minimal boilerplate/test drivers for Part 3, and format my own notes into Markdown and LaTeX. I verified all cited sources, implemented the core C++ logic myself, and compiled and ran all submitted programs.
 I checked all references and ran all submitted code. Part 5 is my own writing.
-Name / Student ID / Date: Trần Lê Hưng / 25120332 / [YYYY-MM-DD]
+Name / Student ID / Date: Trần Lê Hưng / 25120332 / 2026-12-11
 ```

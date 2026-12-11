@@ -1,0 +1,57 @@
+---
+config:
+  layout: elk
+---
+classDiagram
+    class Transaction {
+        <<struct>>
+        +id : string
+        +amount : double
+    }
+
+    class ILedger {
+        <<interface>>
+        +addEntry(tx : Transaction)*
+        +addBatch(batch : vector~Transaction~)*
+        +getCount()* size_t
+        +getTotalAmount()* double
+        +clear()*
+    }
+
+    class LedgerV1 {
+        -entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class LedgerV2 {
+        -entries : vector~Transaction~
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+    }
+
+    class AuditedLedger {
+        -inner : unique_ptr~ILedger~
+        -auditedCount : size_t
+        -auditedVolume : double
+        +AuditedLedger(ledger : unique_ptr~ILedger~)
+        +addEntry(tx : Transaction)
+        +addBatch(batch : vector~Transaction~)
+        +getCount() size_t
+        +getTotalAmount() double
+        +clear()
+        +getAuditedCount() size_t
+        +getAuditedVolume() double
+    }
+
+    ILedger <|.. LedgerV1
+    ILedger <|.. LedgerV2
+    ILedger <|.. AuditedLedger
+    AuditedLedger *-- ILedger : forwards
+    ILedger ..> Transaction : stores
